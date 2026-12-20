@@ -1,0 +1,226 @@
+<div class="container page">
+  @if (lesson(); as lesson) {
+    <div class="stack stack-xl">
+      <!-- ── Đầu bài ──────────────────────────────────────────────────── -->
+      <header class="stack stack-sm">
+        <a routerLink="/class" class="small back-link">← {{ t('class.back') }}</a>
+        <div class="hero">
+          <div class="row hero-badges">
+            <span class="badge badge-accent">{{ lesson.course }}</span>
+            <span class="badge">🎯 {{ lesson.target }}</span>
+            <span class="badge tnum">📅 {{ formatDate(lesson.date) }}</span>
+          </div>
+          <h1>{{ lesson.title }}</h1>
+          <p class="muted">{{ lesson.subtitle }}</p>
+          <div class="hero-tags">
+            @for (tag of lesson.tags; track tag) {
+              <span class="hero-tag">{{ tag }}</span>
+            }
+          </div>
+        </div>
+      </header>
+
+      <details class="card guide" [open]="practiced().length === 0">
+        <summary>📖 {{ t('class.guide.title') }}</summary>
+        <div class="guide-body">
+          <ol class="guide-steps">
+            @for (g of lesson.guide; track g.label) {
+              <li>
+                <span class="guide-label">{{ g.label }}</span>
+                <span>{{ g.text }}</span>
+              </li>
+            }
+          </ol>
+          <p class="guide-note small">⚠️ {{ lesson.guideNote }}</p>
+        </div>
+      </details>
+
+      <!-- ── Tab ──────────────────────────────────────────────────────── -->
+      <nav class="tabs" [attr.aria-label]="t('class.tabs')">
+        @for (item of tabs; track item.id) {
+          <button
+            type="button"
+            class="tab"
+            [class.is-active]="tab() === item.id"
+            [attr.aria-current]="tab() === item.id ? 'page' : null"
+            (click)="go(item.id)"
+          >
+            <span aria-hidden="true">{{ item.icon }}</span>
+            {{ t(item.key) }}
+            @if (item.id === 'samples') {
+              <span class="tab-count tnum">{{ practiced().length }}/{{ lesson.samples.length }}</span>
+            }
+          </button>
+        }
+      </nav>
+
+      @switch (tab()) {
+        <!-- ── 1. Bài mẫu ──────────────────────────────────────────────── -->
+        @case ('samples') {
+          <section class="stack stack-lg">
+            <div class="mode-bar">
+              <div class="segmented" role="radiogroup" [attr.aria-label]="t('class.mode.label')">
+                <button
+                  type="button"
+                  role="radio"
+                  [attr.aria-checked]="mode() === 'read'"
+                  [class.is-active]="mode() === 'read'"
+                  (click)="mode.set('read')"
+                >
+                  📖 {{ t('class.mode.read') }}
+                </button>
+                <button
+                  type="button"
+                  role="radio"
+                  [attr.aria-checked]="mode() === 'speak'"
+                  [class.is-active]="mode() === 'speak'"
+                  (click)="mode.set('speak')"
+                >
+                  🗣️ {{ t('class.mode.speak') }}
+                </button>
+              </div>
+              @if (mode() === 'read') {
+                <label class="filter-check">
+                  <input
+                    type="checkbox"
+                    class="checkbox"
+                    [checked]="showSteps()"
+                    (change)="showSteps.set(!showSteps())"
+                  />
+                  {{ t('class.showSteps') }}
+                </label>
+              }
+            </div>
+            <p class="muted small mode-hint">
+              {{ mode() === 'read' ? t('class.mode.readHint') : t('class.mode.speakHint') }}
+            </p>
+
+            @for (sample of lesson.samples; track sample.id) {
+              <app-class-sample
+                [sample]="sample"
+                [terms]="terms()"
+                [mode]="mode()"
+                [showSteps]="showSteps()"
+                [done]="practiced().includes(sample.id)"
+                (toggleDone)="togglePracticed(sample.id)"
+              />
+            }
+
+            <div class="row next-row">
+              <button type="button" class="btn btn-primary" (click)="go('framework')">
+                {{ t('class.next') }}: {{ t('class.tab.framework') }} →
+              </button>
+            </div>
+          </section>
+        }
+
+        <!-- ── 2. Khung trả lời ───────────────────────────────────────── -->
+        @case ('framework') {
+          <section class="stack stack-lg">
+            <div class="fw-grid">
+              @for (fw of lesson.frameworks; track fw.id) {
+                <article class="card fw" [attr.data-id]="fw.id">
+                  <div class="card-body stack">
+                    <div>
+                      <h2>{{ fw.title }}</h2>
+                      <p class="muted small">{{ fw.lead }}</p>
+                    </div>
+                    <ol class="fw-steps">
+                      @for (step of fw.steps; track $index) {
+                        <li>
+                          <span class="fw-no tnum">{{ $index + 1 }}</span>
+                          <div class="fw-body">
+                            <strong>{{ step.label }}</strong>
+                            @if (step.task) {
+                              <span class="muted small"> · {{ step.task }}</span>
+                            }
+                            <em lang="en">{{ step.example }}</em>
+                          </div>
+                        </li>
+                      }
+                    </ol>
+                  </div>
+                </article>
+              }
+            </div>
+
+            <aside class="card tip">
+              <div class="card-body stack stack-sm">
+                <h2>💡 {{ lesson.hedgeTip.title }}</h2>
+                <ul class="tip-phrases" lang="en">
+                  @for (p of lesson.hedgeTip.phrases; track p) {
+                    <li>{{ p }}</li>
+                  }
+                </ul>
+                <p class="muted small">{{ lesson.hedgeTip.text }}</p>
+              </div>
+            </aside>
+
+            <div class="row next-row">
+              <button type="button" class="btn btn-primary" (click)="go('grammar')">
+                {{ t('class.next') }}: {{ t('class.tab.grammar') }} →
+              </button>
+            </div>
+          </section>
+        }
+
+        <!-- ── 3. Ngữ pháp ────────────────────────────────────────────── -->
+        @case ('grammar') {
+          <section class="stack stack-lg">
+            <h2 class="tab-title">{{ t('class.grammar.title') }}</h2>
+            <div class="gr-grid">
+              @for (g of lesson.grammar; track g.structure) {
+                <article class="card gr">
+                  <div class="card-body stack stack-sm">
+                    <h3>{{ g.structure }}</h3>
+                    <p class="muted small">{{ g.usage }}</p>
+                    @for (ex of g.examples; track ex) {
+                      <p class="gr-example" lang="en">{{ ex }}</p>
+                    }
+                  </div>
+                </article>
+              }
+            </div>
+
+            <h2 class="tab-title">{{ t('class.grammar.markers') }}</h2>
+            <div class="markers card">
+              @for (m of lesson.markers; track m.phrase) {
+                <div class="marker">
+                  <span class="marker-role small">{{ m.role }}</span>
+                  <strong lang="en">{{ m.phrase }}</strong>
+                  <em lang="en" class="muted">{{ m.example }}</em>
+                </div>
+              }
+            </div>
+
+            <div class="row next-row">
+              <button type="button" class="btn btn-primary" (click)="go('vocab')">
+                {{ t('class.next') }}: {{ t('class.tab.vocab') }} →
+              </button>
+            </div>
+          </section>
+        }
+
+        <!-- ── 4. Từ vựng ─────────────────────────────────────────────── -->
+        @case ('vocab') {
+          <app-class-vocab [lesson]="lesson" />
+          <div class="row next-row">
+            <button type="button" class="btn btn-primary" (click)="go('exercises')">
+              {{ t('class.next') }}: {{ t('class.tab.exercises') }} →
+            </button>
+          </div>
+        }
+
+        <!-- ── 5. Bài tập ─────────────────────────────────────────────── -->
+        @case ('exercises') {
+          <app-class-exercises [lesson]="lesson" />
+        }
+      }
+    </div>
+  } @else {
+    <div class="stack">
+      <a routerLink="/class" class="small back-link">← {{ t('class.back') }}</a>
+      <div class="notice notice-warning">{{ t('class.notFound') }}</div>
+    </div>
+  }
+</div>

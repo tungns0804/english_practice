@@ -1,0 +1,45 @@
+<div class="container page">
+  <div class="stack stack-xl">
+    <header class="page-head">
+      <h1>{{ t('class.listTitle') }}</h1>
+      <p><app-t key="class.listLead" block /></p>
+    </header>
+
+    <div class="lesson-list">
+      @for (lesson of lessons; track lesson.id) {
+        @let state = store.of(lesson.id);
+        @let done = state.practiced.length;
+        @let total = lesson.samples.length;
+        <a [routerLink]="['/class', lesson.id]" class="card class-card">
+          <div class="card-body stack stack-sm">
+            <div class="row">
+              <span class="badge badge-accent">{{ lesson.course }}</span>
+              <span class="badge">🎯 {{ lesson.target }}</span>
+              <span class="spacer"></span>
+              <span class="faint small tnum">📅 {{ formatDate(lesson.date) }}</span>
+            </div>
+            <h2>{{ lesson.title }}</h2>
+            <p class="muted">{{ lesson.subtitle }}</p>
+            <ul class="class-qs" lang="en">
+              @for (s of lesson.samples; track s.id) {
+                <li [class.is-done]="state.practiced.includes(s.id)">
+                  <span class="class-q-no tnum">Q{{ s.number }}</span>{{ s.question }}
+                </li>
+              }
+            </ul>
+            <div class="class-progress" aria-hidden="true">
+              <span [style.width.%]="(done / total) * 100"></span>
+            </div>
+            <div class="row small">
+              <span class="tnum" [class.muted]="done === 0">
+                {{ t('class.practiced', { done, total }) }}
+              </span>
+              <span class="spacer"></span>
+              <span class="class-go">{{ t('class.open') }} →</span>
+            </div>
+          </div>
+        </a>
+      }
+    </div>
+  </div>
+</div>

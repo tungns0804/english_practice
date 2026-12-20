@@ -80,6 +80,17 @@ export const routes: Routes = [
       import('./features/speaking-topic/speaking-topic').then((m) => m.SpeakingTopicPage),
   },
   {
+    path: 'class',
+    title: 'route.class',
+    loadComponent: () => import('./features/english-class/class-list').then((m) => m.ClassList),
+  },
+  {
+    path: 'class/:id',
+    title: 'route.classLesson',
+    loadComponent: () =>
+      import('./features/english-class/class-lesson').then((m) => m.ClassLessonPage),
+  },
+  {
     path: 'practice',
     title: 'route.practice',
     canActivate: [practiceGuard],

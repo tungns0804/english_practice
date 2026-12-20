@@ -16,6 +16,7 @@ import { fileURLToPath } from 'node:url';
 
 import { PASSIVE_FORMULAS, PASSIVE_SENTENCES } from '../src/app/core/exercises/passive-sentences.ts';
 import { findClozeSpan } from '../src/app/core/practice/cloze.ts';
+import { IELTS_TELEVISION } from '../src/app/core/english-class/lessons/ielts-television.ts';
 import { parseVocabulary } from './lesson-core.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -220,9 +221,67 @@ function checkBilingual() {
   log();
 }
 
+// ── English Class ──────────────────────────────────────────────────────────
+
+/**
+ * Mỗi cụm `[[chữ|id]]` trong bài mẫu phải trỏ tới một mục từ vựng có thật: trỏ
+ * sai thì bấm vào cụm đó không hiện gì. Bài điền từ thì đáp án phải nằm trong
+ * ngân hàng từ, và bài nối phải trỏ tới một lựa chọn có thật.
+ */
+function checkClass() {
+  log(`${c.bold}English Class${c.reset}`);
+  const lessons = [IELTS_TELEVISION];
+  const ids = new Set();
+  let marks = 0;
+
+  for (const lesson of lessons) {
+    const at = `bài "${lesson.id}"`;
+    if (ids.has(lesson.id)) fail(`${at}: id bị trùng`);
+    ids.add(lesson.id);
+
+    const terms = new Set();
+    for (const term of [
+      ...lesson.vocab.flatMap((section) => section.terms),
+      ...lesson.adjectives.praise,
+      ...lesson.adjectives.criticism,
+    ]) {
+      if (terms.has(term.id)) fail(`${at}: mục từ vựng "${term.id}" bị trùng`);
+      terms.add(term.id);
+    }
+
+    for (const sample of lesson.samples) {
+      const steps = sample.paragraphs.flat();
+      if (steps.length !== sample.outline.length) {
+        fail(`${at}, ${sample.id}: ${steps.length} bước nhưng dàn ý có ${sample.outline.length} ý`);
+      }
+      for (const step of steps) {
+        for (const match of step.text.matchAll(/\[\[([^\]]+)\]\]/g)) {
+          const [, id] = match[1].split('|');
+          marks++;
+          if (!id) fail(`${at}, ${sample.id}: cụm "${match[1]}" thiếu |id`);
+          else if (!terms.has(id)) fail(`${at}, ${sample.id}: cụm "${match[1]}" trỏ tới id không có`);
+        }
+      }
+    }
+
+    const { fill, match } = lesson.exercises;
+    for (const item of fill.items) {
+      if (!fill.bank.includes(item.base)) fail(`${at}: "${item.base}" không có trong ngân hàng từ`);
+    }
+    const options = new Set(match.options.map((o) => o.id));
+    for (const item of match.items) {
+      if (!options.has(item.answer)) fail(`${at}: bài nối "${item.left}" trỏ tới lựa chọn không có`);
+    }
+  }
+
+  log(`  ${c.green}OK${c.reset} ${lessons.length} bài, ${marks} cụm tô màu đều có giải nghĩa`);
+  log();
+}
+
 checkPassive();
 checkVocabulary();
 checkBilingual();
+checkClass();
 
 log();
 if (errors === 0) {

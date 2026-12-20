@@ -1,0 +1,131 @@
+<div class="stack stack-lg">
+  <div class="vocab-toolbar">
+    <div class="search">
+      <input
+        type="search"
+        class="input"
+        [placeholder]="t('class.vocab.search')"
+        [attr.aria-label]="t('class.vocab.search')"
+        [value]="query()"
+        (input)="query.set($any($event.target).value)"
+      />
+    </div>
+    <label class="filter-check">
+      <input type="checkbox" class="checkbox" [checked]="hideMeaning()" (change)="toggleHide()" />
+      {{ t('class.vocab.hide') }}
+    </label>
+  </div>
+
+  @if (isEmpty()) {
+    <p class="muted">{{ t('class.vocab.empty') }}</p>
+  }
+
+  @for (section of sections(); track section.id) {
+    <section class="stack stack-sm">
+      <div class="section-title">
+        <h2>{{ section.title }}</h2>
+        <span class="badge tnum">{{ t('class.vocab.count', { count: section.terms.length }) }}</span>
+      </div>
+      <ul class="term-list">
+        @for (term of section.terms; track term.id) {
+          <li class="term-row">
+            <div class="term-name">
+              <strong lang="en">{{ term.term }}</strong>
+              <app-speak [text]="term.term" />
+            </div>
+            <button
+              type="button"
+              class="term-meaning"
+              [class.is-hidden]="isHidden(term.id)"
+              [disabled]="!isHidden(term.id)"
+              (click)="reveal(term.id)"
+              [attr.aria-label]="isHidden(term.id) ? t('class.vocab.reveal') : null"
+            >
+              {{ term.meaning }}
+            </button>
+            @if (term.example) {
+              <p class="term-example" lang="en">{{ term.example }}</p>
+            }
+          </li>
+        }
+      </ul>
+    </section>
+  }
+
+  @if (adjectives().praise.length || adjectives().criticism.length) {
+    <section class="stack stack-sm">
+      <div class="section-title">
+        <h2>{{ t('class.vocab.adjectives') }}</h2>
+      </div>
+      <div class="adj-grid">
+        @for (group of [
+          { kind: 'praise', key: 'class.vocab.praise', terms: adjectives().praise },
+          { kind: 'criticism', key: 'class.vocab.criticism', terms: adjectives().criticism }
+        ]; track group.kind) {
+          @if (group.terms.length) {
+            <div class="card adj-card" [attr.data-kind]="group.kind">
+              <div class="card-body stack stack-sm">
+                <h3>{{ group.kind === 'praise' ? '👍' : '👎' }} {{ t($any(group.key)) }}</h3>
+                <ul class="adj-list">
+                  @for (term of group.terms; track term.id) {
+                    <li>
+                      <span class="term-name">
+                        <strong lang="en">{{ term.term }}</strong>
+                        <app-speak [text]="term.term" />
+                      </span>
+                      <button
+                        type="button"
+                        class="term-meaning"
+                        [class.is-hidden]="isHidden(term.id)"
+                        [disabled]="!isHidden(term.id)"
+                        (click)="reveal(term.id)"
+                      >
+                        {{ term.meaning }}
+                      </button>
+                    </li>
+                  }
+                </ul>
+              </div>
+            </div>
+          }
+        }
+      </div>
+    </section>
+  }
+
+  <div class="notice notice-warning"><strong>⚠️</strong> {{ lesson().idiomNote }}</div>
+
+  @if (!query()) {
+    <section class="stack stack-sm">
+      <div class="section-title">
+        <h2>{{ t('class.vocab.upgrades') }}</h2>
+      </div>
+      <p class="muted small">{{ t('class.vocab.upgradesLead') }}</p>
+      <ol class="upgrade-list">
+        @for (u of lesson().upgrades; track $index) {
+          @let open = shownUpgrades().has($index);
+          <li class="card upgrade">
+            <div class="upgrade-basic">
+              <span class="badge badge-warning">{{ t('class.vocab.basic') }}</span>
+              <p lang="en">{{ u.basic }}</p>
+            </div>
+            <span class="upgrade-arrow" aria-hidden="true">→</span>
+            <div class="upgrade-better">
+              <span class="badge badge-success">{{ t('class.vocab.upgraded') }}</span>
+              @if (open) {
+                <p lang="en" class="upgrade-text">
+                  {{ u.upgraded }}
+                  <app-speak [text]="u.upgraded" />
+                </p>
+              } @else {
+                <button type="button" class="btn btn-sm upgrade-reveal" (click)="toggleUpgrade($index)">
+                  {{ t('class.vocab.showUpgrade') }}
+                </button>
+              }
+            </div>
+          </li>
+        }
+      </ol>
+    </section>
+  }
+</div>

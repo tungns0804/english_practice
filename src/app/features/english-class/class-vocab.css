@@ -1,0 +1,210 @@
+.vocab-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.vocab-toolbar .search {
+  flex: 1 1 260px;
+  max-width: 420px;
+}
+
+.vocab-toolbar .filter-check {
+  display: inline-flex;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.vocab-toolbar .input {
+  padding-left: 12px;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.section-title h2 {
+  margin: 0;
+  font-size: var(--fs-xl);
+}
+
+/* --- Bảng cụm từ: ba cột trên máy tính, xếp chồng trên điện thoại ------------ */
+
+.term-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+  overflow: hidden;
+}
+
+.term-row {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 13rem) minmax(0, 1fr);
+  gap: 4px var(--sp-4);
+  align-items: center;
+  padding: 10px var(--sp-4);
+}
+
+.term-row + .term-row {
+  border-top: 1px solid var(--border);
+}
+
+.term-row:hover {
+  background: var(--bg-subtle);
+}
+
+.term-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.term-name strong {
+  color: var(--brand);
+}
+
+/* Nghĩa là một nút để lật được khi đang che; lúc không che thì trông như chữ. */
+.term-meaning {
+  width: fit-content;
+  padding: 2px 8px;
+  margin-left: -8px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  transition: filter var(--dur) var(--ease), background-color var(--dur) var(--ease);
+}
+
+.term-meaning:disabled {
+  opacity: 1;
+  cursor: text;
+}
+
+.term-meaning.is-hidden {
+  background: var(--bg-inset);
+  color: transparent;
+  text-shadow: 0 0 8px var(--text-muted);
+  cursor: pointer;
+  user-select: none;
+}
+
+.term-meaning.is-hidden:hover {
+  background: var(--accent-soft);
+}
+
+.term-example {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  font-style: italic;
+}
+
+@media (max-width: 760px) {
+  .term-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- Tính từ khen / chê ---------------------------------------------------- */
+
+.adj-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: var(--sp-3);
+}
+
+.adj-card {
+  border-top: 3px solid var(--success);
+}
+
+.adj-card[data-kind='criticism'] {
+  border-top-color: var(--danger);
+}
+
+.adj-card h3 {
+  margin: 0;
+  font-size: var(--fs-md);
+}
+
+.adj-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.adj-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.adj-list .term-meaning {
+  margin-left: 0;
+}
+
+/* --- Nâng cấp câu ---------------------------------------------------------- */
+
+.upgrade-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.upgrade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.4fr);
+  gap: var(--sp-3);
+  align-items: center;
+  padding: 12px var(--sp-4);
+}
+
+.upgrade p {
+  margin: 4px 0 0;
+}
+
+.upgrade-basic p {
+  color: var(--text-muted);
+}
+
+.upgrade-arrow {
+  color: var(--text-faint);
+  font-size: 1.3rem;
+}
+
+.upgrade-text {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.upgrade-reveal {
+  margin-top: 6px;
+}
+
+@media (max-width: 640px) {
+  .upgrade {
+    grid-template-columns: 1fr;
+  }
+
+  .upgrade-arrow {
+    transform: rotate(90deg);
+    width: fit-content;
+  }
+}

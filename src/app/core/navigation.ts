@@ -2,7 +2,7 @@ import type { MessageKey } from './i18n/messages';
 import type { IconName } from '../shared/icon';
 
 /**
- * Menu chính: sáu mục, mỗi mục một khu của app.
+ * Menu chính: bảy mục, mỗi mục một khu của app.
  *
  * Dựng theo khung của dự án minano_nihongo (thanh bên trên máy tính, thanh đáy trên
  * điện thoại, breadcrumb trên thanh trên cùng). Ở đây mỗi nhóm chỉ có MỘT trang
@@ -11,7 +11,14 @@ import type { IconName } from '../shared/icon';
  * Trang Hôm nay chiếm "/" — trước đây là trang chủ giới thiệu ba khu.
  */
 
-export type NavGroupId = 'today' | 'grammar' | 'tenses' | 'vocabulary' | 'exercise' | 'speaking';
+export type NavGroupId =
+  | 'today'
+  | 'class'
+  | 'grammar'
+  | 'tenses'
+  | 'vocabulary'
+  | 'exercise'
+  | 'speaking';
 
 export interface NavGroup {
   readonly id: NavGroupId;
@@ -22,6 +29,7 @@ export interface NavGroup {
 
 export const NAV_GROUPS: readonly NavGroup[] = [
   { id: 'today', path: '/', labelKey: 'app.nav.today', icon: 'calendar' },
+  { id: 'class', path: '/class', labelKey: 'app.nav.class', icon: 'board' },
   { id: 'grammar', path: '/grammar', labelKey: 'app.nav.grammar', icon: 'cap' },
   { id: 'tenses', path: '/tenses', labelKey: 'app.nav.tense', icon: 'clock' },
   { id: 'vocabulary', path: '/vocabulary', labelKey: 'app.nav.vocabulary', icon: 'book' },

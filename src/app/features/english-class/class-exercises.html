@@ -1,0 +1,216 @@
+<div class="stack stack-xl">
+  <!-- ── A. Điền phrasal verb ─────────────────────────────────────────── -->
+  <section class="card ex">
+    <div class="card-body stack">
+      <header class="ex-head">
+        <span class="ex-letter">A</span>
+        <h2>{{ ex().fill.title }}</h2>
+        @if (saved().fillChecked) {
+          <span class="badge tnum" [class.badge-success]="fillScore() === ex().fill.items.length">
+            {{ t('class.ex.score', { correct: fillScore(), total: ex().fill.items.length }) }}
+          </span>
+        }
+      </header>
+
+      <div class="bank" [attr.aria-label]="t('class.ex.bank')">
+        <span class="faint small">{{ t('class.ex.bank') }}:</span>
+        @for (word of ex().fill.bank; track word) {
+          <span class="bank-word" lang="en" [class.is-used]="usedBank().has(word)">{{ word }}</span>
+        }
+      </div>
+
+      <ol class="fill-list" lang="en">
+        @for (item of ex().fill.items; track $index) {
+          @let checked = saved().fillChecked;
+          @let ok = fillResults()[$index];
+          <li [attr.data-result]="checked ? (ok ? 'ok' : 'bad') : null">
+            <span>{{ item.before }}</span>
+            <input
+              class="input fill-input"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              [attr.aria-label]="t('class.ex.blank', { number: $index + 1 })"
+              [value]="saved().fill[$index] ?? ''"
+              (input)="setFill($index, $any($event.target).value)"
+              (keydown.enter)="checkFill()"
+            />
+            <span>{{ item.after }}</span>
+            @if (checked) {
+              @if (ok) {
+                <span class="mark mark-ok" aria-label="✓">✓</span>
+              } @else {
+                <span class="mark mark-bad">✗ {{ t('class.ex.answer', { answer: item.answer }) }}</span>
+              }
+            }
+          </li>
+        }
+      </ol>
+
+      <div class="row">
+        <button type="button" class="btn btn-primary" (click)="checkFill()">{{ t('class.ex.check') }}</button>
+        <button type="button" class="btn btn-ghost" (click)="resetFill()">{{ t('class.ex.reset') }}</button>
+        @if (saved().fillChecked && fillScore() === ex().fill.items.length) {
+          <span class="ex-perfect">🎉 {{ t('class.ex.perfect') }}</span>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ── B. Nối collocation ──────────────────────────────────────────── -->
+  <section class="card ex">
+    <div class="card-body stack">
+      <header class="ex-head">
+        <span class="ex-letter">B</span>
+        <h2>{{ ex().match.title }}</h2>
+        @if (saved().matchChecked) {
+          <span class="badge tnum" [class.badge-success]="matchScore() === ex().match.items.length">
+            {{ t('class.ex.score', { correct: matchScore(), total: ex().match.items.length }) }}
+          </span>
+        }
+      </header>
+
+      <ol class="match-list">
+        @for (item of ex().match.items; track $index) {
+          @let checked = saved().matchChecked;
+          @let ok = matchResults()[$index];
+          <li [attr.data-result]="checked ? (ok ? 'ok' : 'bad') : null">
+            <span class="match-left" lang="en">
+              <strong>{{ item.left }}</strong>
+              <app-speak [text]="item.left" />
+            </span>
+            <select
+              class="select match-select"
+              [attr.aria-label]="item.left"
+              [value]="saved().match[$index] ?? ''"
+              (change)="setMatch($index, $any($event.target).value)"
+            >
+              <option value="" disabled [selected]="!saved().match[$index]">{{ t('class.ex.choose') }}</option>
+              @for (o of ex().match.options; track o.id) {
+                <option [value]="o.id" [selected]="saved().match[$index] === o.id">{{ o.id }}. {{ o.text }}</option>
+              }
+            </select>
+            @if (checked && !ok) {
+              <span class="mark mark-bad">✗ {{ t('class.ex.answer', { answer: item.answer + '. ' + optionText(item.answer) }) }}</span>
+            } @else if (checked) {
+              <span class="mark mark-ok">✓</span>
+            }
+          </li>
+        }
+      </ol>
+
+      <div class="row">
+        <button type="button" class="btn btn-primary" [disabled]="!matchComplete()" (click)="checkMatch()">
+          {{ t('class.ex.check') }}
+        </button>
+        <button type="button" class="btn btn-ghost" (click)="resetMatch()">{{ t('class.ex.reset') }}</button>
+        @if (saved().matchChecked && matchScore() === ex().match.items.length) {
+          <span class="ex-perfect">🎉 {{ t('class.ex.perfect') }}</span>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ── C. Nâng cấp câu ─────────────────────────────────────────────── -->
+  <section class="card ex">
+    <div class="card-body stack">
+      <header class="ex-head">
+        <span class="ex-letter">C</span>
+        <h2>{{ ex().rewrite.title }}</h2>
+      </header>
+
+      <ol class="rewrite-list">
+        @for (item of ex().rewrite.items; track $index) {
+          <li class="stack stack-sm">
+            <p class="rewrite-prompt" lang="en">{{ item.prompt }}</p>
+            <textarea
+              class="textarea rewrite-input"
+              rows="2"
+              lang="en"
+              spellcheck="true"
+              [placeholder]="t('class.ex.rewritePlaceholder')"
+              [attr.aria-label]="item.prompt"
+              [value]="saved().rewrite[$index] ?? ''"
+              (input)="setRewrite($index, $any($event.target).value)"
+            ></textarea>
+            <details class="reveal">
+              <summary>{{ t('class.ex.suggestion') }}</summary>
+              <p lang="en">
+                {{ item.suggestion }}
+                <app-speak [text]="item.suggestion" />
+              </p>
+            </details>
+          </li>
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- ── D. Luyện nói ────────────────────────────────────────────────── -->
+  <section class="card ex">
+    <div class="card-body stack">
+      <header class="ex-head">
+        <span class="ex-letter">D</span>
+        <h2>{{ ex().speaking.title }}</h2>
+      </header>
+
+      <ol class="speak-list">
+        @for (item of ex().speaking.items; track $index) {
+          @let fw = frameworkFor()[item.part];
+          <li class="speak-item stack stack-sm">
+            <div class="speak-q">
+              <span class="badge badge-accent">Part {{ item.part }}</span>
+              <strong lang="en">{{ item.question }}</strong>
+              <app-speak [text]="item.question" />
+            </div>
+            @if (item.note) {
+              <p class="faint small">{{ item.note }}</p>
+            }
+            <app-class-recorder [target]="item.target" />
+            @if (fw) {
+              <details class="reveal">
+                <summary>{{ t('class.ex.frameworkHint') }} — {{ fw.title }}</summary>
+                <ol class="fw-mini">
+                  @for (step of fw.steps; track $index) {
+                    <li>
+                      <strong>{{ step.label }}</strong>
+                      <span lang="en" class="muted">{{ step.example }}</span>
+                    </li>
+                  }
+                </ol>
+              </details>
+            }
+          </li>
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- ── Checklist tự đánh giá ───────────────────────────────────────── -->
+  <section class="card ex">
+    <div class="card-body stack">
+      <header class="ex-head">
+        <span class="ex-letter">✓</span>
+        <h2>{{ t('class.ex.checklist') }}</h2>
+        <span class="badge tnum" [class.badge-success]="checklistDone() === ex().checklist.length">
+          {{ checklistDone() }}/{{ ex().checklist.length }}
+        </span>
+      </header>
+      <ul class="checklist">
+        @for (item of ex().checklist; track $index) {
+          <li>
+            <label [class.is-done]="saved().checklist.includes($index)">
+              <input
+                type="checkbox"
+                class="checkbox"
+                [checked]="saved().checklist.includes($index)"
+                (change)="toggleChecklist($index)"
+              />
+              <span>{{ item }}</span>
+            </label>
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+</div>

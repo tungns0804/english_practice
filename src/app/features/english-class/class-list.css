@@ -1,0 +1,85 @@
+.lesson-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(420px, 100%), 1fr));
+  gap: var(--sp-4);
+}
+
+.class-card {
+  display: block;
+  border-left: 4px solid var(--brand);
+  color: inherit;
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
+}
+
+.class-card:hover {
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+.class-card h2 {
+  margin: var(--sp-1) 0 0;
+  font-size: var(--fs-xl);
+  color: var(--brand);
+}
+
+.class-card p {
+  margin: 0;
+}
+
+.class-qs {
+  list-style: none;
+  margin: var(--sp-2) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: var(--fs-sm);
+}
+
+.class-qs li {
+  display: flex;
+  gap: 8px;
+  color: var(--text-muted);
+}
+
+.class-qs li.is-done {
+  color: var(--success);
+}
+
+.class-qs li.is-done .class-q-no {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.class-q-no {
+  flex-shrink: 0;
+  padding: 0 6px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-inset);
+  font-weight: 700;
+  font-size: var(--fs-xs);
+  line-height: 1.6;
+}
+
+.class-progress {
+  height: 6px;
+  margin-top: var(--sp-2);
+  border-radius: var(--radius-pill);
+  background: var(--bg-inset);
+  overflow: hidden;
+}
+
+.class-progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--success);
+  transition: width var(--dur) var(--ease);
+}
+
+.class-go {
+  color: var(--brand);
+  font-weight: 650;
+}

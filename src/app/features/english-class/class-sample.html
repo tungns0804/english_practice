@@ -1,0 +1,138 @@
+<article class="card sample" [class.is-done]="done()" [attr.data-part]="sample().part">
+  <div class="card-body stack">
+    <header class="sample-head">
+      <span class="sample-no tnum" aria-hidden="true">Q{{ sample().number }}</span>
+      <div class="sample-q">
+        <div class="row sample-q-top">
+          <span class="badge badge-accent">{{ sample().partLabel }}</span>
+          <span class="badge tnum">⏱ {{ sample().target[0] }}–{{ sample().target[1] }}s</span>
+          @if (done()) {
+            <span class="badge badge-success">✓ {{ t('class.sample.done') }}</span>
+          }
+        </div>
+        <h3 lang="en">
+          {{ sample().question }}
+          <app-speak class="q-speak" [text]="sample().question" />
+        </h3>
+        <p class="muted small">{{ sample().questionVi }}</p>
+      </div>
+    </header>
+
+    @if (mode() === 'read') {
+      <div class="sample-text" lang="en" [class.is-split]="showSteps()">
+        @for (para of paragraphs(); track $index) {
+          @if (showSteps()) {
+            @for (step of para; track step.step) {
+              <div class="step-row">
+                <span class="step-pill">
+                  <b class="tnum">{{ step.step }}</b>
+                  {{ labelOf(step.step) }}
+                </span>
+                <p>
+                  <ng-container
+                    [ngTemplateOutlet]="segs"
+                    [ngTemplateOutletContext]="{ $implicit: step.segments }"
+                  />
+                </p>
+              </div>
+            }
+          } @else {
+            <p>
+              @for (step of para; track step.step) {
+                <sup class="step-no tnum" [title]="labelOf(step.step)">{{ step.step }}</sup>
+                <ng-container
+                  [ngTemplateOutlet]="segs"
+                  [ngTemplateOutletContext]="{ $implicit: step.segments }"
+                />
+                {{ ' ' }}
+              }
+            </p>
+          }
+        }
+      </div>
+
+      <div class="gloss-slot" aria-live="polite">
+        @if (selectedTerm(); as term) {
+          <div class="gloss">
+            <div class="gloss-main">
+              <span class="gloss-term">
+                <strong lang="en">{{ term.term }}</strong>
+                <app-speak [text]="term.term" />
+              </span>
+              <span class="gloss-meaning">{{ term.meaning }}</span>
+              @if (term.example) {
+                <em class="gloss-example small" lang="en">{{ term.example }}</em>
+              }
+            </div>
+            <button
+              type="button"
+              class="btn btn-ghost btn-sm gloss-close"
+              (click)="selected.set(null)"
+              [attr.aria-label]="t('class.sample.closeGloss')"
+            >
+              ✕
+            </button>
+          </div>
+        } @else {
+          <p class="faint small gloss-hint">👆 {{ t('class.sample.tapHint') }}</p>
+        }
+      </div>
+    } @else {
+      <ol class="outline">
+        @for (o of sample().outline; track $index) {
+          <li>
+            <span class="outline-no tnum">{{ $index + 1 }}</span>
+            <div class="outline-body">
+              <strong>{{ o.label }}</strong>
+              <p>{{ o.cue }}</p>
+              @if (stepPhrases().get($index + 1); as phrases) {
+                @if (phrases.length) {
+                  <div class="outline-chips" lang="en">
+                    @for (p of phrases; track p) {
+                      <span class="chip">{{ p }}</span>
+                    }
+                  </div>
+                }
+              }
+            </div>
+          </li>
+        }
+      </ol>
+    }
+
+    <footer class="sample-foot">
+      <app-class-recorder [target]="sample().target" />
+      <div class="row sample-actions">
+        @if (mode() === 'read' && canSpeak) {
+          <button type="button" class="btn btn-sm" [class.is-on]="speaking()" (click)="toggleListen()">
+            <app-icon name="volume" />
+            {{ speaking() ? t('class.sample.stop') : t('class.sample.listen') }}
+          </button>
+        }
+        <span class="spacer"></span>
+        <button
+          type="button"
+          class="btn btn-sm"
+          [class.btn-primary]="!done()"
+          [attr.aria-pressed]="done()"
+          (click)="toggleDone.emit()"
+        >
+          <app-icon name="check" />
+          {{ done() ? t('class.sample.done') : t('class.sample.markDone') }}
+        </button>
+      </div>
+    </footer>
+  </div>
+</article>
+
+<!-- Viết sát, không xuống dòng: khoảng trắng trong template sẽ thành dấu cách thật
+     trước dấu chấm hay bên trong cụm tô màu. -->
+<ng-template #segs let-segments>
+  @for (seg of segments; track $index) {
+    @if (seg.termId) {
+      <button type="button" class="hl" [class.is-active]="selected() === seg.termId" (click)="select(seg.termId)">{{ seg.text }}</button>
+    } @else {
+      <ng-container>{{ seg.text }}</ng-container>
+    }
+  }
+</ng-template>
