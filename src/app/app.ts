@@ -80,7 +80,7 @@ export class App {
   /** Nhóm menu đang mở; null ở màn hình luyện tập và kết quả. */
   protected readonly group = computed(() => groupOf(this.url()));
 
-  /** Tên hiện sau "TOEIC 990 /" trên thanh trên cùng. */
+  /** Tên hiện sau "English Practice /" trên thanh trên cùng. */
   protected readonly crumbKey = computed<MessageKey | null>(() => {
     const group = this.group();
     if (group) return group.labelKey;

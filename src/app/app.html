@@ -13,9 +13,9 @@
      menu đáy (.bottom-nav) thay cho nó. -->
 <aside class="app-sidebar">
   <a routerLink="/" class="brand" [title]="t('app.title')">
-    <span class="brand-mark" aria-hidden="true">990</span>
+    <span class="brand-mark" aria-hidden="true">EP</span>
     <span class="brand-text">
-      <span class="brand-name">TOEIC 990</span>
+      <span class="brand-name">English Practice</span>
       <span class="brand-sub"><app-t key="app.namePrefix" /></span>
     </span>
   </a>
@@ -30,12 +30,12 @@
     <div class="topbar">
       <!-- Chỉ hiện trên điện thoại, nơi không có thanh bên để giữ thương hiệu. -->
       <a routerLink="/" class="brand topbar-brand">
-        <span class="brand-mark" aria-hidden="true">990</span>
-        <span class="brand-name">TOEIC 990</span>
+        <span class="brand-mark" aria-hidden="true">EP</span>
+        <span class="brand-name">English Practice</span>
       </a>
 
       <nav class="crumbs" [attr.aria-label]="t('app.breadcrumb')">
-        <a routerLink="/" class="crumb-home">TOEIC 990</a>
+        <a routerLink="/" class="crumb-home">English Practice</a>
         @if (crumbKey(); as key) {
           <span class="crumb-sep" aria-hidden="true">/</span>
           <span class="crumb-current"><app-t [key]="key" /></span>

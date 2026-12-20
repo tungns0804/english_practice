@@ -35,8 +35,8 @@ export const MESSAGES = {
   'common.clear': { vi: 'Xoá ô tìm kiếm', en: 'Clear search' },
 
   // ── Vỏ ứng dụng ────────────────────────────────────────────────────────
-  'app.title': { vi: 'Luyện thi TOEIC 990', en: 'TOEIC 990 Practice' },
-  'app.namePrefix': { vi: 'Luyện thi', en: 'Practice' },
+  'app.title': { vi: 'English Practice', en: 'English Practice' },
+  'app.namePrefix': { vi: 'Tự học tiếng Anh', en: 'Learn English' },
   'app.nav': { vi: 'Điều hướng chính', en: 'Main navigation' },
   'app.nav.today': { vi: 'Hôm nay', en: 'Today' },
   'app.nav.tense': { vi: 'Các thì', en: 'Tenses' },
