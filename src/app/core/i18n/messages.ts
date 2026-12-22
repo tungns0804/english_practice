@@ -110,10 +110,10 @@ export const MESSAGES = {
   'daily.drill.modeQuiz': { vi: 'Trắc nghiệm', en: 'Multiple choice' },
   'daily.drill.modeType': { vi: 'Gõ lại từ', en: 'Type the word' },
   'daily.drill.hintCard': {
-    vi: 'Nhìn từ, tự nhớ nghĩa, lật thẻ rồi tự chấm.',
-    en: 'See the word, recall the meaning, flip and rate yourself.',
+    vi: 'Nhìn từ, tự nhớ nghĩa, lật thẻ rồi tự chấm. Phím tắt: Space lật, ← chưa nhớ, → đã nhớ.',
+    en: 'See the word, recall the meaning, flip and rate yourself. Keys: Space flips, ← not yet, → got it.',
   },
-  'daily.drill.hintQuiz': { vi: 'Nhìn từ, chọn nghĩa đúng.', en: 'See the word, choose its meaning.' },
+  'daily.drill.hintQuiz': { vi: 'Nhìn từ, chọn nghĩa đúng. Phím tắt: 1–4 chọn, Enter sang câu kế.', en: 'See the word, choose its meaning. Keys: 1–4 to pick, Enter for next.' },
   'daily.drill.hintType': { vi: 'Nhìn nghĩa, gõ lại từ tiếng Anh.', en: 'See the meaning, type the English word.' },
   'daily.drill.pool': { vi: 'Luyện những từ nào', en: 'Which words' },
   'daily.drill.poolAll': { vi: 'Tất cả', en: 'All' },

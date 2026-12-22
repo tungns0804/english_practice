@@ -677,3 +677,99 @@
   background: var(--accent-soft);
   color: var(--accent);
 }
+
+/* --- Chuyển động (tắt hẳn khi người dùng bật "giảm chuyển động", xem utilities.css) --- */
+@keyframes ring-draw {
+  from {
+    stroke-dashoffset: 327;
+  }
+}
+
+@keyframes flame-flicker {
+  50% {
+    transform: scale(1.12) rotate(-4deg);
+  }
+}
+
+.today-hero {
+  animation: hero-in 0.4s var(--ease) backwards;
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.99);
+  }
+}
+
+.ring-fill {
+  animation: ring-draw 0.9s 0.15s var(--ease) backwards;
+}
+
+.hero-streak[data-state='done'] .hero-streak-figure app-icon {
+  display: inline-block;
+  animation: flame-flicker 1.8s ease-in-out infinite;
+}
+
+.hero-cta span {
+  display: inline-block;
+  transition: transform var(--dur) var(--ease);
+}
+
+.hero-cta:hover span {
+  transform: translateX(4px);
+}
+
+.plan-item {
+  animation: rise-in 0.3s var(--ease) backwards;
+}
+
+.plan-item:nth-child(2) {
+  animation-delay: 0.06s;
+}
+
+.plan-item:nth-child(3) {
+  animation-delay: 0.12s;
+}
+
+.plan-item:nth-child(n + 4) {
+  animation-delay: 0.18s;
+}
+
+.plan-item.is-focus .plan-check {
+  animation: focus-pulse 2.2s ease-out infinite;
+}
+
+@keyframes focus-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 10px transparent;
+  }
+}
+
+.plan-bar span {
+  animation: bar-grow 0.7s 0.2s var(--ease) backwards;
+}
+
+@keyframes bar-grow {
+  from {
+    width: 0;
+  }
+}
+
+.streak-week li.is-met .streak-dot {
+  animation: pop-in 0.35s var(--ease) backwards;
+}
+
+.skill-tile,
+.favorite-chip {
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+
+.skill-tile:hover,
+.favorite-chip:hover {
+  transform: translateY(-2px);
+}

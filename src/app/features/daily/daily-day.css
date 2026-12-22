@@ -163,3 +163,67 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* --- Chuyển động ------------------------------------------------------------- */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.hero {
+  animation: rise 0.35s var(--ease) backwards;
+}
+
+/* Đổi tab thì phần nội dung mới trồi lên, từng thẻ trễ một nhịp. */
+.qa > li,
+.terms > li {
+  animation: rise 0.3s var(--ease) backwards;
+}
+
+.qa > li:nth-child(2),
+.terms > li:nth-child(2) {
+  animation-delay: 0.05s;
+}
+
+.qa > li:nth-child(3),
+.terms > li:nth-child(3) {
+  animation-delay: 0.1s;
+}
+
+.qa > li:nth-child(n + 4),
+.terms > li:nth-child(n + 4) {
+  animation-delay: 0.15s;
+}
+
+.a {
+  animation: reveal 0.25s var(--ease) backwards;
+}
+
+.tab:active {
+  transform: scale(0.96);
+}
+
+.term-meaning.is-hidden {
+  transition: background-color var(--dur) var(--ease);
+}
+
+.term-row {
+  transition: background-color var(--dur) var(--ease);
+}
+
+.term-row:hover {
+  background: var(--bg-subtle);
+}
+
+.finish:has(input:checked) {
+  color: var(--success);
+}

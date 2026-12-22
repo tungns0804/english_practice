@@ -23,6 +23,7 @@ type Phase = 'setup' | 'run' | 'end';
   templateUrl: './daily-drill.html',
   styleUrl: './daily-drill.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '(document:keydown)': 'onKey($event)' },
 })
 export class DailyDrill {
   private readonly lang = inject(LanguageStore);
@@ -157,6 +158,28 @@ export class DailyDrill {
     const nextIndex = this.index() + 1;
     if (nextIndex >= this.queue().length) this.phase.set('end');
     else this.load(nextIndex);
+  }
+
+  /** Phím tắt khi đang luyện: Space lật thẻ, Enter sang câu kế, 1–4 chọn đáp án. */
+  protected onKey(event: KeyboardEvent): void {
+    if (this.phase() !== 'run' || event.ctrlKey || event.metaKey || event.altKey) return;
+    const target = event.target as HTMLElement | null;
+    if (target && /^(INPUT|TEXTAREA|BUTTON|SELECT)$/.test(target.tagName)) return;
+    const item = this.current();
+    if (!item) return;
+    const mode = this.mode();
+    if (mode === 'card') {
+      if (event.key === ' ' && !this.flipped()) this.flip();
+      else if (this.flipped() && event.key === 'ArrowRight') this.rate(true);
+      else if (this.flipped() && event.key === 'ArrowLeft') this.rate(false);
+      else return;
+    } else if (mode === 'quiz') {
+      const n = Number(event.key);
+      if (this.picked() === null && n >= 1 && n <= this.options().length) this.pick(this.options()[n - 1]);
+      else if (this.picked() !== null && event.key === 'Enter') this.next();
+      else return;
+    } else return;
+    event.preventDefault();
   }
 
   protected resetKnown(): void {

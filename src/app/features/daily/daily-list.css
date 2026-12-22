@@ -39,3 +39,22 @@
 .steps li.is-done::after {
   content: ' ✓';
 }
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.day-card {
+  animation: rise 0.3s var(--ease) backwards;
+}
+
+.day-card:active {
+  transform: scale(0.99);
+}
+
+.steps li {
+  transition: color var(--dur) var(--ease);
+}
