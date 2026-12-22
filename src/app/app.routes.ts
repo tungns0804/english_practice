@@ -91,6 +91,16 @@ export const routes: Routes = [
       import('./features/english-class/class-lesson').then((m) => m.ClassLessonPage),
   },
   {
+    path: 'daily',
+    title: 'route.daily',
+    loadComponent: () => import('./features/daily/daily-list').then((m) => m.DailyList),
+  },
+  {
+    path: 'daily/:id',
+    title: 'route.dailyDay',
+    loadComponent: () => import('./features/daily/daily-day').then((m) => m.DailyDayPage),
+  },
+  {
     path: 'practice',
     title: 'route.practice',
     canActivate: [practiceGuard],

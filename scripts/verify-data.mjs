@@ -17,6 +17,8 @@ import { fileURLToPath } from 'node:url';
 import { PASSIVE_FORMULAS, PASSIVE_SENTENCES } from '../src/app/core/exercises/passive-sentences.ts';
 import { findClozeSpan } from '../src/app/core/practice/cloze.ts';
 import { IELTS_TELEVISION } from '../src/app/core/english-class/lessons/ielts-television.ts';
+import { DAILY_2026_12_21 } from '../src/app/core/daily/days/2026-12-21.ts';
+import { drillItems } from '../src/app/core/daily/daily.model.ts';
 import { parseVocabulary } from './lesson-core.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -278,10 +280,32 @@ function checkClass() {
   log();
 }
 
+const DAILY_PRACTICES = [DAILY_2026_12_21];
+
+function checkDaily() {
+  log(`${c.bold}Daily Practice${c.reset}`);
+  const ids = new Set();
+  for (const day of DAILY_PRACTICES) {
+    const at = `ngày "${day.id}"`;
+    if (ids.has(day.id)) fail(`${at}: id bị trùng`);
+    ids.add(day.id);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day.id)) fail(`${at}: id phải dạng YYYY-MM-DD`);
+    if (day.listening.questions.some((q) => !q.question || !q.answer)) fail(`${at}: câu nghe thiếu câu hỏi/đáp án`);
+    if (day.speaking.questions.length === 0) fail(`${at}: không có câu hỏi Nói`);
+    const items = drillItems(day);
+    if (items.some((i) => !i.term.trim() || !i.meaning.trim())) fail(`${at}: có từ thiếu nghĩa`);
+    const terms = items.map((i) => i.term.toLowerCase());
+    for (const term of terms) if (terms.indexOf(term) !== terms.lastIndexOf(term)) fail(`${at}: từ "${term}" bị trùng`);
+  }
+  log(`  ${c.green}OK${c.reset} ${DAILY_PRACTICES.length} ngày`);
+  log();
+}
+
 checkPassive();
 checkVocabulary();
 checkBilingual();
 checkClass();
+checkDaily();
 
 log();
 if (errors === 0) {

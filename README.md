@@ -10,6 +10,7 @@ không máy chủ, không tài khoản, tiến độ lưu ở localStorage.
 | Khu | Đường dẫn | Nội dung |
 | --- | --- | --- |
 | Hôm nay | `/` | Chuỗi ngày học, mục tiêu trong ngày, thống kê 30 ngày. |
+| Daily Practice | `/daily` | Kế hoạch mỗi ngày: nghe (câu hỏi + đáp án), nói (viết câu trả lời, cụm hữu ích), từ mới và luyện từ (thẻ lật, trắc nghiệm, gõ lại). |
 | English Class | `/class` | Bài đã học trên lớp: bài mẫu (bấm cụm từ xem nghĩa, nghe đọc, ghi âm có bấm giờ), khung trả lời, ngữ pháp, từ vựng, bài tập có chấm điểm. |
 | Ngữ pháp | `/grammar` | 59 bài tuần tự cho TOEIC Part 5 & 6. Đạt ≥ 70% mở bài kế tiếp. |
 | Các thì | `/tenses` | 12 thì: công thức, cách dùng, dấu hiệu, câu ví dụ, luyện tập. |
@@ -29,6 +30,10 @@ npm run build:pages  # bản build cho GitHub Pages
 ```
 
 ## Thêm nội dung
+
+**Ngày Daily Practice** — tạo `src/app/core/daily/days/<YYYY-MM-DD>.ts` theo kiểu
+`DailyPractice` (xem `2026-12-21.ts`), thêm vào đầu mảng trong `daily-practices.ts` và
+vào `scripts/verify-data.mjs` nếu cần.
 
 **Bài English Class** — tạo `src/app/core/english-class/lessons/<ten-bai>.ts` theo
 kiểu `ClassLesson` (xem bài mẫu `ielts-television.ts`), rồi thêm vào đầu mảng

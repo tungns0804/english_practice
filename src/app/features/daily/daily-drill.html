@@ -1,0 +1,229 @@
+<div class="drill stack stack-lg">
+  @switch (phase()) {
+    @case ('setup') {
+      <div class="card">
+        <div class="card-body stack stack-lg">
+          <div class="stack stack-sm">
+            <h2 class="drill-h">{{ t('daily.drill.mode') }}</h2>
+            <div class="seg" role="radiogroup" [attr.aria-label]="t('daily.drill.mode')">
+              @for (m of ['card', 'quiz', 'type']; track m) {
+                <button
+                  type="button"
+                  role="radio"
+                  class="seg-btn"
+                  [class.is-active]="mode() === m"
+                  [attr.aria-checked]="mode() === m"
+                  (click)="mode.set($any(m))"
+                >
+                  @switch (m) {
+                    @case ('card') {
+                      {{ t('daily.drill.modeCard') }}
+                    }
+                    @case ('quiz') {
+                      {{ t('daily.drill.modeQuiz') }}
+                    }
+                    @case ('type') {
+                      {{ t('daily.drill.modeType') }}
+                    }
+                  }
+                </button>
+              }
+            </div>
+            <p class="muted small">
+              @switch (mode()) {
+                @case ('card') {
+                  {{ t('daily.drill.hintCard') }}
+                }
+                @case ('quiz') {
+                  {{ t('daily.drill.hintQuiz') }}
+                }
+                @case ('type') {
+                  {{ t('daily.drill.hintType') }}
+                }
+              }
+            </p>
+          </div>
+
+          <div class="stack stack-sm">
+            <h2 class="drill-h">{{ t('daily.drill.pool') }}</h2>
+            <div class="seg" role="radiogroup" [attr.aria-label]="t('daily.drill.pool')">
+              @for (p of pools(); track p.id) {
+                <button
+                  type="button"
+                  role="radio"
+                  class="seg-btn"
+                  [class.is-active]="pool() === p.id"
+                  [attr.aria-checked]="pool() === p.id"
+                  (click)="pool.set(p.id)"
+                >
+                  {{ t(p.key) }} <span class="seg-count tnum">{{ p.count }}</span>
+                </button>
+              }
+            </div>
+          </div>
+
+          <div class="row">
+            <button type="button" class="btn btn-primary" [disabled]="poolItems().length === 0" (click)="start()">
+              {{ t('daily.drill.start', { count: poolItems().length }) }}
+            </button>
+            <span class="spacer"></span>
+            <span class="small muted tnum">
+              {{ t('daily.drill.known', { known: known().size, total: items().length }) }}
+            </span>
+            @if (known().size > 0) {
+              <button type="button" class="btn btn-sm" (click)="resetKnown()">
+                {{ t('daily.drill.resetKnown') }}
+              </button>
+            }
+          </div>
+        </div>
+      </div>
+    }
+
+    @case ('run') {
+      @if (current(); as item) {
+        <div class="row small muted">
+          <span class="tnum">{{ t('daily.drill.progress', { current: index() + 1, total: queue().length }) }}</span>
+          <span class="spacer"></span>
+          <button type="button" class="btn btn-sm" (click)="backToSetup()">{{ t('daily.drill.quit') }}</button>
+        </div>
+        <div class="bar" aria-hidden="true">
+          <span [style.width.%]="(index() / queue().length) * 100"></span>
+        </div>
+
+        <div class="card">
+          <div class="card-body stack stack-lg">
+            @switch (mode()) {
+              @case ('card') {
+                <div class="face">
+                  <strong class="term" lang="en">{{ item.term }}</strong>
+                  <app-speak [text]="item.term" />
+                </div>
+                @if (item.hint) {
+                  <span class="faint small">{{ item.hint }}</span>
+                }
+                @if (flipped()) {
+                  <p class="meaning">{{ item.meaning }}</p>
+                  <div class="row">
+                    <button type="button" class="btn btn-danger" (click)="rate(false)">
+                      {{ t('daily.drill.again') }}
+                    </button>
+                    <button type="button" class="btn btn-primary" (click)="rate(true)">
+                      {{ t('daily.drill.gotIt') }}
+                    </button>
+                  </div>
+                } @else {
+                  <div><button type="button" class="btn" (click)="flip()">{{ t('daily.drill.flip') }}</button></div>
+                }
+              }
+
+              @case ('quiz') {
+                <div class="face">
+                  <strong class="term" lang="en">{{ item.term }}</strong>
+                  <app-speak [text]="item.term" />
+                </div>
+                @if (item.hint) {
+                  <span class="faint small">{{ item.hint }}</span>
+                }
+                <div class="options">
+                  @for (o of options(); track o) {
+                    <button
+                      type="button"
+                      class="option"
+                      [class.is-right]="picked() !== null && o === item.meaning"
+                      [class.is-wrong]="picked() === o && o !== item.meaning"
+                      [disabled]="picked() !== null"
+                      (click)="pick(o)"
+                    >
+                      {{ o }}
+                    </button>
+                  }
+                </div>
+                @if (picked() !== null) {
+                  <div class="row">
+                    <span [class]="lastRight() ? 'ok' : 'bad'">
+                      {{ lastRight() ? t('daily.drill.right') : t('daily.drill.wrong') }}
+                    </span>
+                    <span class="spacer"></span>
+                    <button type="button" class="btn btn-primary" (click)="next()">{{ t('daily.drill.next') }}</button>
+                  </div>
+                }
+              }
+
+              @case ('type') {
+                <p class="meaning">{{ item.meaning }}</p>
+                @if (item.hint) {
+                  <span class="faint small">{{ item.hint }}</span>
+                }
+                <form class="stack stack-sm" (submit)="$event.preventDefault(); checked() ? next() : check()">
+                  <input
+                    type="text"
+                    class="input"
+                    lang="en"
+                    autocomplete="off"
+                    autocapitalize="off"
+                    spellcheck="false"
+                    [placeholder]="t('daily.drill.typePlaceholder')"
+                    [attr.aria-label]="t('daily.drill.typePlaceholder')"
+                    [value]="typed()"
+                    [disabled]="checked()"
+                    (input)="typed.set($any($event.target).value)"
+                  />
+                  @if (checked()) {
+                    <div class="row">
+                      <span [class]="lastRight() ? 'ok' : 'bad'">
+                        {{ lastRight() ? t('daily.drill.right') : t('daily.drill.answer', { answer: item.term }) }}
+                      </span>
+                      <app-speak [text]="item.term" />
+                      <span class="spacer"></span>
+                      <button type="submit" class="btn btn-primary">{{ t('daily.drill.next') }}</button>
+                    </div>
+                  } @else {
+                    <div>
+                      <button type="submit" class="btn btn-primary" [disabled]="!typed().trim()">
+                        {{ t('daily.drill.check') }}
+                      </button>
+                    </div>
+                  }
+                </form>
+              }
+            }
+          </div>
+        </div>
+      }
+    }
+
+    @case ('end') {
+      <div class="card">
+        <div class="card-body stack stack-lg">
+          <h2 class="drill-h">{{ t('daily.drill.done') }}</h2>
+          <p class="score tnum">
+            {{ t('daily.drill.score', { correct: correctCount(), total: queue().length }) }}
+          </p>
+          @if (wrong().length > 0) {
+            <div class="stack stack-sm">
+              <h3 class="drill-sub">{{ t('daily.drill.toReview') }}</h3>
+              <ul class="review">
+                @for (w of wrong(); track w.id) {
+                  <li>
+                    <strong lang="en">{{ w.term }}</strong> — {{ w.meaning }}
+                  </li>
+                }
+              </ul>
+            </div>
+          } @else {
+            <p class="ok">{{ t('daily.drill.perfect') }}</p>
+          }
+          <div class="row">
+            @if (wrong().length > 0) {
+              <button type="button" class="btn btn-primary" (click)="retryWrong()">
+                {{ t('daily.drill.retryWrong', { count: wrong().length }) }}
+              </button>
+            }
+            <button type="button" class="btn" (click)="backToSetup()">{{ t('daily.drill.again2') }}</button>
+          </div>
+        </div>
+      </div>
+    }
+  }
+</div>

@@ -1,0 +1,32 @@
+<div class="container page">
+  <div class="stack stack-xl">
+    <header class="page-head">
+      <h1>{{ t('daily.listTitle') }}</h1>
+      <p class="muted">{{ t('daily.listLead') }}</p>
+    </header>
+
+    <div class="day-list">
+      @for (day of days; track day.id) {
+        @let s = store.of(day.id);
+        <a [routerLink]="['/daily', day.id]" class="card day-card">
+          <div class="card-body stack stack-sm">
+            <div class="row">
+              <span class="badge badge-accent">{{ t('daily.week', { week: day.week }) }}</span>
+              <span class="badge">{{ day.level }}</span>
+              <span class="spacer"></span>
+              <span class="faint small tnum">📅 {{ formatDay(day.id) }}</span>
+            </div>
+            <h2>{{ day.topic }}</h2>
+            <ul class="steps small">
+              <li [class.is-done]="s.listeningDone">🎧 {{ t('daily.tab.listening') }}</li>
+              <li [class.is-done]="s.speakingDone">🗣️ {{ t('daily.tab.speaking') }}</li>
+              <li [class.is-done]="s.known.length === day.speaking.vocab.length + day.extraVocab.length">
+                📚 {{ t('daily.wordsKnown', { known: s.known.length, total: day.speaking.vocab.length + day.extraVocab.length }) }}
+              </li>
+            </ul>
+          </div>
+        </a>
+      }
+    </div>
+  </div>
+</div>

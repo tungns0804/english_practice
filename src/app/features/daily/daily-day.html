@@ -1,0 +1,175 @@
+<div class="container page">
+  @if (day(); as day) {
+    @let s = state()!;
+    <div class="stack stack-xl">
+      <header class="stack stack-sm">
+        <a routerLink="/daily" class="small back-link">← {{ t('daily.back') }}</a>
+        <div class="hero">
+          <div class="row hero-badges">
+            <span class="badge badge-accent">{{ t('daily.week', { week: day.week }) }}</span>
+            <span class="badge">{{ day.level }}</span>
+            <span class="badge tnum">📅 {{ formatDay(day.id) }}</span>
+          </div>
+          <h1>{{ day.topic }}</h1>
+          <p class="muted">{{ t('daily.subtitle') }}</p>
+        </div>
+      </header>
+
+      <nav class="tabs" [attr.aria-label]="t('daily.tabs')">
+        @for (item of tabs; track item.id) {
+          <button
+            type="button"
+            class="tab"
+            [class.is-active]="tab() === item.id"
+            [attr.aria-current]="tab() === item.id ? 'page' : null"
+            (click)="go(item.id)"
+          >
+            <span aria-hidden="true">{{ item.icon }}</span> {{ t(item.key) }}
+          </button>
+        }
+      </nav>
+
+      @switch (tab()) {
+        @case ('listening') {
+          <section class="stack stack-lg">
+            @if (day.listening.videoUrl; as url) {
+              <a class="btn btn-primary" [href]="url" target="_blank" rel="noopener">
+                ▶ {{ t('daily.watch') }}
+              </a>
+            }
+            <ol class="qa">
+              @for (q of day.listening.questions; track $index) {
+                <li class="card">
+                  <div class="card-body stack stack-sm">
+                    <p class="q" lang="en">{{ q.question }}</p>
+                    @if (shown().has($index)) {
+                      <p class="a" lang="en">
+                        {{ q.answer }}
+                        <app-speak [text]="q.answer" />
+                      </p>
+                    }
+                    <div>
+                      <button type="button" class="btn btn-sm" (click)="toggleAnswer($index)">
+                        {{ shown().has($index) ? t('daily.hideAnswer') : t('daily.showAnswer') }}
+                      </button>
+                    </div>
+                  </div>
+                </li>
+              }
+            </ol>
+            <label class="finish">
+              <input type="checkbox" class="checkbox" [checked]="s.listeningDone" (change)="setListeningDone($event)" />
+              {{ t('daily.finish') }}
+            </label>
+          </section>
+        }
+
+        @case ('speaking') {
+          <section class="stack stack-lg">
+            <ol class="qa">
+              @for (q of day.speaking.questions; track $index) {
+                <li class="card">
+                  <div class="card-body stack stack-sm">
+                    <p class="q" lang="en">
+                      {{ q }}
+                      <app-speak [text]="q" />
+                    </p>
+                    <textarea
+                      class="input"
+                      rows="3"
+                      lang="en"
+                      [placeholder]="t('daily.answerPlaceholder')"
+                      [attr.aria-label]="t('daily.answerPlaceholder')"
+                      [value]="s.answers[$index]"
+                      (change)="setAnswer($index, $event)"
+                    ></textarea>
+                  </div>
+                </li>
+              }
+            </ol>
+
+            <div class="stack stack-sm">
+              <div class="row">
+                <h2 class="sec-h">{{ t('daily.usefulVocab') }}</h2>
+                <span class="spacer"></span>
+                <label class="small">
+                  <input type="checkbox" class="checkbox" [checked]="hideMeaning()" (change)="toggleHide()" />
+                  {{ t('daily.hideMeaning') }}
+                </label>
+              </div>
+              <ul class="terms">
+                @for (p of day.speaking.vocab; track p.term; let i = $index) {
+                  <li class="term-row">
+                    <span class="term-name">
+                      <strong lang="en">{{ p.term }}</strong>
+                      <app-speak [text]="p.term" />
+                    </span>
+                    <button
+                      type="button"
+                      class="term-meaning"
+                      [class.is-hidden]="isHidden('s' + i)"
+                      [disabled]="!isHidden('s' + i)"
+                      (click)="reveal('s' + i)"
+                    >
+                      {{ p.meaning }}
+                    </button>
+                  </li>
+                }
+              </ul>
+            </div>
+
+            <div class="notice">📝 {{ day.speaking.note }}</div>
+
+            <label class="finish">
+              <input type="checkbox" class="checkbox" [checked]="s.speakingDone" (change)="setSpeakingDone($event)" />
+              {{ t('daily.finish') }}
+            </label>
+          </section>
+        }
+
+        @case ('vocab') {
+          <section class="stack stack-sm">
+            <div class="row">
+              <h2 class="sec-h">{{ t('daily.extraVocab') }}</h2>
+              <span class="spacer"></span>
+              <label class="small">
+                <input type="checkbox" class="checkbox" [checked]="hideMeaning()" (change)="toggleHide()" />
+                {{ t('daily.hideMeaning') }}
+              </label>
+            </div>
+            <ul class="terms">
+              @for (w of day.extraVocab; track w.term; let i = $index) {
+                <li class="term-row">
+                  <span class="term-name">
+                    <strong lang="en">{{ w.term }}</strong>
+                    <span class="faint small">{{ w.pos }}</span>
+                    <span class="badge">{{ w.level }}</span>
+                    <app-speak [text]="w.term" />
+                  </span>
+                  <button
+                    type="button"
+                    class="term-meaning"
+                    [class.is-hidden]="isHidden('e' + i)"
+                    [disabled]="!isHidden('e' + i)"
+                    (click)="reveal('e' + i)"
+                  >
+                    {{ w.meaning }}
+                  </button>
+                </li>
+              }
+            </ul>
+          </section>
+        }
+
+        @case ('drill') {
+          <app-daily-drill [dayId]="day.id" [items]="items()" />
+        }
+      }
+    </div>
+  } @else {
+    <div class="stack">
+      <p class="muted">{{ t('daily.notFound') }}</p>
+      <a routerLink="/daily" class="btn">{{ t('daily.back') }}</a>
+    </div>
+  }
+</div>

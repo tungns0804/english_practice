@@ -1,0 +1,41 @@
+.day-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr));
+  gap: var(--sp-4);
+}
+
+.day-card {
+  display: block;
+  border-left: 4px solid var(--brand);
+  color: inherit;
+  transition: box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+
+.day-card:hover {
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+.day-card h2 {
+  margin: var(--sp-1) 0 0;
+  font-size: var(--fs-xl);
+  color: var(--brand);
+}
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  color: var(--text-muted);
+}
+
+.steps li.is-done {
+  color: var(--success);
+}
+
+.steps li.is-done::after {
+  content: ' ✓';
+}
