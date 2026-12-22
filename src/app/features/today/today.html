@@ -1,113 +1,96 @@
 <div class="container page">
   <div class="stack stack-xl">
-    <section class="page-head">
-      <h1>{{ t('today.title') }}</h1>
-      <p>{{ t('today.subtitle') }}</p>
+    <!-- ── Việc nên làm NGAY: một khối, một nút, dựng theo trang Hôm nay của minano_nihongo.
+         `focus` là việc CHƯA XONG đầu tiên của kế hoạch nên luôn khớp danh sách bên dưới. -->
+    <section class="today-hero" [class.is-done]="planDone()">
+      <div class="hero-main">
+        <h1 class="hero-eyebrow">{{ t('today.title') }}</h1>
+        @if (focus(); as item) {
+          <p class="hero-title">{{ item.title }}</p>
+          <p class="hero-detail">{{ item.detail }}</p>
+          <div class="hero-actions">
+            <a class="btn btn-lg hero-cta" [routerLink]="item.path">
+              {{ t(item.actionKey) }}
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        } @else {
+          <p class="hero-title">{{ t('plan.allDone') }}</p>
+          <div class="hero-actions">
+            <a class="btn btn-lg hero-cta" routerLink="/daily">
+              {{ t('today.hero.more') }}
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        }
+      </div>
+
+      <div class="hero-stats">
+        <div
+          class="goal-ring"
+          role="img"
+          [attr.aria-label]="t('streak.today') + ': ' + t('streak.todayCount', { answered: answered(), goal: goal() })"
+        >
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="ring-track" cx="60" cy="60" r="52" />
+            <circle
+              class="ring-fill"
+              cx="60"
+              cy="60"
+              r="52"
+              [attr.stroke-dasharray]="ringLength"
+              [attr.stroke-dashoffset]="ringOffset()"
+            />
+          </svg>
+          <span class="ring-label">
+            <span class="ring-num"><strong>{{ answered() }}</strong>/{{ goal() }}</span>
+            <span class="ring-cap">{{ t('streak.today') }}</span>
+          </span>
+        </div>
+        <div class="hero-streak" [attr.data-state]="streak().state">
+          <span class="hero-streak-figure">
+            <app-icon name="flame" />
+            <strong>{{ streak().current }}</strong>
+          </span>
+          <span class="hero-streak-unit">{{ t('streak.unit', { count: streak().current }) }}</span>
+          <span class="hero-streak-hint">{{ streakHint() }}</span>
+        </div>
+      </div>
     </section>
 
-    <!-- ── Chuỗi ngày học + kế hoạch hôm nay ─────────────────────────────────
-         Hai thứ người học cần thấy đầu tiên mỗi sáng: "mình đang giữ được bao lâu"
-         và "hôm nay làm gì cho đủ". -->
-    <div class="hero-grid">
-      <section class="card streak-card" [attr.data-state]="streak().state">
-        <div class="card-body stack">
-          <h2 class="today-card-title">
-            <app-icon name="flame" />
-            {{ t('streak.title') }}
-          </h2>
-
-          <div class="streak-figure">
-            <strong>{{ streak().current }}</strong>
-            <span>{{ t('streak.unit', { count: streak().current }) }}</span>
-          </div>
-          <p class="streak-hint">{{ streakHint() }}</p>
-
-          <div class="streak-today">
-            <div class="streak-today-row">
-              <span>{{ t('streak.today') }}</span>
-              <strong>{{ t('streak.todayCount', { answered: answered(), goal: goal() }) }}</strong>
-            </div>
-            <span class="plan-bar streak-bar" aria-hidden="true"><span [style.width.%]="goalPercent()"></span></span>
-          </div>
-
-          <!-- Bảy ngày gần nhất: chấm đặc là ngày đạt mục tiêu. -->
-          <ol class="streak-week" [attr.aria-label]="t('streak.weekAria')">
-            @for (day of week(); track day.day) {
-              <li [class.is-met]="day.met" [class.is-today]="day.isToday">
-                <span class="streak-dot" aria-hidden="true">
-                  @if (day.met) {
-                    <app-icon name="flame" />
+    <div class="today-grid">
+      <div class="today-main">
+        <section class="card plan-card">
+          <div class="card-body stack">
+            <h2 class="today-card-title">
+              <app-icon name="calendar" />
+              {{ t('plan.title') }}
+            </h2>
+            <ol class="plan-list">
+              @for (item of plan(); track item.id) {
+                <li class="plan-item" [class.is-done]="item.done" [class.is-focus]="item === focus()">
+                  <span class="plan-check" aria-hidden="true">
+                    @if (item.done) {
+                      <app-icon name="check" />
+                    } @else {
+                      <app-icon [name]="item.icon" />
+                    }
+                  </span>
+                  <div class="plan-main">
+                    <span class="plan-title">{{ item.title }}</span>
+                    <span class="plan-detail">{{ item.detail }}</span>
+                    @if (!item.done && item.percent > 0) {
+                      <span class="plan-bar" aria-hidden="true"><span [style.width.%]="item.percent"></span></span>
+                    }
+                  </div>
+                  @if (!item.done) {
+                    <a class="btn btn-sm" [routerLink]="item.path">{{ t(item.actionKey) }}</a>
                   }
-                </span>
-                <span class="streak-dow">{{ t(day.label) }}</span>
-                <span class="sr-only">{{ t(day.met ? 'streak.dayMet' : 'streak.dayMissed') }}</span>
-              </li>
-            }
-          </ol>
-
-          <p class="small muted streak-best">{{ t('streak.best', { count: streak().best }) }}</p>
-        </div>
-      </section>
-
-      <section class="card plan-card">
-        <div class="card-body stack">
-          <h2 class="today-card-title">
-            <app-icon name="calendar" />
-            {{ t('plan.title') }}
-          </h2>
-
-          @if (planDone()) {
-            <p class="notice notice-success plan-all-done">{{ t('plan.allDone') }}</p>
-          }
-
-          <ol class="plan-list">
-            @for (item of plan(); track item.id) {
-              <li class="plan-item" [class.is-done]="item.done">
-                <span class="plan-check" aria-hidden="true">
-                  @if (item.done) {
-                    <app-icon name="check" />
-                  } @else {
-                    <app-icon [name]="item.icon" />
-                  }
-                </span>
-                <div class="plan-main">
-                  <span class="plan-title">{{ item.title }}</span>
-                  <span class="plan-detail">{{ item.detail }}</span>
-                  <span class="plan-bar" aria-hidden="true"><span [style.width.%]="item.percent"></span></span>
-                </div>
-                @if (!item.done) {
-                  <a class="btn btn-sm" [class.btn-primary]="$first" [routerLink]="item.path">
-                    {{ t(item.actionKey) }}
-                  </a>
-                }
-              </li>
-            }
-          </ol>
-
-          <!-- Mục tiêu số câu mỗi ngày + cách tính chuỗi. -->
-          <div class="goal-row">
-            <span class="small muted">{{ t('streak.goal') }}</span>
-            <div class="goal-options" role="group" [attr.aria-label]="t('streak.goal')">
-              @for (choice of goalChoices; track choice) {
-                <button
-                  type="button"
-                  class="goal-option"
-                  [class.is-active]="goal() === choice"
-                  [attr.aria-pressed]="goal() === choice"
-                  (click)="setGoal(choice)"
-                >
-                  {{ choice }}
-                </button>
+                </li>
               }
-            </div>
+            </ol>
           </div>
-          <details class="how-it-works">
-            <summary>{{ t('streak.how.title') }}</summary>
-            <p class="small muted">{{ t('streak.how.body', { goal: goal() }) }}</p>
-          </details>
-        </div>
-      </section>
-    </div>
+        </section>
 
     <!-- ── Thống kê học tập ──────────────────────────────────────────────────── -->
     <section class="card stats-card">
@@ -178,6 +161,81 @@
       </div>
     </section>
 
+      </div>
+
+      <aside class="today-aside">
+        <section class="card streak-card" [attr.data-state]="streak().state">
+          <div class="card-body stack">
+            <h2 class="today-card-title">
+              <app-icon name="flame" />
+              {{ t('streak.title') }}
+            </h2>
+          <!-- Bảy ngày gần nhất: chấm đặc là ngày đạt mục tiêu. -->
+          <ol class="streak-week" [attr.aria-label]="t('streak.weekAria')">
+            @for (day of week(); track day.day) {
+              <li [class.is-met]="day.met" [class.is-today]="day.isToday">
+                <span class="streak-dot" aria-hidden="true">
+                  @if (day.met) {
+                    <app-icon name="flame" />
+                  }
+                </span>
+                <span class="streak-dow">{{ t(day.label) }}</span>
+                <span class="sr-only">{{ t(day.met ? 'streak.dayMet' : 'streak.dayMissed') }}</span>
+              </li>
+            }
+          </ol>
+            <p class="small muted streak-best">{{ t('streak.best', { count: streak().best }) }}</p>
+
+            <div class="goal-row">
+              <span class="small muted">{{ t('streak.goal') }}</span>
+              <div class="goal-options" role="group" [attr.aria-label]="t('streak.goal')">
+                @for (choice of goalChoices; track choice) {
+                  <button
+                    type="button"
+                    class="goal-option"
+                    [class.is-active]="goal() === choice"
+                    [attr.aria-pressed]="goal() === choice"
+                    (click)="setGoal(choice)"
+                  >
+                    {{ choice }}
+                  </button>
+                }
+              </div>
+            </div>
+            <details class="how-it-works">
+              <summary>{{ t('streak.how.title') }}</summary>
+              <p class="small muted">{{ t('streak.how.body', { goal: goal() }) }}</p>
+            </details>
+          </div>
+        </section>
+
+    <!-- ── Mục đã đánh dấu ★ ─────────────────────────────────────────────────── -->
+    <section class="card">
+      <div class="card-body stack">
+        <h2 class="today-card-title">
+          <app-icon name="star" class="favorite-icon" />
+          {{ t('home.favorites.title') }}
+          @if (totalFavorites() > 0) {
+            <span class="badge badge-warning tnum">{{ t('home.favorites.count', { count: totalFavorites() }) }}</span>
+          }
+        </h2>
+        @if (favoriteSections().length === 0) {
+          <p class="muted small">{{ t('home.favorites.empty') }}</p>
+        } @else {
+          <div class="favorite-row">
+            @for (section of favoriteSections(); track section.id) {
+              <a [routerLink]="section.link" class="favorite-chip">
+                <span>{{ section.name }}</span>
+                <span class="favorite-count tnum">★ {{ section.count }}</span>
+              </a>
+            }
+          </div>
+        }
+      </div>
+    </section>
+      </aside>
+    </div>
+
     <!-- ── Bốn khu học ─────────────────────────────────────────────────────────── -->
     <section class="stack">
       <h2 class="section-title">{{ t('today.skills.title') }}</h2>
@@ -235,29 +293,5 @@
       </div>
     </section>
 
-    <!-- ── Mục đã đánh dấu ★ ─────────────────────────────────────────────────── -->
-    <section class="card">
-      <div class="card-body stack">
-        <h2 class="today-card-title">
-          <app-icon name="star" class="favorite-icon" />
-          {{ t('home.favorites.title') }}
-          @if (totalFavorites() > 0) {
-            <span class="badge badge-warning tnum">{{ t('home.favorites.count', { count: totalFavorites() }) }}</span>
-          }
-        </h2>
-        @if (favoriteSections().length === 0) {
-          <p class="muted small">{{ t('home.favorites.empty') }}</p>
-        } @else {
-          <div class="favorite-row">
-            @for (section of favoriteSections(); track section.id) {
-              <a [routerLink]="section.link" class="favorite-chip">
-                <span>{{ section.name }}</span>
-                <span class="favorite-count tnum">★ {{ section.count }}</span>
-              </a>
-            }
-          </div>
-        }
-      </div>
-    </section>
   </div>
 </div>

@@ -2,6 +2,8 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { RouterLink } from '@angular/router';
 
 import { ActivityStore } from '../../core/activity/activity-store';
+import { DAILY_PRACTICES } from '../../core/daily/daily-practices';
+import { DailyStore } from '../../core/daily/daily-store';
 import { GOAL_CHOICES } from '../../core/activity/activity.model';
 import { EXERCISES } from '../../core/exercises/exercise.model';
 import { PASSIVE_SENTENCES } from '../../core/exercises/passive-sentences';
@@ -68,6 +70,7 @@ export class Today {
   private readonly lessons = inject(LessonStore);
   private readonly favorites = inject(FavoriteStore);
   private readonly grammar = inject(GrammarProgressStore);
+  private readonly daily = inject(DailyStore);
   protected readonly activity = inject(ActivityStore);
 
   protected readonly t = this.lang.t.bind(this.lang);
@@ -113,6 +116,29 @@ export class Today {
     const next = this.nextGrammar();
     const nextPath = next ? ['/grammar', next.id] : ['/grammar'];
     const passedToday = this.grammar.passedToday();
+    const day = DAILY_PRACTICES[0];
+    const dailyState = day ? this.daily.of(day.id) : null;
+    const dailyParts = day && dailyState
+      ? [
+          dailyState.listeningDone,
+          dailyState.speakingDone,
+          dailyState.known.length >= day.speaking.vocab.length + day.extraVocab.length,
+        ]
+      : [];
+    const dailyItems: PlanItem[] = day
+      ? [
+          {
+            id: 'daily',
+            icon: 'check',
+            title: this.t('plan.daily', { topic: day.topic }),
+            detail: this.t('plan.daily.detail', { done: dailyParts.filter(Boolean).length, total: dailyParts.length }),
+            percent: (dailyParts.filter(Boolean).length / dailyParts.length) * 100,
+            done: dailyParts.every(Boolean),
+            path: ['/daily', day.id],
+            actionKey: 'plan.go.daily',
+          },
+        ]
+      : [];
     return [
       {
         id: 'goal',
@@ -139,8 +165,16 @@ export class Today {
         path: nextPath,
         actionKey: 'plan.go.grammar',
       },
+      ...dailyItems,
     ];
   });
+
+  /** Việc chưa xong đầu tiên: đích của nút lớn ở đầu trang. */
+  protected readonly focus = computed(() => this.plan().find((item) => !item.done) ?? null);
+
+  /** Vòng mục tiêu: chu vi và phần chưa tô. */
+  protected readonly ringLength = 2 * Math.PI * 52;
+  protected readonly ringOffset = computed(() => this.ringLength * (1 - this.goalPercent() / 100));
 
   protected readonly planDone = computed(() => this.plan().every((item) => item.done));
 

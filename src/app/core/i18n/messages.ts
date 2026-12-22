@@ -224,10 +224,6 @@ export const MESSAGES = {
 
   // ── Trang Hôm nay ──────────────────────────────────────────────────────
   'today.title': { vi: 'Hôm nay học gì?', en: 'What shall we study today?' },
-  'today.subtitle': {
-    vi: 'Giữ chuỗi ngày học, đi tiếp bài ngữ pháp đang dở, và xem mình đã tiến tới đâu.',
-    en: 'Keep your streak, continue the grammar lesson you left off, and see how far you have come.',
-  },
   'today.skills.title': { vi: 'Các khu học', en: 'Study areas' },
 
   // ── Chuỗi ngày học (core/activity) ─────────────────────────────────────
@@ -283,6 +279,10 @@ export const MESSAGES = {
     vi: 'Xong kế hoạch hôm nay — hẹn gặp lại ngày mai! 🎉',
     en: "Today's plan is done — see you tomorrow! 🎉",
   },
+  'plan.daily': { vi: 'Daily Practice: {topic}', en: 'Daily Practice: {topic}' },
+  'plan.daily.detail': { vi: 'Xong {done}/{total} phần (nghe, nói, từ mới)', en: '{done}/{total} parts done (listening, speaking, words)' },
+  'plan.go.daily': { vi: 'Vào học', en: 'Start' },
+  'today.hero.more': { vi: 'Học thêm', en: 'Study more' },
   'plan.go.learn': { vi: 'Học tiếp', en: 'Keep going' },
   'plan.go.grammar': { vi: 'Vào bài', en: 'Open lesson' },
 
