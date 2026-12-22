@@ -7,6 +7,7 @@ export const DAILY_2026_12_21: DailyPractice = {
   level: 'Foundation',
   topic: 'Travel',
   listening: {
+    videoUrl: 'https://www.youtube.com/watch?v=gOMypAhVaXE&list=PLG4aOWLPpiU94F3pJvdfOSvoPgx1fxbwN&index=1',
     questions: [
       {
         question: 'What countries did the speaker travel to during their backpacking trip in Europe?',
