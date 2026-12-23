@@ -1,0 +1,50 @@
+<div class="container page">
+  <div class="stack stack-xl">
+    <header class="page-head">
+      <h1>{{ t('translate.title') }}</h1>
+      <p class="muted">{{ t('translate.lead') }}</p>
+    </header>
+
+    <section class="card launch">
+      <div class="card-body stack">
+        <div class="demo" aria-hidden="true">
+          <p class="demo-line">Chào anh, anh đi mấy người ạ?</p>
+          <p class="demo-line is-current">Cho tôi một bàn cho hai người, gần cửa sổ nhé.</p>
+          <p class="demo-line is-next">Vâng, mời anh đi lối này.</p>
+        </div>
+        <div class="row launch-actions">
+          <a class="btn btn-primary btn-lg" [href]="url" target="_blank" rel="noopener">
+            {{ t('translate.open') }} ↗
+          </a>
+        </div>
+        <p class="faint small">{{ t('translate.openNote') }}</p>
+      </div>
+    </section>
+
+    <div class="two-col">
+      <section class="stack">
+        <h2 class="section-title">{{ t('translate.howTitle') }}</h2>
+        <ol class="steps">
+          @for (key of steps; track key; let i = $index) {
+            <li>
+              <span class="step-num tnum">{{ i + 1 }}</span>
+              <span>{{ t(key) }}</span>
+            </li>
+          }
+        </ol>
+      </section>
+
+      <section class="stack">
+        <h2 class="section-title">{{ t('translate.levelsTitle') }}</h2>
+        <ul class="levels">
+          @for (level of levels; track level.id) {
+            <li>
+              <span class="badge badge-accent">{{ level.id }}</span>
+              <span class="small">{{ t(level.key) }}</span>
+            </li>
+          }
+        </ul>
+      </section>
+    </div>
+  </div>
+</div>

@@ -45,6 +45,7 @@ export const MESSAGES = {
   'app.nav.grammar': { vi: 'Ngữ pháp', en: 'Grammar' },
   'app.nav.speaking': { vi: 'Luyện nói', en: 'Speaking' },
   'app.nav.daily': { vi: 'Daily', en: 'Daily' },
+  'app.nav.translate': { vi: 'Luyện dịch', en: 'Translate' },
   'app.nav.class': { vi: 'English Class', en: 'English Class' },
   'app.language.switch': { vi: 'Chuyển sang {name}', en: 'Switch to {name}' },
   'app.breadcrumb': { vi: 'Bạn đang ở', en: 'You are here' },
@@ -75,22 +76,51 @@ export const MESSAGES = {
   'route.grammarLesson': { vi: 'Bài học ngữ pháp', en: 'Grammar lesson' },
   'route.speaking': { vi: 'Luyện nói theo chủ đề', en: 'Speaking by topic' },
   'route.speakingTopic': { vi: 'Chủ đề luyện nói', en: 'Speaking topic' },
+  'route.translate': { vi: 'Luyện dịch Việt → Anh', en: 'Vietnamese → English translation' },
   'route.daily': { vi: 'Daily Practice — luyện tập mỗi ngày', en: 'Daily Practice' },
   'route.dailyDay': { vi: 'Bài luyện trong ngày', en: 'Daily lesson' },
   'route.class': { vi: 'English Class — bài học trên lớp', en: 'English Class — lessons from class' },
   'route.classLesson': { vi: 'Bài học trên lớp', en: 'Class lesson' },
 
   // ── English Class ──────────────────────────────────────────────────────
+  // ── Luyện dịch ─────────────────────────────────────────────────────────
+  'translate.title': { vi: 'Luyện dịch Việt → Anh', en: 'Vietnamese → English translation' },
+  'translate.lead': {
+    vi: 'Claude soạn một đoạn hội thoại theo level và chủ đề bạn chọn. Bạn dịch từng câu, Claude chấm theo ý nghĩa nên nhiều cách nói đều được tính đúng.',
+    en: 'Claude writes a dialogue at your level and topic. You translate it line by line, and Claude grades by meaning, so different wordings can all be right.',
+  },
+  'translate.open': { vi: 'Mở trang luyện dịch', en: 'Open the translation page' },
+  'translate.openNote': {
+    vi: 'Trang nằm trên claude.ai, mở ở tab mới. Cần đăng nhập Claude; mỗi lần chấm dùng hạn mức gói Claude của chủ tài khoản.',
+    en: 'The page lives on claude.ai and opens in a new tab. It needs a Claude sign-in; each check uses the account owner\'s Claude plan.',
+  },
+  'translate.howTitle': { vi: 'Cách luyện', en: 'How it works' },
+  'translate.step1': { vi: 'Chọn level A1 → C2, chủ đề và số câu.', en: 'Pick a level from A1 to C2, a topic and the number of lines.' },
+  'translate.step2': {
+    vi: 'Đọc cả đoạn hội thoại; câu cần dịch được tô sáng.',
+    en: 'Read the whole dialogue; the line to translate is highlighted.',
+  },
+  'translate.step3': {
+    vi: 'Gõ bản dịch. Sai thì khung bên phải chỉ lỗi và gợi ý, lần sau rõ hơn lần trước.',
+    en: 'Type your translation. If it is wrong, the side panel explains and hints, more clearly each time.',
+  },
+  'translate.step4': {
+    vi: 'Sai 3 lần thì xem đáp án tham khảo và câu của bạn đã được sửa.',
+    en: 'After 3 misses you see reference answers and your sentence corrected.',
+  },
+  'translate.levelsTitle': { vi: 'Các level', en: 'Levels' },
+  'translate.level.A1': { vi: 'Câu rất ngắn, từ quen thuộc, hiện tại đơn.', en: 'Very short lines, familiar words, present simple.' },
+  'translate.level.A2': { vi: 'Câu ngắn, quá khứ đơn, dự định, việc hằng ngày.', en: 'Short lines, past simple, plans, daily life.' },
+  'translate.level.B1': { vi: 'Câu ghép, hiện tại hoàn thành, so sánh.', en: 'Compound sentences, present perfect, comparisons.' },
+  'translate.level.B2': { vi: 'Bị động, câu điều kiện, mệnh đề quan hệ — gần TOEIC.', en: 'Passive, conditionals, relative clauses — close to TOEIC.' },
+  'translate.level.C1': { vi: 'Thành ngữ, cụm động từ, giọng trang trọng/thân mật.', en: 'Idioms, phrasal verbs, formal and casual register.' },
+  'translate.level.C2': { vi: 'Sắc thái tinh tế, nói tự nhiên như người bản xứ.', en: 'Subtle nuance, native-like phrasing.' },
+
   // ── Daily Practice ─────────────────────────────────────────────────────
   'daily.listTitle': { vi: 'Daily Practice', en: 'Daily Practice' },
   'daily.listLead': {
     vi: 'Kế hoạch 60 phút mỗi ngày: nghe, nói và từ mới. Chọn một ngày để học.',
     en: 'A 60-minute daily plan: listening, speaking and new words. Pick a day to study.',
-  },
-  'daily.translateTitle': { vi: 'Luyện dịch Việt → Anh với Claude', en: 'Vietnamese → English translation with Claude' },
-  'daily.translateLead': {
-    vi: 'Dịch từng câu trong hội thoại theo level. Claude chấm, gợi ý khi sai và cho xem đáp án sau 3 lần. Mở trên claude.ai, cần đăng nhập.',
-    en: 'Translate a dialogue line by line at your level. Claude grades, gives hints and shows answers after 3 tries. Opens on claude.ai, sign-in required.',
   },
   'daily.week': { vi: 'Tuần {week}', en: 'Week {week}' },
   'daily.subtitle': { vi: 'Nghe · Nói · Từ vựng bổ sung', en: 'Listening · Speaking · Extra vocabulary' },

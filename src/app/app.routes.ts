@@ -101,6 +101,12 @@ export const routes: Routes = [
     loadComponent: () => import('./features/daily/daily-day').then((m) => m.DailyDayPage),
   },
   {
+    path: 'translate',
+    title: 'route.translate',
+    loadComponent: () =>
+      import('./features/translate/translate-page').then((m) => m.TranslatePage),
+  },
+  {
     path: 'practice',
     title: 'route.practice',
     canActivate: [practiceGuard],

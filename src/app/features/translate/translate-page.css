@@ -1,0 +1,77 @@
+.launch {
+  border-left: 4px solid var(--accent);
+}
+
+/* Minh hoạ nhỏ cách trang luyện dịch tô sáng câu đang dịch. */
+.demo {
+  display: grid;
+  gap: var(--sp-2);
+  max-width: 560px;
+}
+
+.demo-line {
+  margin: 0;
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--radius);
+  background: var(--bg-subtle);
+  border: 1.5px solid transparent;
+}
+
+.demo-line.is-current {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+
+.demo-line.is-next {
+  opacity: 0.55;
+}
+
+.launch-actions {
+  margin-top: var(--sp-2);
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: var(--sp-6, 24px);
+}
+
+.section-title {
+  margin: 0;
+  font-size: var(--fs-xl);
+}
+
+.steps,
+.levels {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--sp-3);
+}
+
+.steps li,
+.levels li {
+  display: flex;
+  gap: var(--sp-3);
+  align-items: baseline;
+}
+
+.step-num {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.levels .badge {
+  flex: none;
+  min-width: 36px;
+  justify-content: center;
+}

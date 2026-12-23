@@ -4,171 +4,257 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Luyện dịch Việt Anh</title>
-<meta name="claude:search" content="Trang luyện dịch hội thoại từ tiếng Việt sang tiếng Anh theo level CEFR A1 đến C2. Claude sinh đoạn hội thoại theo chủ đề, người học dịch từng câu, Claude chấm theo ý nghĩa, đưa gợi ý khi sai và hiện đáp án tham khảo sau ba lần. Giao diện dạng khung chat với thanh tiến độ, điểm số và lịch sử bài đã làm.">
+<meta name="claude:search" content="Trang luyện dịch hội thoại từ tiếng Việt sang tiếng Anh theo level CEFR A1 đến C2. Claude sinh cả đoạn hội thoại theo chủ đề, câu đang dịch được tô sáng, người học gõ bản dịch ở ô bên dưới và xem hướng dẫn, lỗi, gợi ý, đáp án ở khung bên phải. Có chọn model, điểm số, tóm tắt cuối bài và lịch sử bài đã làm.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#faf9f7,#0f1318);--card:light-dark(#fff,#181d24);--sub:light-dark(#f3f1ee,#20262e);--inset:light-dark(#eae6e1,#29303a);
---ink:light-dark(#222d39,#edebe8);--muted:light-dark(#4f5d70,#a0a6ae);--faint:light-dark(#66727f,#868d97);
---line:light-dark(#e6e1db,#2a313a);--line2:light-dark(#d2cac1,#3c4550);
---accent:light-dark(#15855f,#2cc594);--accent-h:light-dark(#0f6e4e,#56d4ab);--accent-soft:light-dark(#e6f4ee,#173a31);--on-accent:light-dark(#fff,#06140f);
---brand:light-dark(#0057b8,#5c9be0);--brand-bg:light-dark(#0057b8,#13263d);--brand-soft:light-dark(#e6eef8,#1e2f44);
---ok:light-dark(#3d7a3d,#86c28f);--ok-soft:light-dark(#e9f3e7,#1b3223);--ok-b:light-dark(#a9d0a5,#3a6a45);
---bad:light-dark(#b3361f,#e0877b);--bad-soft:light-dark(#fcebe7,#3a1f1c);--bad-b:light-dark(#eba99c,#74392f);
---warn:light-dark(#94620b,#e0c77a);--warn-soft:light-dark(#fdf3dc,#342a10);--warn-b:light-dark(#ebd08c,#6d5a22);
---r:12px;--rl:16px;--sh:0 4px 16px light-dark(rgb(34 45 57/8%),rgb(0 0 0/35%));
---fh:'Montserrat',system-ui,sans-serif;--fb:'Quicksand',system-ui,sans-serif}
+--bg:light-dark(#f4f2ee,#0d1116);--card:light-dark(#fff,#161b22);--sub:light-dark(#f3f1ee,#1d232b);--inset:light-dark(#e9e5df,#262d37);
+--ink:light-dark(#1f2a36,#edebe8);--muted:light-dark(#4f5d70,#a3a9b1);--faint:light-dark(#66727f,#868d97);
+--line:light-dark(#e4dfd8,#262d36);--line2:light-dark(#d2cac1,#39424d);
+--accent:light-dark(#15855f,#2cc594);--accent-h:light-dark(#0f6e4e,#56d4ab);--accent-soft:light-dark(#e3f3ec,#12322a);--on-accent:light-dark(#fff,#06140f);
+--ring:light-dark(rgb(21 133 95/18%),rgb(44 197 148/24%));
+--brand:light-dark(#0057b8,#6aa6ea);--brand-bg:light-dark(#0b3f86,#101d30);--brand-soft:light-dark(#e6eef8,#1a2a3e);
+--ok:light-dark(#2f7a3d,#86c28f);--ok-soft:light-dark(#e7f3e6,#17301f);--ok-b:light-dark(#a9d0a5,#35603f);
+--bad:light-dark(#b3361f,#e8907f);--bad-soft:light-dark(#fcebe7,#361d1a);--bad-b:light-dark(#eba99c,#6c362d);
+--warn:light-dark(#8c5c08,#e3c97c);--warn-soft:light-dark(#fdf3dc,#2f2610);--warn-b:light-dark(#ebd08c,#655320);
+--r:12px;--rl:18px;--sh:0 6px 24px light-dark(rgb(31 42 54/9%),rgb(0 0 0/40%));--sh2:0 2px 6px light-dark(rgb(31 42 54/7%),rgb(0 0 0/30%));
+--fh:'Montserrat',system-ui,sans-serif;--fb:'Quicksand',system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{height:100%}
-body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:500 16px/1.55 var(--fb);overflow-x:clip}
-h1,h2,h3{font-family:var(--fh);margin:0;line-height:1.1}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 var(--fb);overflow-x:clip;display:flex;flex-direction:column}
+h1,h2,h3{font-family:var(--fh);margin:0;line-height:1.12}
 p{margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
-.band{padding-block:clamp(20px,3.5vw,44px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:980px;margin:0 auto}
-.top{background:var(--brand-bg);color:#fff}
-.head{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:flex-end;justify-content:space-between}
-.head h1{font-size:clamp(30px,4.6vw,46px);font-weight:800;letter-spacing:-.01em}
-.head .sub{margin-top:10px;max-width:56ch;color:rgb(255 255 255/86%)}
-.stats{display:flex;gap:10px;flex-wrap:wrap}
-.stat{background:rgb(255 255 255/12%);border-radius:var(--r);padding:10px 16px;min-width:96px}
-.stat b{display:block;font:800 26px/1.1 var(--fh)}
-.stat span{font-size:13px;color:rgb(255 255 255/80%)}
-main .wrap{display:grid;gap:28px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--rl);box-shadow:var(--sh);padding:clamp(18px,3vw,30px)}
-.notice{background:var(--warn-soft);border:1px solid var(--warn-b);color:var(--ink);border-radius:var(--r);padding:12px 16px}
-.lbl{font:700 15px/1.3 var(--fh);margin:22px 0 10px}
-.lbl:first-child{margin-top:0}
-.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
-.lv{all:unset;box-sizing:border-box;cursor:pointer;border:1.5px solid var(--line2);border-radius:var(--r);padding:12px 14px;background:var(--card);display:grid;gap:2px;min-height:44px}
-.lv b{font:800 20px/1.1 var(--fh)}
-.lv span{font-size:14px;color:var(--muted);line-height:1.35}
-.lv[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 3px light-dark(rgb(21 133 95/16%),rgb(44 197 148/22%))}
-.lv[aria-pressed=true] b{color:var(--accent)}
-.lv:focus-visible,.chip:focus-visible,.btn:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
-.lvdesc{margin-top:10px;color:var(--muted);font-size:15px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{all:unset;box-sizing:border-box;cursor:pointer;border:1.5px solid var(--line2);border-radius:999px;padding:8px 14px;min-height:40px;display:inline-flex;align-items:center;font-weight:600;font-size:15px}
-.chip[aria-pressed=true]{border-color:var(--brand);background:var(--brand-soft);color:var(--brand)}
-input[type=text],select,textarea{width:100%;background:var(--card);border:1.5px solid var(--line2);border-radius:var(--r);padding:11px 14px;font-size:16px}
-input[type=text]:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px light-dark(rgb(21 133 95/16%),rgb(44 197 148/22%))}
-textarea{resize:vertical;min-height:84px;line-height:1.5}
-textarea:disabled{background:var(--sub);color:var(--muted)}
-.custom{margin-top:12px}
-.custom label{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
-.row select{width:auto}
-.btn{border:0;cursor:pointer;border-radius:var(--r);padding:11px 20px;min-height:44px;font:700 15px/1.2 var(--fh);background:var(--sub);color:var(--ink)}
+svg.i{width:1.1em;height:1.1em;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- top bar ---------- */
+.top{background:var(--brand-bg);color:#fff;padding:12px max(20px,env(safe-area-inset-right,0px)) 12px max(20px,env(safe-area-inset-left,0px));display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;flex:none}
+.logo{display:flex;align-items:center;gap:12px;margin-inline-end:auto}
+.mark{width:38px;height:38px;border-radius:11px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font:800 14px/1 var(--fh);letter-spacing:.02em}
+.logo h1{font-size:clamp(18px,2.2vw,22px);font-weight:800}
+.logo p{font-size:13px;color:rgb(255 255 255/72%)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tchip{display:inline-flex;align-items:baseline;gap:6px;background:rgb(255 255 255/10%);border-radius:999px;padding:6px 12px;font-size:13px;color:rgb(255 255 255/80%);white-space:nowrap}
+.tchip b{font:800 15px/1 var(--fh);color:#fff}
+.top .btn{background:rgb(255 255 255/14%);color:#fff}
+.top .btn:hover{background:rgb(255 255 255/22%)}
+
+/* ---------- shared ---------- */
+.btn{border:0;cursor:pointer;border-radius:var(--r);padding:11px 18px;min-height:44px;font:700 15px/1.2 var(--fh);background:var(--sub);color:var(--ink);display:inline-flex;align-items:center;gap:8px;transition:background .15s,transform .15s var(--ease),box-shadow .15s}
 .btn:hover{background:var(--inset)}
-.btn.primary{background:var(--accent);color:var(--on-accent)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--accent);color:var(--on-accent);box-shadow:0 3px 10px var(--ring)}
 .btn.primary:hover{background:var(--accent-h)}
 .btn.ghost{background:transparent;border:1.5px solid var(--line2)}
 .btn.ghost:hover{background:var(--sub)}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-.status{margin-top:14px;color:var(--muted);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn:focus-visible,.lv:focus-visible,.chip:focus-visible,.ln:focus-visible,.say:focus-visible,.link:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+input[type=text],select,textarea{width:100%;background:var(--card);border:1.5px solid var(--line2);border-radius:var(--r);padding:11px 14px;font-size:16px;transition:border-color .15s,box-shadow .15s}
+input[type=text]:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--ring)}
+select{width:auto;cursor:pointer}
+.status{color:var(--muted);display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:15px}
+.status:empty{display:none}
 .status.err{color:var(--bad)}
-.status .btn{padding:6px 14px;min-height:36px}
-.spin{width:16px;height:16px;border-radius:50%;border:2.5px solid var(--line2);border-top-color:var(--accent);animation:sp 1s linear infinite;flex:none}
-@keyframes sp{to{transform:rotate(360deg)}}
-.ph{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:flex-start}
-.meta{font-size:14px;color:var(--muted);font-weight:600}
-.ph h2{font-size:clamp(24px,3.4vw,32px);font-weight:800;margin-top:4px}
-.ctx{margin-top:8px;color:var(--muted);max-width:62ch}
-.bar{height:8px;background:var(--inset);border-radius:999px;overflow:hidden;margin:20px 0 6px}
-.bar span{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .3s}
-.barlbl{font-size:13px;color:var(--faint)}
-.thread{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:14px}
-.msg{display:grid;gap:4px;max-width:min(560px,88%)}
-.msg.s-B{justify-self:end;text-align:start}
-.who{font-size:13px;font-weight:700;color:var(--faint);padding-inline:4px}
-.s-B .who{text-align:end}
-.bubble{background:var(--sub);border:1.5px solid transparent;border-radius:var(--rl);padding:12px 16px;display:grid;gap:8px}
-.s-A .bubble{border-top-left-radius:4px}
-.s-B .bubble{background:var(--brand-soft);border-top-right-radius:4px}
-.msg.cur .bubble{border-color:var(--accent);background:var(--card);box-shadow:var(--sh)}
-.vi{font-size:17px;font-weight:600}
-.mine{font-size:15px;color:var(--muted);display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
-.ref{font-size:15px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.ref em{font-style:normal;color:var(--accent);font-weight:700}
-.focus{font-size:13px;color:var(--faint)}
-.tag{font:700 12px/1 var(--fh);padding:5px 8px;border-radius:999px;white-space:nowrap}
-.tag.ok{background:var(--ok-soft);color:var(--ok)}
-.tag.meh{background:var(--warn-soft);color:var(--warn)}
-.tag.bad{background:var(--bad-soft);color:var(--bad)}
-.say{all:unset;cursor:pointer;font-size:13px;font-weight:700;color:var(--brand);padding:4px 8px;border-radius:8px;border:1px solid var(--line2)}
-.say:hover{background:var(--sub)}
-.say:focus-visible{outline:2px solid var(--brand)}
-.composer{margin-top:22px;border-top:1px solid var(--line);padding-top:20px}
-.composer .lbl{margin:0 0 10px}
-.tries{font-size:14px;color:var(--faint);margin-inline-start:auto}
-.fb{margin-top:16px;display:grid;gap:12px}
-.box{border-radius:var(--r);padding:14px 18px;border:1.5px solid;display:grid;gap:8px}
-.box h3{font-size:17px;font-weight:800}
-.box.ok{background:var(--ok-soft);border-color:var(--ok-b)}.box.ok h3{color:var(--ok)}
-.box.bad{background:var(--bad-soft);border-color:var(--bad-b)}.box.bad h3{color:var(--bad)}
-.box.warn{background:var(--warn-soft);border-color:var(--warn-b)}.box.warn h3{color:var(--warn)}
-.box ul{margin:0;padding-inline-start:20px;display:grid;gap:4px}
-.box .k{font-weight:700}
-.hint{background:var(--card);border-radius:10px;padding:10px 14px;border:1px dashed var(--line2)}
+.notice{background:var(--warn-soft);border:1px solid var(--warn-b);border-radius:var(--r);padding:12px 16px;margin:16px auto 0;max-width:1240px;width:calc(100% - 32px)}
+.dots{display:inline-flex;gap:4px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:dot 1.2s infinite ease-in-out}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}
+.say{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--brand);padding:3px 8px;border-radius:999px;border:1px solid var(--line2);vertical-align:middle}
+.say:hover{background:var(--brand-soft)}
+.link{all:unset;cursor:pointer;color:var(--brand);font-weight:700;font-size:14px;display:inline-flex;gap:6px;align-items:center}
+.link:hover{text-decoration:underline}
+.by{font-size:12.5px;color:var(--faint)}
+
+/* ---------- setup ---------- */
+.setup{flex:1;padding:clamp(18px,3vw,36px) max(16px,4vw);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:24px;max-width:1240px;width:100%;margin:0 auto;align-content:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--rl);box-shadow:var(--sh);padding:clamp(18px,2.6vw,28px)}
+.setup .card{animation:rise .45s var(--ease) both}
+.setup aside.card{animation-delay:.08s}
+.lbl{font:700 15px/1.3 var(--fh);margin:24px 0 10px;display:flex;align-items:center;gap:8px}
+.lbl:first-child{margin-top:0}
+.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.lv{all:unset;box-sizing:border-box;cursor:pointer;border:1.5px solid var(--line2);border-radius:14px;padding:12px 14px;background:var(--card);display:grid;gap:2px;min-height:44px;transition:border-color .15s,background .15s,transform .2s var(--ease),box-shadow .2s}
+.lv:hover{transform:translateY(-2px);box-shadow:var(--sh2)}
+.lv b{font:800 22px/1.1 var(--fh)}
+.lv span{font-size:13.5px;color:var(--muted);line-height:1.35}
+.lv[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 4px var(--ring)}
+.lv[aria-pressed=true] b{color:var(--accent)}
+.lvdesc{margin-top:10px;color:var(--muted);font-size:15px}
+.topics{display:flex;flex-wrap:wrap;gap:8px}
+.chip{all:unset;box-sizing:border-box;cursor:pointer;border:1.5px solid var(--line2);border-radius:999px;padding:8px 14px;min-height:40px;display:inline-flex;align-items:center;font-weight:600;font-size:15px;transition:background .15s,border-color .15s}
+.chip:hover{background:var(--sub)}
+.chip[aria-pressed=true]{border-color:var(--brand);background:var(--brand-soft);color:var(--brand)}
+.custom{margin-top:12px}
+.custom label,.opts label{display:block;font-size:13.5px;color:var(--muted);margin-bottom:6px;font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:16px;margin-top:22px;align-items:end}
+.go{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.go .btn.primary{padding-inline:26px}
+.go .status{flex-basis:100%}
+.hist{align-self:start}
+.hist h2{font-size:18px;margin-bottom:6px}
+.hstat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 18px}
+.hstat div{background:var(--sub);border-radius:var(--r);padding:10px 12px}
+.hstat b{display:block;font:800 22px/1.1 var(--fh)}
+.hstat span{font-size:12.5px;color:var(--muted)}
+.hrow{display:grid;grid-template-columns:40px minmax(0,1fr) 38px;gap:4px 10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:14.5px}
+.hrow .l{font:800 13px/1 var(--fh);color:var(--brand)}
+.hrow .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.hrow .s{font:800 15px/1 var(--fh);text-align:end}
+.hrow .d{grid-column:2;font-size:12.5px;color:var(--faint)}
+.hbar{grid-column:2/4;height:6px;background:var(--inset);border-radius:999px;overflow:hidden}
+.hbar span{display:block;height:100%;background:var(--accent);border-radius:999px}
+.empty{color:var(--muted);font-size:15px}
+
+/* ---------- workspace ---------- */
+.work{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,400px);gap:20px;padding:20px max(16px,2vw);max-width:1400px;width:100%;margin:0 auto}
+.convo{display:flex;flex-direction:column;min-height:0;background:var(--card);border:1px solid var(--line);border-radius:var(--rl);box-shadow:var(--sh);overflow:hidden}
+.chead{padding:18px 22px 14px;border-bottom:1px solid var(--line);flex:none}
+.meta{font-size:13px;color:var(--muted);font-weight:700;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.lvtag{background:var(--brand-soft);color:var(--brand);font:800 12px/1 var(--fh);padding:4px 8px;border-radius:6px}
+.chead h2{font-size:clamp(20px,2.4vw,26px);font-weight:800;margin-top:6px}
+.ctx{margin-top:4px;color:var(--muted);font-size:15px}
+.prog{display:flex;align-items:center;gap:12px;margin-top:12px}
+.bar{flex:1;height:8px;background:var(--inset);border-radius:999px;overflow:hidden;display:flex;gap:3px}
+.bar i{flex:1;height:100%;background:transparent;transition:background .4s var(--ease)}
+.bar i.ok{background:var(--accent)}.bar i.meh{background:var(--warn)}.bar i.bad{background:var(--bad)}.bar i.cur{background:var(--line2)}
+.prog span{font-size:13px;color:var(--faint);font-weight:700;white-space:nowrap}
+.thread{list-style:none;margin:0;padding:18px 22px 24px;display:grid;gap:14px;overflow-y:auto;flex:1;min-height:0;align-content:start;scroll-behavior:smooth}
+.ln{display:flex;gap:10px;align-items:flex-start;max-width:min(620px,92%);border-radius:var(--rl);position:relative}
+.ln.s-B{flex-direction:row-reverse;justify-self:end}
+.av{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:800 13px/1 var(--fh);background:var(--brand-soft);color:var(--brand);margin-top:20px}
+.s-B .av{background:var(--accent-soft);color:var(--accent)}
+.bd{display:grid;gap:4px;min-width:0}
+.who{font-size:12.5px;font-weight:700;color:var(--faint);display:flex;gap:8px;align-items:center;padding-inline:4px}
+.s-B .who{justify-content:flex-end}
+.bub{background:var(--sub);border:2px solid transparent;border-radius:16px;padding:11px 15px;display:grid;gap:6px;transition:border-color .25s,background .25s,box-shadow .25s,opacity .25s}
+.s-A .bub{border-top-left-radius:5px}
+.s-B .bub{border-top-right-radius:5px;background:var(--brand-soft)}
+.vi{font-size:16.5px;font-weight:600}
+.mine{font-size:14.5px;display:flex;gap:6px;align-items:flex-start;color:var(--muted)}
+.mine svg{margin-top:3px}
+.ln.is-ok .mine svg{color:var(--ok)}.ln.is-meh .mine svg{color:var(--warn)}.ln.is-bad .mine svg{color:var(--bad)}
+.ln.done{cursor:pointer}
+.ln.done:hover .bub{border-color:var(--line2)}
+.ln.sel .bub{border-color:var(--brand);box-shadow:0 0 0 4px light-dark(rgb(0 87 184/12%),rgb(106 166 234/18%))}
+.ln.next .bub{opacity:.5}
+.ln.next .av{opacity:.5}
+.ln.cur .bub{background:var(--card);border-color:var(--accent);box-shadow:0 0 0 5px var(--ring),var(--sh)}
+.ln.cur .vi{font-size:18px}
+.pill{font:800 11px/1 var(--fh);background:var(--accent);color:var(--on-accent);padding:4px 8px;border-radius:999px;letter-spacing:.01em}
+.ln.cur.pulse .bub{animation:pulse 1.1s var(--ease) 1}
+@keyframes pulse{0%{box-shadow:0 0 0 0 var(--ring),var(--sh)}40%{box-shadow:0 0 0 12px var(--ring),var(--sh)}100%{box-shadow:0 0 0 5px var(--ring),var(--sh)}}
+.ln.enter{animation:rise .5s var(--ease) both;animation-delay:calc(var(--i)*55ms)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.composer{flex:none;border-top:1px solid var(--line);padding:14px 22px 18px;background:light-dark(#fbfaf8,#13181e)}
+.ctop{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.ctop .k{font:700 14px/1.3 var(--fh)}
+.ctop .tries{margin-inline-start:auto;font-size:13px;color:var(--faint);font-weight:700}
+.tdots{display:inline-flex;gap:4px;margin-inline-start:6px;vertical-align:middle}
+.tdots i{width:8px;height:8px;border-radius:50%;background:var(--line2)}
+.tdots i.x{background:var(--bad)}.tdots i.now{background:var(--accent)}
+textarea{resize:none;min-height:76px;line-height:1.5;font-size:17px}
+textarea:disabled{background:var(--sub);color:var(--muted)}
+textarea.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.cact{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.cact .keys{margin-inline-start:auto;font-size:12.5px;color:var(--faint)}
+kbd{font:700 11.5px/1 var(--fh);border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;padding:2px 5px;background:var(--card)}
+
+/* ---------- guide ---------- */
+.guide{min-height:0;overflow-y:auto;display:grid;gap:14px;align-content:start;padding-bottom:8px}
+.gcard{background:var(--card);border:1px solid var(--line);border-radius:var(--rl);box-shadow:var(--sh);padding:18px 20px;display:grid;gap:12px}
+.gcard.anim{animation:slide .4s var(--ease) both}
+.gcard.anim+.gcard.anim{animation-delay:.06s}
+@keyframes slide{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.gh{display:flex;align-items:center;gap:10px}
+.gh .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;background:var(--brand-soft);color:var(--brand)}
+.gh h3{font-size:17px;font-weight:800}
+.gh small{display:block;font:600 12.5px/1.3 var(--fb);color:var(--faint);margin-top:2px}
+.gcard.ok{border-color:var(--ok-b);background:var(--ok-soft)}.gcard.ok .ic{background:var(--ok);color:var(--ok-soft)}.gcard.ok h3{color:var(--ok)}
+.gcard.bad{border-color:var(--bad-b);background:var(--bad-soft)}.gcard.bad .ic{background:var(--bad);color:var(--bad-soft)}.gcard.bad h3{color:var(--bad)}
+.gcard.warn{border-color:var(--warn-b);background:var(--warn-soft)}.gcard.warn .ic{background:var(--warn);color:var(--warn-soft)}.gcard.warn h3{color:var(--warn)}
+.q{font-size:18px;font-weight:700;line-height:1.45;border-left:4px solid var(--accent);padding:2px 0 2px 12px}
+.sec{display:grid;gap:6px}
+.sec>.k{font:700 12.5px/1.2 var(--fh);color:var(--faint)}
+.gl{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.gl li{display:flex;gap:8px;align-items:flex-start;font-size:15px}
+.gl li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--line2);margin-top:9px}
+.itag{flex:none;font:800 11px/1 var(--fh);padding:4px 7px;border-radius:6px;background:var(--card);color:var(--bad);border:1px solid var(--bad-b);margin-top:2px}
+.issues li::before{display:none}
+.hint{background:var(--card);border:1.5px dashed var(--line2);border-radius:var(--r);padding:12px 14px;font-size:15px}
+.hint b{font-family:var(--fh);color:var(--accent)}
+.yours{font-size:15px;color:var(--muted)}
+.yours s{text-decoration-color:var(--bad)}
 .en{font-weight:700}
-.sum{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 28px;align-items:center}
-.big{font:800 clamp(56px,10vw,88px)/1 var(--fh);color:var(--accent)}
-.big small{font-size:.4em;color:var(--faint)}
-.sumlist{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
-.sumlist li{background:var(--sub);border-radius:var(--r);padding:12px 16px;display:grid;gap:4px}
-.hist h2{font-size:20px;margin-bottom:12px}
-.hrow{display:grid;grid-template-columns:52px 44px minmax(0,1fr) minmax(70px,160px) 40px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
-.hrow:last-child{border-bottom:0}
-.hrow .d{color:var(--faint);font-size:14px}
-.hrow .l{font:800 14px/1 var(--fh);color:var(--brand)}
-.hrow .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.hbar{height:8px;background:var(--inset);border-radius:999px;overflow:hidden}
-.hbar span{display:block;height:100%;background:var(--accent)}
-.hrow .s{font-weight:700;text-align:end}
-.empty{color:var(--muted)}
-.by{font-size:13px;color:var(--faint)}
-.mrow{margin-top:14px}
-.foot{font-size:13px;color:var(--faint);text-align:center;padding-bottom:28px}
-@media(max-width:560px){.hrow{grid-template-columns:44px 36px minmax(0,1fr) 40px}.hbar{display:none}.msg{max-width:94%}.sum{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.spin{animation:none}.bar span{transition:none}}
+.alts{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.alts li{background:var(--card);border-radius:10px;padding:9px 12px;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:15px}
+.score{font:800 15px/1 var(--fh);background:var(--ok);color:var(--ok-soft);padding:6px 10px;border-radius:999px;margin-inline-start:auto;animation:pop .5s var(--ease) both}
+.gcard.warn .score{background:var(--warn);color:var(--warn-soft)}
+@keyframes pop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
+.reveal-btn{justify-self:start}
+.tips li{font-size:14.5px;color:var(--muted)}
+.think{display:flex;align-items:center;gap:12px}
+.think p{flex:1;color:var(--muted)}
+.big{font:800 clamp(56px,7vw,76px)/1 var(--fh);color:var(--accent)}
+.big small{font-size:.38em;color:var(--faint)}
+.sumgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sumgrid div{background:var(--sub);border-radius:var(--r);padding:10px}
+.sumgrid b{display:block;font:800 20px/1.1 var(--fh)}
+.sumgrid span{font-size:12.5px;color:var(--muted)}
+.sumact{display:flex;flex-wrap:wrap;gap:8px}
+
+@media (max-width:900px){
+  body{display:block;height:auto}
+  .work{display:block;padding:12px}
+  .convo{overflow:visible}
+  .thread{overflow:visible;padding:14px}
+  .ln{max-width:96%}
+  .guide{overflow:visible;margin-top:14px}
+  .setup{grid-template-columns:1fr}
+  .cact .keys{display:none}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<header class="band top">
-  <div class="wrap head">
+<header class="top">
+  <div class="logo">
+    <span class="mark" aria-hidden="true">VA</span>
     <div>
       <h1>Luyện dịch Việt → Anh</h1>
-      <p class="sub">Dịch từng câu trong hội thoại. Claude chấm theo ý nghĩa nên nhiều cách nói đều được tính đúng; sai thì có gợi ý, sai 3 lần thì xem đáp án.</p>
+      <p>Claude chấm theo ý nghĩa · gợi ý khi sai · đáp án sau 3 lần</p>
     </div>
-    <div class="stats" id="stats"></div>
   </div>
+  <div class="chips" id="stats"></div>
+  <button id="newBtn" class="btn sm" type="button" hidden>Bài mới</button>
 </header>
+<p id="notice" class="notice" hidden></p>
 
-<main class="band">
-  <div class="wrap">
-    <p id="notice" class="notice" hidden></p>
-
-    <section id="setup" class="card" hidden>
-      <h2 class="lbl">Chọn level</h2>
-      <div class="levels" id="levels"></div>
-      <p class="lvdesc" id="lvdesc"></p>
-      <h2 class="lbl">Chủ đề</h2>
-      <div class="chips" id="topics"></div>
-      <div class="custom">
-        <label for="topicCustom">Hoặc tự nhập chủ đề</label>
-        <input type="text" id="topicCustom" placeholder="Ví dụ: Đặt lịch hẹn cắt tóc" autocomplete="off">
-      </div>
-      <div class="row">
+<div id="setup" class="setup" hidden>
+  <section class="card">
+    <h2 class="lbl">Chọn level</h2>
+    <div class="levels" id="levels"></div>
+    <p class="lvdesc" id="lvdesc"></p>
+    <h2 class="lbl">Chủ đề</h2>
+    <div class="topics" id="topics"></div>
+    <div class="custom">
+      <label for="topicCustom">Hoặc tự nhập chủ đề</label>
+      <input type="text" id="topicCustom" placeholder="Ví dụ: Đặt lịch hẹn cắt tóc" autocomplete="off">
+    </div>
+    <div class="opts">
+      <div>
         <label for="len">Số câu</label>
-        <select id="len"><option value="6">6 câu</option><option value="8">8 câu</option><option value="10">10 câu</option></select>
-        <button id="gen" class="btn primary" type="button">Tạo hội thoại</button>
-        <button id="resume" class="btn ghost" type="button" hidden>Quay lại bài đang làm</button>
+        <select id="len"><option value="6">6 câu</option><option value="8">8 câu</option><option value="10">10 câu</option><option value="12">12 câu</option></select>
       </div>
-      <div class="row mrow">
-        <label for="model">Model</label>
+      <div>
+        <label for="model">Model chấm và tạo bài</label>
         <select id="model">
           <option value="claude-haiku-5-5">Claude Haiku 5.5 (mặc định)</option>
           <option value="claude-sonnet-5-5">Claude Sonnet 5.5</option>
@@ -177,79 +263,101 @@ textarea:disabled{background:var(--sub);color:var(--muted)}
           <option value="complex">Mạnh nhất (mức complex)</option>
         </select>
       </div>
-      <p class="lvdesc">Chọn tên model cụ thể chỉ có tác dụng nếu gói Claude của bạn dùng được model đó; nếu không, trang tự chuyển về mức default và ghi rõ dưới mỗi lần chấm.</p>
+    </div>
+    <div class="go">
+      <button id="gen" class="btn primary" type="button">Tạo hội thoại</button>
+      <button id="resume" class="btn ghost" type="button" hidden>Quay lại bài đang làm</button>
       <div id="genStatus" class="status" aria-live="polite"></div>
-    </section>
+    </div>
+  </section>
+  <aside class="card hist" id="history"></aside>
+</div>
 
-    <section id="practice" class="card" hidden>
-      <div class="ph">
-        <div>
-          <p class="meta" id="pMeta"></p>
-          <h2 id="pTitle"></h2>
-          <p class="ctx" id="pCtx"></p>
-          <p class="by" id="pBy"></p>
-        </div>
-        <button id="newBtn" class="btn ghost" type="button">Bài mới</button>
+<div id="work" class="work" hidden>
+  <section class="convo" aria-label="Đoạn hội thoại">
+    <div class="chead">
+      <p class="meta" id="pMeta"></p>
+      <h2 id="pTitle"></h2>
+      <p class="ctx" id="pCtx"></p>
+      <div class="prog"><div class="bar" id="bar"></div><span id="barLbl"></span></div>
+    </div>
+    <ol class="thread" id="thread"></ol>
+    <div class="composer" id="composer">
+      <div class="ctop">
+        <span class="k" id="curLbl">Bản dịch của bạn</span>
+        <span class="tries" id="tries"></span>
       </div>
-      <div class="bar"><span id="barFill"></span></div>
-      <p class="barlbl" id="barLbl"></p>
-      <ol class="thread" id="thread"></ol>
-      <div class="composer" id="composer">
-        <p class="lbl" id="curLbl">Dịch câu này sang tiếng Anh</p>
-        <textarea id="answer" rows="2" placeholder="Gõ bản dịch tiếng Anh… (Enter để kiểm tra, Shift+Enter để xuống dòng)" autocomplete="off" spellcheck="false"></textarea>
-        <div class="row">
-          <button id="check" class="btn primary" type="button">Kiểm tra</button>
-          <button id="reveal" class="btn ghost" type="button" hidden>Xem đáp án</button>
-          <button id="skip" class="btn ghost" type="button">Bỏ qua</button>
-          <button id="next" class="btn primary" type="button" hidden>Câu tiếp theo →</button>
-          <span class="tries" id="tries"></span>
-        </div>
-        <div id="checkStatus" class="status" aria-live="polite"></div>
-        <div class="fb" id="fb" aria-live="polite"></div>
+      <textarea id="answer" aria-label="Bản dịch tiếng Anh" rows="2" placeholder="Gõ câu tiếng Anh…" autocomplete="off" spellcheck="false"></textarea>
+      <div class="cact">
+        <button id="check" class="btn primary" type="button">Kiểm tra</button>
+        <button id="reveal" class="btn ghost" type="button" hidden>Xem đáp án</button>
+        <button id="skip" class="btn ghost" type="button">Bỏ qua</button>
+        <button id="next" class="btn primary" type="button" hidden>Câu tiếp theo →</button>
+        <span class="keys"><kbd>Enter</kbd> kiểm tra · <kbd>Shift</kbd>+<kbd>Enter</kbd> xuống dòng</span>
       </div>
-    </section>
-
-    <section id="summary" class="card" hidden></section>
-
-    <section id="history" class="card hist" hidden></section>
-  </div>
-</main>
-<p class="foot">Mỗi lần tạo bài hoặc chấm câu dùng hạn mức gói Claude của bạn. Câu gõ trùng hẳn với đáp án mẫu được chấm ngay, không tốn lượt.</p>
+      <div id="checkStatus" class="status" aria-live="polite" style="margin-top:10px"></div>
+    </div>
+  </section>
+  <aside class="guide" id="guide" aria-live="polite" aria-label="Hướng dẫn và giải thích"></aside>
+</div>
 
 <script>
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const svg = d => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const IC = {
+  ok: svg('<path d="m5 12.5 4.5 4.5L19 7.5"/>'),
+  bad: svg('<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>'),
+  meh: svg('<path d="M6 12h12"/>'),
+  book: svg('<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>'),
+  bulb: svg('<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>'),
+  eye: svg('<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>'),
+  vol: svg('<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6"/>'),
+  back: svg('<path d="M15 6l-6 6 6 6"/>'),
+  trophy: svg('<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 21h7M10 17h4v4h-4z"/>')
+};
 
 const LEVELS = [
   {id:'A1', name:'Mới bắt đầu', vi:'Câu rất ngắn, từ quen thuộc, thì hiện tại đơn.',
-   spec:'very short lines (4-8 English words), present simple, be/have/can, the most common 500 words, simple questions and answers'},
+   spec:'very short lines (4-8 English words), present simple, be/have/can, the most common 500 words, simple questions and answers',
+   tips:['Giữ câu đơn: chủ ngữ + động từ + phần còn lại.','Đừng quên am/is/are trước tính từ hoặc danh từ.','Câu hỏi: đưa trợ động từ lên đầu (Do you…? Are you…?).']},
   {id:'A2', name:'Sơ cấp', vi:'Câu ngắn, quá khứ đơn, dự định, việc hằng ngày.',
-   spec:'short lines (6-12 words), past simple, going to, would like, can/could requests, common everyday vocabulary'},
+   spec:'short lines (6-12 words), past simple, going to, would like, can/could requests, common everyday vocabulary',
+   tips:['Việc đã xong trong quá khứ → quá khứ đơn (went, had, -ed).','Đề nghị lịch sự: Would you like…? / I\'d like…','Dự định: be going to + động từ.']},
   {id:'B1', name:'Trung cấp', vi:'Câu ghép, hiện tại hoàn thành, so sánh, kể trải nghiệm.',
-   spec:'lines of 10-16 words, present perfect, comparatives, modal advice (should, have to), linking words (because, although, so), everyday and basic workplace vocabulary'},
+   spec:'lines of 10-16 words, present perfect, comparatives, modal advice (should, have to), linking words (because, although, so), everyday and basic workplace vocabulary',
+   tips:['Trải nghiệm hoặc việc vừa xảy ra → hiện tại hoàn thành (have + V3).','Nối ý bằng because, although, so, however.','Khuyên: should / had better + động từ.']},
   {id:'B2', name:'Trên trung cấp', vi:'Bị động, câu điều kiện, mệnh đề quan hệ — gần TOEIC 600–800.',
-   spec:'lines of 12-22 words, passive voice, conditionals type 1-2, relative clauses, reported speech, gerund/infinitive patterns, TOEIC-style business vocabulary and collocations'},
+   spec:'lines of 12-22 words, passive voice, conditionals type 1-2, relative clauses, reported speech, gerund/infinitive patterns, TOEIC-style business vocabulary and collocations',
+   tips:['Không nói ai làm → bị động (be + V3).','Giả định: If + quá khứ, would + động từ.','Gộp hai ý bằng who / which / that.']},
   {id:'C1', name:'Cao cấp', vi:'Thành ngữ, cụm động từ, giọng trang trọng hoặc thân mật.',
-   spec:'lines of 15-28 words, phrasal verbs and idioms, conditional type 3 and mixed, nuanced modals, clear register differences (formal vs casual)'},
+   spec:'lines of 15-28 words, phrasal verbs and idioms, conditional type 3 and mixed, nuanced modals, clear register differences (formal vs casual)',
+   tips:['Ưu tiên cụm động từ, collocation tự nhiên thay vì dịch từng chữ.','Giữ đúng giọng: trang trọng với khách, thân mật với bạn.','Có thể dùng mệnh đề rút gọn hoặc đảo ngữ.']},
   {id:'C2', name:'Thành thạo', vi:'Sắc thái tinh tế, cách nói tự nhiên như người bản xứ.',
-   spec:'native-like nuance, idiomatic and figurative expressions, subtle tone (polite refusal, irony, understatement), complex sentences that still sound spoken'}
+   spec:'native-like nuance, idiomatic and figurative expressions, subtle tone (polite refusal, irony, understatement), complex sentences that still sound spoken',
+   tips:['Dịch ý và sắc thái, không dịch từng chữ.','Giữ thái độ người nói: lịch sự, mỉa mai, nói giảm…','Có thành ngữ tương đương thì dùng.']}
 ];
 const TOPICS = ['Ngẫu nhiên','Khách sạn','Nhà hàng','Sân bay','Mua sắm','Công sở','Họp nhóm','Phỏng vấn xin việc','Gọi điện thoại','Hỏi đường','Khám bệnh','Chăm sóc khách hàng','Bạn bè cuối tuần'];
+const ITYPE = {grammar:'Ngữ pháp', vocab:'Từ vựng', meaning:'Ý nghĩa', spelling:'Chính tả', naturalness:'Tự nhiên'};
 const PTS = [100, 80, 60];
 const MAX = 3;
 
 let st = {level:'B1', topic:'Ngẫu nhiên', custom:'', len:8, model:'claude-haiku-5-5', session:null, history:[], view:'setup'};
+let sel = null;            // dòng đang xem lại ở khung phải (null = câu đang dịch)
 let samplePromise = null, db = null, dbReady = false, uid = null;
 let busy = null;
+let anim = {enter: null, pulse: null, guide: true};
 
 /* ---------- helpers ---------- */
 const norm = s => String(s||'').toLowerCase().replace(/[’‘`]/g,"'").replace(/[^a-z0-9' ]+/g,' ').replace(/\s+/g,' ').trim();
 const lvOf = id => LEVELS.find(l => l.id === id) || LEVELS[2];
-const today = t => { const d = new Date(t); return d.getDate() + '/' + (d.getMonth()+1); };
+const dm = t => { const d = new Date(t); return d.getDate() + '/' + (d.getMonth()+1); };
 const canSpeak = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance === 'function';
-const sayBtn = t => canSpeak ? `<button class="say" type="button" data-say="${esc(t)}">Nghe</button>` : '';
+const sayBtn = t => canSpeak ? `<button class="say" type="button" data-say="${esc(t)}" aria-label="Nghe: ${esc(t)}">${IC.vol}Nghe</button>` : '';
 const uniq = arr => { const seen = new Set(); return arr.filter(x => { const k = norm(x); if (!x || seen.has(k)) return false; seen.add(k); return true; }); };
+const initial = s => (String(s || '?').trim()[0] || '?').toUpperCase();
+const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function errText(e){
   switch (e?.code) {
@@ -294,34 +402,37 @@ async function ask(s, prompt, signal){
   if (res.truncated) throw {code: 'invalid_json'};
   return {data: parseJson(res.text), by: byLabel(res, o)};
 }
-
 async function getSample(statusEl){
   const s = samplePromise ? await samplePromise : null;
-  if (!s) { setStatus(statusEl, 'Không gọi được Claude ở đây. Hãy mở trang này trên claude.ai khi đã đăng nhập.', true); }
+  if (!s) setStatus(statusEl, 'Không gọi được Claude ở đây. Hãy mở trang này trên claude.ai khi đã đăng nhập.', true);
   return s;
 }
-
 function setStatus(el, msg, err){ el.className = 'status' + (err ? ' err' : ''); el.textContent = msg || ''; }
 
-function startBusy(el, label){
+/* Đang chờ Claude: kind 'gen' hiện ở thẻ tạo bài, 'check' hiện ở khung phải. */
+function startBusy(kind, label){
   stopBusy();
   const ctl = new AbortController();
-  const t0 = Date.now();
-  el.className = 'status';
-  el.innerHTML = `<span class="spin"></span><span class="bt"></span><button class="btn ghost" type="button">Dừng</button>`;
-  const bt = el.querySelector('.bt');
-  const tick = () => { bt.textContent = label + '… ' + Math.round((Date.now()-t0)/1000) + ' giây'; };
-  tick();
-  el.querySelector('button').onclick = () => ctl.abort();
-  busy = {ctl, el, timer: setInterval(tick, 1000)};
+  busy = {ctl, kind, label, t0: Date.now(), timer: setInterval(tickBusy, 1000)};
+  if (kind === 'gen') {
+    $('genStatus').className = 'status';
+    $('genStatus').innerHTML = `<span class="dots"><i></i><i></i><i></i></span><span class="bt"></span><button class="btn ghost sm" type="button" data-act="stop">Dừng</button>`;
+  } else { anim.guide = true; renderGuide(); }
+  tickBusy();
   syncButtons();
   return ctl;
+}
+function tickBusy(){
+  if (!busy) return;
+  const sec = Math.round((Date.now() - busy.t0) / 1000);
+  document.querySelectorAll('.bt').forEach(el => { el.textContent = `${busy.label}… ${sec} giây`; });
 }
 function stopBusy(){
   if (!busy) return;
   clearInterval(busy.timer);
-  busy.el.innerHTML = '';
+  const kind = busy.kind;
   busy = null;
+  if (kind === 'gen') $('genStatus').innerHTML = '';
   syncButtons();
 }
 
@@ -346,7 +457,6 @@ function saveSettings(){
   saveLocal();
   put(base() + '/settings', {level: st.level, topic: st.topic, len: st.len, model: st.model});
 }
-
 async function loadDb(){
   const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 10000));
   const col = db.collection(base() + '/lists/history');
@@ -368,7 +478,7 @@ async function loadDb(){
     const c = curSnap.data().session;
     if (c && (!st.session || (c.updatedAt || 0) > (st.session.updatedAt || 0))) {
       st.session = JSON.parse(JSON.stringify(c));
-      if (st.view === 'setup' && !st.session.done) st.view = 'practice';
+      if (st.view === 'setup' && !st.session.done) { st.view = 'practice'; anim.enter = st.session.id; }
     }
   }
   const byId = new Map();
@@ -377,7 +487,6 @@ async function loadDb(){
   saveLocal();
   renderAll();
 }
-
 async function init(){
   const C = window.claude;
   if (!C?.use) { showNotice('Mở trang này trên claude.ai (đã đăng nhập) để Claude tạo bài và chấm câu.'); return; }
@@ -396,11 +505,11 @@ function showNotice(msg){ const n = $('notice'); n.textContent = msg; n.hidden =
 /* ---------- prompts ---------- */
 function genPrompt(lv, topic, n){
   const recent = st.history.slice(0, 8).map(h => h.title).filter(Boolean);
-  return `Create a short realistic two-person conversation for a Vietnamese learner of English to translate from Vietnamese into English, one line at a time.
+  return `Create a realistic two-person conversation for a Vietnamese learner of English to translate from Vietnamese into English, one line at a time.
 
 Learner level: ${lv.id} (CEFR) — ${lv.spec}.
 Topic: ${topic === 'Ngẫu nhiên' ? 'choose any everyday or workplace situation that is useful for TOEIC' : topic}.
-Number of lines: exactly ${n}, alternating speaker A and speaker B, starting with A.
+Number of lines: exactly ${n}, alternating speaker A and speaker B, starting with A. The conversation should have a clear beginning, middle and natural ending.
 ${recent.length ? 'Pick a different situation from these recent ones: ' + recent.join('; ') + '.' : ''}
 
 Requirements:
@@ -412,7 +521,6 @@ Requirements:
 Reply with only JSON in this shape:
 {"title":"Vietnamese title, at most 6 words","context":"one Vietnamese sentence describing the situation and who is speaking","speakers":{"A":"short Vietnamese role, e.g. Lễ tân","B":"short Vietnamese role, e.g. Khách"},"lines":[{"s":"A","vi":"...","en":["...","..."],"focus":"..."}]}`;
 }
-
 function gradePrompt(sess, i, answer){
   const lv = lvOf(sess.level);
   const line = sess.lines[i];
@@ -446,10 +554,11 @@ If the verdict is "wrong":
 - "issues": each problem — what is wrong and why — WITHOUT writing the corrected sentence.
 - "hint": ${attempt === 1 ? 'a gentle hint about the problem area (tense, a missing idea, word choice), without giving the answer words.' : attempt === 2 ? 'a stronger hint: give the key word(s) or a sentence frame with blanks, e.g. "I\'d like to ___ a room for ___".' : 'an empty string.'}
 If the verdict is "correct" or "acceptable": "issues" lists only the small slips or unnatural parts (empty for correct), "hint" is empty, "praise" is one short sentence.
+Always fill "explain": one or two Vietnamese sentences on the key structure or word choice in this line, to teach it.
 Always fill "corrected" (the learner's own sentence with the smallest fixes that make it correct and natural) and "better" (1-2 natural ways a native speaker would say it). The learner sees these only after passing or giving up.
 
 Reply with only JSON:
-{"verdict":"correct|acceptable|wrong","issues":[{"type":"grammar|vocab|meaning|spelling|naturalness","text":"..."}],"hint":"...","praise":"...","corrected":"...","better":["..."]}`;
+{"verdict":"correct|acceptable|wrong","issues":[{"type":"grammar|vocab|meaning|spelling|naturalness","text":"..."}],"hint":"...","praise":"...","explain":"...","corrected":"...","better":["..."]}`;
 }
 
 /* ---------- actions ---------- */
@@ -462,8 +571,7 @@ function toSession(d, lv, topic){
   })).filter(l => l.vi && l.en.length) : [];
   if (lines.length < 2) throw {code: 'bad_shape'};
   return {
-    id: 's' + Date.now(),
-    level: lv.id, topic,
+    id: 's' + Date.now(), level: lv.id, topic,
     title: String(d.title || topic).trim(),
     context: String(d.context || '').trim(),
     speakers: {A: String(d.speakers?.A || 'A').trim(), B: String(d.speakers?.B || 'B').trim()},
@@ -480,12 +588,14 @@ async function generate(){
   if (!s) return;
   const lv = lvOf(st.level);
   const topic = st.custom.trim() || st.topic;
-  const ctl = startBusy(el, 'Claude đang soạn hội thoại ' + lv.id);
+  const ctl = startBusy('gen', `Claude đang soạn hội thoại ${lv.id}`);
   try {
     const {data, by} = await ask(s, genPrompt(lv, topic, st.len), ctl.signal);
     st.session = toSession(data, lv, topic);
     st.session.genBy = by;
     st.view = 'practice';
+    sel = null;
+    anim = {enter: st.session.id, pulse: 0, guide: true};
     stopBusy();
     $('answer').value = '';
     saveCurrent();
@@ -512,14 +622,15 @@ async function check(){
   if (!ans) { $('answer').focus(); return; }
   const el = $('checkStatus');
   setStatus(el, '');
+  sel = null;
   if (line.en.some(e => norm(e) === norm(ans))) {
-    r.attempts.push({text: ans, verdict: 'correct', by: 'khớp đáp án mẫu, không gọi Claude', fb: {verdict: 'correct', issues: [], hint: '', praise: 'Chính xác, trùng với đáp án mẫu.', corrected: ans, better: line.en}});
+    r.attempts.push({text: ans, verdict: 'correct', by: 'khớp đáp án mẫu, không gọi Claude', fb: {verdict: 'correct', issues: [], hint: '', praise: 'Chính xác, trùng với đáp án mẫu.', explain: '', corrected: ans, better: line.en}});
     resolveLine(r, 'correct');
     return afterGrade();
   }
   const s = await getSample(el);
   if (!s) return;
-  const ctl = startBusy(el, 'Claude đang chấm');
+  const ctl = startBusy('check', 'Claude đang chấm');
   try {
     const {data: g, by} = await ask(s, gradePrompt(sess, i, ans), ctl.signal);
     stopBusy();
@@ -528,7 +639,7 @@ async function check(){
     const fb = {
       verdict,
       issues: (Array.isArray(g.issues) ? g.issues : []).map(x => ({type: String(x?.type || ''), text: String(x?.text ?? x ?? '')})).filter(x => x.text),
-      hint: String(g.hint || ''), praise: String(g.praise || ''),
+      hint: String(g.hint || ''), praise: String(g.praise || ''), explain: String(g.explain || ''),
       corrected: String(g.corrected || ''),
       better: (Array.isArray(g.better) ? g.better : []).map(String).filter(Boolean)
     };
@@ -538,6 +649,7 @@ async function check(){
     afterGrade();
   } catch (e) {
     stopBusy();
+    renderGuide();
     if (e?.code !== 'cancelled') setStatus(el, errText(e), true);
   }
 }
@@ -545,10 +657,14 @@ async function check(){
 function afterGrade(){
   st.session.updatedAt = Date.now();
   saveCurrent();
-  renderPractice();
+  anim.guide = true;
+  renderWork();
   const r = st.session.results[st.session.idx];
-  if (r.status === 'pending') { const a = $('answer'); a.focus(); a.select(); }
-  else $('next').focus();
+  const a = $('answer');
+  if (r.status === 'pending') {
+    a.classList.remove('shake'); void a.offsetWidth; a.classList.add('shake');
+    a.focus(); a.select();
+  } else $('next').focus();
 }
 
 function giveUp(status){
@@ -556,6 +672,7 @@ function giveUp(status){
   if (!sess || busy) return;
   const r = sess.results[sess.idx];
   if (r.status !== 'pending') return;
+  sel = null;
   resolveLine(r, status);
   afterGrade();
 }
@@ -566,13 +683,15 @@ function next(){
   if (sess.results[sess.idx].status === 'pending') return;
   $('answer').value = '';
   setStatus($('checkStatus'), '');
+  sel = null;
+  anim.guide = true;
   if (sess.idx < sess.lines.length - 1) {
     sess.idx++;
+    anim.pulse = sess.idx;
     sess.updatedAt = Date.now();
     saveCurrent();
-    renderPractice();
-    $('answer').focus();
-    $('composer').scrollIntoView({block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    renderWork();
+    $('answer').focus({preventScroll: true});
   } else finishSession();
 }
 
@@ -590,7 +709,6 @@ function finishSession(){
   put(base() + '/lists/history/' + entry.id, entry);
   saveCurrent();
   renderAll();
-  $('summary').scrollIntoView({block: 'start'});
 }
 
 function retry(){
@@ -598,25 +716,22 @@ function retry(){
   sess.id = 's' + Date.now();
   sess.results = sess.lines.map(() => ({status: 'pending', attempts: [], score: 0}));
   sess.idx = 0; sess.done = false; sess.score = 0; sess.updatedAt = Date.now();
-  st.view = 'practice';
+  st.view = 'practice'; sel = null;
+  anim = {enter: sess.id, pulse: 0, guide: true};
   $('answer').value = '';
   saveCurrent();
   renderAll();
   $('answer').focus();
 }
 
-/* ---------- render ---------- */
-function renderStats(){
+/* ---------- render: top + setup ---------- */
+function renderTop(){
   const h = st.history;
   const last = h.slice(0, 10);
-  const avg = last.length ? Math.round(last.reduce((a, x) => a + (x.score || 0), 0) / last.length) : 0;
-  const lines = h.reduce((a, x) => a + (x.n || 0), 0);
-  $('stats').innerHTML = [
-    [st.level, 'level đang chọn'],
-    [h.length, 'bài đã làm'],
-    [last.length ? avg : '–', 'điểm TB 10 bài gần nhất'],
-    [lines, 'câu đã dịch']
-  ].map(([b, s]) => `<div class="stat"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+  const avg = last.length ? Math.round(last.reduce((a, x) => a + (x.score || 0), 0) / last.length) : null;
+  const chips = [[st.session && st.view === 'practice' ? st.session.level : st.level, 'level'], [h.length, 'bài'], [avg ?? '–', 'điểm TB']];
+  $('stats').innerHTML = chips.map(([b, s]) => `<span class="tchip"><b>${esc(b)}</b>${esc(s)}</span>`).join('');
+  $('newBtn').hidden = !(st.view === 'practice' && st.session);
 }
 
 function renderSetup(){
@@ -630,62 +745,75 @@ function renderSetup(){
   $('resume').hidden = !(st.session && !st.session.done);
 }
 
-function verdictTag(r){
-  if (r.status === 'correct') return `<span class="tag ok">${r.attempts.length === 1 ? 'Đúng ngay' : 'Đúng'}</span>`;
-  if (r.status === 'acceptable') return `<span class="tag meh">Tạm được</span>`;
-  if (r.status === 'revealed') return `<span class="tag bad">Xem đáp án</span>`;
-  if (r.status === 'skipped') return `<span class="tag bad">Bỏ qua</span>`;
-  return '';
+function renderHistory(){
+  const h = st.history;
+  const last = h.slice(0, 10);
+  const avg = last.length ? Math.round(last.reduce((a, x) => a + (x.score || 0), 0) / last.length) : '–';
+  const lines = h.reduce((a, x) => a + (x.n || 0), 0);
+  $('history').innerHTML = `<h2>Bài đã làm</h2>
+    <div class="hstat"><div><b>${h.length}</b><span>bài</span></div><div><b>${esc(avg)}</b><span>điểm TB 10 bài</span></div><div><b>${lines}</b><span>câu đã dịch</span></div></div>
+    ${h.length ? h.slice(0, 12).map(x => `
+      <div class="hrow"><span class="l">${esc(x.level)}</span><span class="t" title="${esc(x.title)}">${esc(x.title)}</span><span class="s">${esc(x.score)}</span>
+      <span class="d">${esc(dm(x.at))} · ${esc(x.first ?? 0)}/${esc(x.n)} câu đúng ngay</span>
+      <span class="hbar"><span style="width:${Math.max(0, Math.min(100, +x.score || 0))}%"></span></span></div>`).join('')
+      : '<p class="empty">Chưa có bài nào. Chọn level và chủ đề rồi bấm Tạo hội thoại.</p>'}`;
+}
+
+/* ---------- render: workspace ---------- */
+function statusClass(r){
+  return r.status === 'correct' ? 'ok' : r.status === 'acceptable' ? 'meh' : (r.status === 'revealed' || r.status === 'skipped') ? 'bad' : '';
+}
+
+function renderHead(){
+  const sess = st.session, lv = lvOf(sess.level);
+  $('pMeta').innerHTML = `<span class="lvtag">${esc(lv.id)}</span><span>${esc(lv.name)} · ${esc(sess.topic)}</span>`;
+  $('pTitle').textContent = sess.title;
+  $('pCtx').textContent = sess.context;
+  $('bar').innerHTML = sess.results.map((r, j) => `<i class="${statusClass(r) || (j === sess.idx && !sess.done ? 'cur' : '')}"></i>`).join('');
+  const total = sess.results.reduce((a, r) => a + r.score, 0);
+  $('barLbl').textContent = sess.done ? `Xong · ${sess.score}/100` : `Câu ${sess.idx + 1}/${sess.lines.length} · ${total} điểm`;
 }
 
 function renderThread(){
   const sess = st.session;
-  const items = [];
-  for (let j = 0; j <= sess.idx && j < sess.lines.length; j++) {
-    const l = sess.lines[j], r = sess.results[j];
-    const cur = j === sess.idx && r.status === 'pending';
+  const enter = anim.enter === sess.id;
+  $('thread').innerHTML = sess.lines.map((l, j) => {
+    const r = sess.results[j];
+    const done = r.status !== 'pending';
+    const cur = !sess.done && j === sess.idx && !done;
+    const curDone = !sess.done && j === sess.idx && done;
+    const cls = ['ln', 's-' + l.s, done ? 'done is-' + statusClass(r) : '', cur ? 'cur' : '', !done && !cur ? 'next' : '', (sel === j || (curDone && sel === null)) ? 'sel' : '', enter ? 'enter' : '', cur && anim.pulse === j ? 'pulse' : ''].filter(Boolean).join(' ');
     const last = r.attempts[r.attempts.length - 1];
-    let extra = '';
-    if (r.status !== 'pending') {
-      const mine = last ? `<p class="mine">${verdictTag(r)}<span>${esc(last.text)}</span></p>` : `<p class="mine">${verdictTag(r)}</p>`;
-      const show = (r.status === 'correct' || r.status === 'acceptable') ? (last.fb.corrected || last.text) : l.en[0];
-      extra = mine + `<p class="ref"><em>→</em><span class="en">${esc(show)}</span>${sayBtn(show)}</p>` + (l.focus ? `<p class="focus">Điểm luyện: ${esc(l.focus)}</p>` : '');
-    }
-    items.push(`<li class="msg s-${l.s}${cur ? ' cur' : ''}"><span class="who">${esc(sess.speakers[l.s] || l.s)}</span><div class="bubble"><p class="vi">${esc(l.vi)}</p>${extra}</div></li>`);
+    const icon = r.status === 'correct' ? IC.ok : r.status === 'acceptable' ? IC.meh : IC.bad;
+    const shown = (r.status === 'correct' || r.status === 'acceptable') ? (last.fb.corrected || last.text) : l.en[0];
+    const mine = done ? `<p class="mine">${icon}<span>${esc(shown)}</span></p>` : '';
+    const who = esc(sess.speakers[l.s] || l.s);
+    const attrs = done ? ` tabindex="0" role="button" data-i="${j}" aria-label="Xem lại câu ${j + 1}"` : '';
+    return `<li class="${cls}" style="--i:${j}"${attrs}><span class="av" aria-hidden="true">${esc(initial(sess.speakers[l.s]))}</span><div class="bd"><span class="who">${who}${cur ? '<span class="pill">Đang dịch</span>' : ''}</span><div class="bub"><p class="vi">${esc(l.vi)}</p>${mine}</div></div></li>`;
+  }).join('');
+  anim.enter = null;
+  if (anim.pulse !== null) {
+    const curEl = $('thread').querySelector('.ln.cur');
+    anim.pulse = null;
+    if (curEl && window.matchMedia('(min-width: 901px)').matches) curEl.scrollIntoView({block: 'center', behavior: reduced() ? 'auto' : 'smooth'});
   }
-  $('thread').innerHTML = items.join('');
 }
 
-function listEn(arr){
-  return `<ul>${arr.map(t => `<li><span class="en">${esc(t)}</span> ${sayBtn(t)}</li>`).join('')}</ul>`;
-}
-function issuesHtml(issues){
-  return issues.length ? `<ul>${issues.map(x => `<li>${esc(x.text)}</li>`).join('')}</ul>` : '';
-}
-
-function renderFeedback(){
-  const sess = st.session, i = sess.idx, l = sess.lines[i], r = sess.results[i];
-  const last = r.attempts[r.attempts.length - 1];
-  let html = '';
-  if (r.status === 'pending' && last) {
-    html = `<div class="box bad"><h3>Chưa đúng — lần ${r.attempts.length}/${MAX}</h3>${issuesHtml(last.fb.issues)}${last.fb.hint ? `<p class="hint"><span class="k">Gợi ý:</span> ${esc(last.fb.hint)}</p>` : ''}<p>Sửa câu ở ô trên rồi bấm Kiểm tra lần nữa.</p></div>`;
-  } else if (r.status === 'correct' || r.status === 'acceptable') {
-    const fb = last.fb;
-    const fixed = fb.corrected && norm(fb.corrected) !== norm(last.text) ? `<p><span class="k">Câu của bạn sau khi sửa:</span> <span class="en">${esc(fb.corrected)}</span> ${sayBtn(fb.corrected)}</p>` : '';
-    const alts = uniq([...fb.better, ...l.en]).filter(t => norm(t) !== norm(last.text) && norm(t) !== norm(fb.corrected));
-    html = `<div class="box ${r.status === 'correct' ? 'ok' : 'warn'}"><h3>${r.status === 'correct' ? 'Đúng rồi' : 'Được, nhưng chưa thật chuẩn'} · +${r.score} điểm</h3>${fb.praise ? `<p>${esc(fb.praise)}</p>` : ''}${issuesHtml(fb.issues)}${fixed}${alts.length ? `<p class="k">Cách nói khác:</p>${listEn(alts.slice(0, 3))}` : ''}</div>`;
-  } else if (r.status === 'revealed' || r.status === 'skipped') {
-    const fb = last?.fb;
-    const fixed = fb?.corrected ? `<p><span class="k">Câu của bạn sau khi sửa:</span> <span class="en">${esc(fb.corrected)}</span> ${sayBtn(fb.corrected)}</p>` : '';
-    html = `<div class="box warn"><h3>Đáp án tham khảo</h3>${listEn(uniq([...l.en, ...(fb?.better || [])]).slice(0, 4))}${fixed}${fb ? issuesHtml(fb.issues) : ''}${l.focus ? `<p class="focus">Điểm luyện: ${esc(l.focus)}</p>` : ''}</div>`;
-  }
-  if (html && last?.by) html = html.replace(/<\/div>$/, `<p class="by">Chấm bởi: ${esc(last.by)}</p></div>`);
-  $('fb').innerHTML = html;
+function renderComposer(){
+  const sess = st.session;
+  $('composer').hidden = sess.done;
+  if (sess.done) return;
+  const l = sess.lines[sess.idx], r = sess.results[sess.idx];
+  $('curLbl').textContent = `Câu ${sess.idx + 1} · lời của ${sess.speakers[l.s] || l.s}`;
+  const n = r.attempts.length;
+  $('tries').innerHTML = r.status === 'pending' ? `Lần thử ${n + 1}/${MAX}<span class="tdots">${[0, 1, 2].map(k => `<i class="${k < n ? 'x' : k === n ? 'now' : ''}"></i>`).join('')}</span>` : '';
+  $('answer').placeholder = n ? 'Sửa câu theo gợi ý rồi kiểm tra lại…' : 'Gõ câu tiếng Anh…';
+  syncButtons();
 }
 
 function syncButtons(){
-  const sess = st.session;
   $('gen').disabled = !!busy;
+  const sess = st.session;
   if (!sess || sess.done) return;
   const r = sess.results[sess.idx];
   const pending = r.status === 'pending';
@@ -696,83 +824,142 @@ function syncButtons(){
   $('next').hidden = pending;
   $('next').textContent = sess.idx < sess.lines.length - 1 ? 'Câu tiếp theo →' : 'Xem kết quả →';
   $('newBtn').disabled = !!busy;
-  $('tries').textContent = pending ? `Lần thử ${r.attempts.length + 1}/${MAX}` : '';
 }
 
-function renderPractice(){
-  const sess = st.session;
-  const lv = lvOf(sess.level);
-  $('pMeta').textContent = `${lv.id} · ${lv.name} · ${sess.topic}`;
-  $('pTitle').textContent = sess.title;
-  $('pCtx').textContent = sess.context;
-  $('pBy').textContent = (sess.genBy ? `Bài tạo bởi: ${sess.genBy} · ` : '') + `Đang chọn để chấm: ${MODEL_VI[st.model] || MODEL_VI['claude-haiku-5-5']}`;
-  const doneN = sess.results.filter(r => r.status !== 'pending').length;
-  $('barFill').style.width = (doneN / sess.lines.length * 100) + '%';
-  $('barLbl').textContent = `Câu ${Math.min(sess.idx + 1, sess.lines.length)}/${sess.lines.length} · ${sess.results.reduce((a, r) => a + r.score, 0)} điểm`;
-  const l = sess.lines[sess.idx];
-  $('curLbl').textContent = `Dịch câu của ${sess.speakers[l.s] || l.s} sang tiếng Anh`;
-  renderThread();
-  renderFeedback();
-  syncButtons();
+/* ---------- render: guide (khung phải) ---------- */
+function listEn(arr){ return `<ul class="alts">${arr.map(t => `<li><span class="en">${esc(t)}</span>${sayBtn(t)}</li>`).join('')}</ul>`; }
+function issuesHtml(issues){
+  return issues.length ? `<ul class="gl issues">${issues.map(x => `<li>${ITYPE[x.type] ? `<span class="itag">${esc(ITYPE[x.type])}</span>` : ''}<span>${esc(x.text)}</span></li>`).join('')}</ul>` : '';
+}
+const byLine = a => a?.by ? `<p class="by">Chấm bởi: ${esc(a.by)}</p>` : '';
+
+function lineReview(sess, j, opts = {}){
+  const l = sess.lines[j], r = sess.results[j];
+  const last = r.attempts[r.attempts.length - 1];
+  const fb = last?.fb;
+  const back = opts.back ? `<button class="link" type="button" data-act="back">${IC.back}${sess.done ? 'Về kết quả bài' : 'Về câu đang dịch'}</button>` : '';
+  const quote = `<p class="q">${esc(l.vi)}</p>`;
+  if (r.status === 'correct' || r.status === 'acceptable') {
+    const ok = r.status === 'correct';
+    const fixed = fb.corrected && norm(fb.corrected) !== norm(last.text) ? `<div class="sec"><span class="k">Câu của bạn sau khi sửa</span><p><span class="en">${esc(fb.corrected)}</span> ${sayBtn(fb.corrected)}</p></div>` : '';
+    const alts = uniq([...fb.better, ...l.en]).filter(t => norm(t) !== norm(last.text) && norm(t) !== norm(fb.corrected)).slice(0, 3);
+    return `${back}<div class="gcard ${ok ? 'ok' : 'warn'}${anim.guide ? ' anim' : ''}">
+      <div class="gh"><span class="ic">${ok ? IC.ok : IC.meh}</span><div><h3>${ok ? (r.attempts.length === 1 ? 'Đúng ngay lần đầu' : 'Đúng rồi') : 'Được, nhưng chưa thật chuẩn'}</h3><small>Câu ${j + 1} · lần thử ${r.attempts.length}</small></div><span class="score">+${r.score}</span></div>
+      ${quote}
+      <p class="yours">Bạn viết: <span class="en">${esc(last.text)}</span></p>
+      ${fb.praise ? `<p>${esc(fb.praise)}</p>` : ''}${issuesHtml(fb.issues)}${fixed}
+    </div>
+    <div class="gcard${anim.guide ? ' anim' : ''}">
+      ${fb.explain ? `<div class="sec"><span class="k">Giải thích</span><p>${esc(fb.explain)}</p></div>` : ''}
+      ${alts.length ? `<div class="sec"><span class="k">Cách nói khác</span>${listEn(alts)}</div>` : ''}
+      ${l.focus ? `<div class="sec"><span class="k">Điểm luyện</span><p>${esc(l.focus)}</p></div>` : ''}
+      ${byLine(last)}
+    </div>`;
+  }
+  const skipped = r.status === 'skipped';
+  return `${back}<div class="gcard warn${anim.guide ? ' anim' : ''}">
+      <div class="gh"><span class="ic">${IC.eye}</span><div><h3>${skipped ? 'Đã bỏ qua' : 'Đáp án tham khảo'}</h3><small>Câu ${j + 1}${r.attempts.length ? ` · sau ${r.attempts.length} lần thử` : ''}</small></div></div>
+      ${quote}
+      ${listEn(uniq([...l.en, ...(fb?.better || [])]).slice(0, 4))}
+    </div>
+    ${fb ? `<div class="gcard${anim.guide ? ' anim' : ''}">
+      <p class="yours">Bạn viết: <s>${esc(last.text)}</s></p>
+      ${fb.corrected ? `<div class="sec"><span class="k">Câu của bạn sau khi sửa</span><p><span class="en">${esc(fb.corrected)}</span> ${sayBtn(fb.corrected)}</p></div>` : ''}
+      ${fb.issues.length ? `<div class="sec"><span class="k">Lỗi</span>${issuesHtml(fb.issues)}</div>` : ''}
+      ${fb.explain ? `<div class="sec"><span class="k">Giải thích</span><p>${esc(fb.explain)}</p></div>` : ''}
+      ${l.focus ? `<div class="sec"><span class="k">Điểm luyện</span><p>${esc(l.focus)}</p></div>` : ''}
+      ${byLine(last)}
+    </div>` : (l.focus ? `<div class="gcard${anim.guide ? ' anim' : ''}"><div class="sec"><span class="k">Điểm luyện</span><p>${esc(l.focus)}</p></div></div>` : '')}`;
 }
 
-function renderSummary(){
-  const sess = st.session;
+function pendingGuide(sess){
+  const j = sess.idx, l = sess.lines[j], r = sess.results[j];
   const lv = lvOf(sess.level);
-  const li = LEVELS.indexOf(lv);
+  const last = r.attempts[r.attempts.length - 1];
+  const a = anim.guide ? ' anim' : '';
+  let html = '';
+  if (busy?.kind === 'check') {
+    html += `<div class="gcard${a}"><div class="think"><span class="dots"><i></i><i></i><i></i></span><p class="bt"></p><button class="btn ghost sm" type="button" data-act="stop">Dừng</button></div></div>`;
+  }
+  if (last) {
+    const older = r.attempts.slice(0, -1);
+    html += `<div class="gcard bad${a}">
+      <div class="gh"><span class="ic">${IC.bad}</span><div><h3>Chưa đúng — lần ${r.attempts.length}/${MAX}</h3><small>Sửa câu trong ô nhập rồi kiểm tra lại</small></div></div>
+      <p class="yours">Bạn viết: <s>${esc(last.text)}</s></p>
+      ${issuesHtml(last.fb.issues)}
+      ${last.fb.hint ? `<p class="hint"><b>Gợi ý:</b> ${esc(last.fb.hint)}</p>` : ''}
+      ${older.length ? `<div class="sec"><span class="k">Lần thử trước</span><ul class="gl">${older.map(o => `<li><s>${esc(o.text)}</s></li>`).join('')}</ul></div>` : ''}
+      ${byLine(last)}
+    </div>`;
+  }
+  html += `<div class="gcard${a}">
+    <div class="gh"><span class="ic">${IC.book}</span><div><h3>Câu cần dịch</h3><small>Câu ${j + 1}/${sess.lines.length} · ${esc(sess.speakers[l.s] || l.s)} nói</small></div></div>
+    <p class="q">${esc(l.vi)}</p>
+    ${sess.context ? `<div class="sec"><span class="k">Ngữ cảnh</span><p>${esc(sess.context)}</p></div>` : ''}
+    ${l.focus ? (r.focusShown ? `<div class="sec"><span class="k">Trọng tâm câu này</span><p>${esc(l.focus)}</p></div>` : `<button class="btn ghost sm reveal-btn" type="button" data-act="focus">${IC.bulb}Xem trọng tâm câu này</button>`) : ''}
+  </div>
+  <div class="gcard${a}">
+    <div class="gh"><span class="ic">${IC.bulb}</span><div><h3>Mẹo level ${esc(lv.id)}</h3><small>Dịch theo ý, không cần giống từng chữ</small></div></div>
+    <ul class="gl tips">${lv.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+    <p class="by">Đang chọn để chấm: ${esc(MODEL_VI[st.model] || MODEL_VI['claude-haiku-5-5'])}${sess.genBy ? ` · bài tạo bởi ${esc(sess.genBy)}` : ''}</p>
+  </div>`;
+  return html;
+}
+
+function summaryGuide(sess){
+  const lv = lvOf(sess.level), li = LEVELS.indexOf(lv);
   const first = sess.results.filter(r => r.status === 'correct' && r.attempts.length === 1).length;
   const passed = sess.results.filter(r => r.status === 'correct' || r.status === 'acceptable').length;
   let advice = 'Làm thêm vài bài ở level này cho chắc tay.', suggest = null;
   if (sess.score >= 85 && li < LEVELS.length - 1) { suggest = LEVELS[li + 1]; advice = `Rất tốt! Bạn có thể thử lên ${suggest.id}.`; }
   else if (sess.score < 45 && li > 0) { suggest = LEVELS[li - 1]; advice = `Bài này hơi khó. Thử ${suggest.id} để củng cố trước nhé.`; }
-  $('summary').innerHTML = `
-    <div class="sum">
+  const a = anim.guide ? ' anim' : '';
+  return `<div class="gcard${a}">
+      <div class="gh"><span class="ic">${IC.trophy}</span><div><h3>Hoàn thành bài</h3><small>${esc(lv.id)} · ${esc(sess.topic)}</small></div></div>
       <p class="big">${sess.score}<small>/100</small></p>
-      <div>
-        <p class="meta">${esc(lv.id)} · ${esc(sess.topic)}</p>
-        <h2 style="font-size:clamp(22px,3vw,30px);margin-top:4px">${esc(sess.title)}</h2>
-        <p style="margin-top:8px">${passed}/${sess.lines.length} câu qua · ${first} câu đúng ngay lần đầu. ${esc(advice)}</p>
+      <div class="sumgrid"><div><b>${passed}/${sess.lines.length}</b><span>câu qua</span></div><div><b>${first}</b><span>đúng ngay</span></div><div><b>${sess.lines.length - passed}</b><span>xem đáp án</span></div></div>
+      <p>${esc(advice)}</p>
+      <div class="sumact">
+        <button class="btn primary" type="button" data-act="again-level">Bài mới ${esc(lv.id)}</button>
+        ${suggest ? `<button class="btn ghost" type="button" data-act="level" data-lv="${suggest.id}">Bài mới ${suggest.id}</button>` : ''}
+        <button class="btn ghost" type="button" data-act="retry">Làm lại bài này</button>
+        <button class="btn ghost" type="button" data-act="setup">Đổi chủ đề</button>
       </div>
+      <div id="sumStatus" class="status" aria-live="polite"></div>
     </div>
-    <div class="row">
-      <button class="btn primary" type="button" data-act="again-level">Bài mới ${esc(lv.id)}</button>
-      ${suggest ? `<button class="btn ghost" type="button" data-act="level" data-lv="${suggest.id}">Bài mới ${suggest.id}</button>` : ''}
-      <button class="btn ghost" type="button" data-act="retry">Làm lại bài này</button>
-      <button class="btn ghost" type="button" data-act="setup">Đổi chủ đề</button>
-    </div>
-    <ol class="sumlist">${sess.lines.map((l, j) => {
-      const r = sess.results[j], last = r.attempts[r.attempts.length - 1];
-      return `<li><p class="vi">${esc(l.vi)}</p><p class="mine">${verdictTag(r)}<span>${last ? esc(last.text) : '—'}</span></p><p class="ref"><em>→</em><span class="en">${esc(l.en[0])}</span>${sayBtn(l.en[0])}</p></li>`;
-    }).join('')}</ol>`;
+    <div class="gcard${a}"><p class="by">Bấm vào từng câu trong hội thoại để xem lại lỗi, giải thích và cách nói khác.</p></div>`;
 }
 
-function renderHistory(){
-  const h = st.history.slice(0, 10);
-  $('history').hidden = !h.length;
-  if (!h.length) return;
-  $('history').innerHTML = `<h2>Bài đã làm</h2>` + h.map(x => `
-    <div class="hrow"><span class="d">${esc(today(x.at))}</span><span class="l">${esc(x.level)}</span><span class="t" title="${esc(x.title)}">${esc(x.title)}</span><span class="hbar"><span style="width:${Math.max(0, Math.min(100, +x.score || 0))}%"></span></span><span class="s">${esc(x.score)}</span></div>`).join('');
+function renderGuide(){
+  const sess = st.session;
+  if (!sess) return;
+  let html;
+  if (sel !== null && sess.results[sel]?.status !== 'pending') html = lineReview(sess, sel, {back: true});
+  else if (sess.done) html = summaryGuide(sess);
+  else if (sess.results[sess.idx].status !== 'pending') html = lineReview(sess, sess.idx);
+  else html = pendingGuide(sess);
+  $('guide').innerHTML = html;
+  anim.guide = false;
+  tickBusy();
 }
+
+function renderWork(){ renderHead(); renderThread(); renderComposer(); renderGuide(); renderTop(); }
 
 function renderAll(){
-  renderStats();
-  renderSetup();
   const sess = st.session;
-  const showPractice = st.view === 'practice' && sess && !sess.done;
-  const showSummary = st.view === 'practice' && sess && sess.done;
-  $('setup').hidden = showPractice || showSummary;
-  $('practice').hidden = !showPractice;
-  $('summary').hidden = !showSummary;
-  if (showPractice) renderPractice();
-  if (showSummary) renderSummary();
-  renderHistory();
+  const working = st.view === 'practice' && !!sess;
+  $('setup').hidden = working;
+  $('work').hidden = !working;
+  renderTop();
+  if (working) renderWork();
+  else { renderSetup(); renderHistory(); }
   syncButtons();
 }
 
 /* ---------- events ---------- */
 $('levels').addEventListener('click', e => {
   const b = e.target.closest('[data-lv]'); if (!b) return;
-  st.level = b.dataset.lv; saveSettings(); renderSetup(); renderStats();
+  st.level = b.dataset.lv; saveSettings(); renderSetup(); renderTop();
   $('levels').querySelector(`[data-lv="${st.level}"]`)?.focus();
 });
 $('topics').addEventListener('click', e => {
@@ -785,8 +972,8 @@ $('topicCustom').addEventListener('keydown', e => { if (e.key === 'Enter') { e.p
 $('len').addEventListener('change', e => { st.len = +e.target.value || 8; saveSettings(); });
 $('model').addEventListener('change', e => { st.model = e.target.value; saveSettings(); });
 $('gen').addEventListener('click', generate);
-$('resume').addEventListener('click', () => { st.view = 'practice'; renderAll(); $('answer').focus(); });
-$('newBtn').addEventListener('click', () => { st.view = 'setup'; renderAll(); $('setup').scrollIntoView({block: 'start'}); });
+$('resume').addEventListener('click', () => { st.view = 'practice'; anim = {enter: st.session.id, pulse: st.session.idx, guide: true}; renderAll(); $('answer').focus({preventScroll: true}); });
+$('newBtn').addEventListener('click', () => { if (busy) return; st.view = 'setup'; renderAll(); window.scrollTo(0, 0); });
 $('check').addEventListener('click', check);
 $('reveal').addEventListener('click', () => giveUp('revealed'));
 $('skip').addEventListener('click', () => giveUp('skipped'));
@@ -794,23 +981,37 @@ $('next').addEventListener('click', next);
 $('answer').addEventListener('keydown', e => {
   if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); check(); }
 });
-$('summary').addEventListener('click', e => {
+$('answer').addEventListener('animationend', e => e.target.classList.remove('shake'));
+$('answer').addEventListener('input', () => { if (sel !== null) { sel = null; anim.guide = true; renderThread(); renderGuide(); } });
+
+function openLine(li){
+  const j = +li.dataset.i;
+  sel = (sel === j) ? null : j;
+  anim.guide = true;
+  renderThread(); renderGuide();
+  if (!window.matchMedia('(min-width: 901px)').matches) $('guide').scrollIntoView({block: 'start', behavior: reduced() ? 'auto' : 'smooth'});
+}
+$('thread').addEventListener('click', e => { const li = e.target.closest('.ln[data-i]'); if (li) openLine(li); });
+$('thread').addEventListener('keydown', e => {
+  const li = e.target.closest('.ln[data-i]');
+  if (li && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openLine(li); }
+});
+
+document.addEventListener('click', e => {
+  const say = e.target.closest('[data-say]');
+  if (say && canSpeak) {
+    try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(say.dataset.say); u.lang = 'en-US'; u.rate = 0.95; speechSynthesis.speak(u); } catch {}
+    return;
+  }
   const b = e.target.closest('[data-act]'); if (!b) return;
-  const act = b.dataset.act;
+  const act = b.dataset.act, sess = st.session;
+  if (act === 'stop') { busy?.ctl.abort(); return; }
+  if (act === 'back') { sel = null; anim.guide = true; renderThread(); renderGuide(); return; }
+  if (act === 'focus') { sess.results[sess.idx].focusShown = true; saveCurrent(); renderGuide(); return; }
   if (act === 'retry') return retry();
   if (act === 'setup') { st.view = 'setup'; renderAll(); return; }
   if (act === 'level') { st.level = b.dataset.lv; saveSettings(); }
-  st.view = 'setup'; renderAll();
-  generate();
-});
-document.addEventListener('click', e => {
-  const b = e.target.closest('[data-say]'); if (!b || !canSpeak) return;
-  try {
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(b.dataset.say);
-    u.lang = 'en-US'; u.rate = 0.95;
-    speechSynthesis.speak(u);
-  } catch {}
+  if (act === 'again-level' || act === 'level') { st.view = 'setup'; renderAll(); generate(); }
 });
 
 /* ---------- boot ---------- */
@@ -821,6 +1022,7 @@ function boot(data){
     Object.assign(st, {level: loaded.level || st.level, topic: loaded.topic || st.topic, custom: loaded.custom || '', len: loaded.len || st.len, model: MODEL_VI[loaded.model] ? loaded.model : st.model, session: loaded.session || null, history: Array.isArray(loaded.history) ? loaded.history : []});
     st.view = loaded.view || (st.session && !st.session.done ? 'practice' : 'setup');
   }
+  if (st.session && st.view === 'practice') anim = {enter: st.session.id, pulse: st.session.done ? null : st.session.idx, guide: true};
   renderAll();
   if (data?.draft && !$('answer').disabled) $('answer').value = data.draft;
   init();

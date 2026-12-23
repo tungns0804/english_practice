@@ -18,7 +18,7 @@ không máy chủ, không tài khoản, tiến độ lưu ở localStorage.
 | Bài tập | `/exercise` | Bài tập chuyên đề (thể bị động). |
 | Luyện nói | `/speaking` | Chủ đề IELTS Speaking: học cụm từ, luyện từ, viết câu trả lời Part 1–3. |
 
-**Luyện dịch Việt → Anh** (A1–C2, Claude chấm và gợi ý) là trang riêng trên claude.ai, mở từ khu Daily Practice.
+**Luyện dịch** (`/translate`, A1–C2, Claude chấm và gợi ý) mở trang luyện dịch riêng trên claude.ai.
 Mã nguồn: `artifacts/luyen-dich/index.html`.
 
 Giao diện song ngữ Việt/Anh, có tông sáng / tối / đèn đêm.
