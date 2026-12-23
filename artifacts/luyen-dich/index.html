@@ -195,7 +195,7 @@ kbd{font:700 11.5px/1 var(--fh);border:1px solid var(--line2);border-bottom-widt
 .yours s{text-decoration-color:var(--bad)}
 .en{font-weight:700}
 .alts{margin:0;padding:0;list-style:none;display:grid;gap:8px}
-.alts li{background:var(--card);border-radius:10px;padding:9px 12px;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:15px}
+.alts li{background:var(--sub);border-radius:10px;padding:9px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px}
 .score{font:800 15px/1 var(--fh);background:var(--ok);color:var(--ok-soft);padding:6px 10px;border-radius:999px;margin-inline-start:auto;animation:pop .5s var(--ease) both}
 .gcard.warn .score{background:var(--warn);color:var(--warn-soft)}
 @keyframes pop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
@@ -246,6 +246,53 @@ details.prep .sec+.sec{margin-top:14px}
 .trans p{font-size:16px;line-height:1.85;margin:0 0 8px}
 .trans .tw.bad{color:var(--muted);font-style:italic}
 .trans .wait{color:var(--faint);letter-spacing:.1em}
+
+/* ---------- right panel: 2 blocks ---------- */
+.blk{display:grid;gap:10px}
+.blk.anim{animation:slide .4s var(--ease) both}
+.blk.anim+.blk.anim{animation-delay:.07s}
+.blkh{display:flex;align-items:center;gap:10px;padding:2px 4px}
+.blkh .bi{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none;background:var(--brand-soft);color:var(--brand)}
+.blkh h3{font-size:15.5px;font-weight:800}
+.blkh small{display:block;font:600 12.5px/1.35 var(--fb);color:var(--faint);margin-top:2px}
+.bcard{background:var(--card);border:1px solid var(--line);border-radius:var(--rl);box-shadow:var(--sh);padding:16px 18px;display:grid;gap:14px;border-top:4px solid var(--line2)}
+.bcard.st-bad{border-top-color:var(--bad)}.bcard.st-ok{border-top-color:var(--ok)}.bcard.st-meh{border-top-color:var(--warn)}.bcard.st-rev{border-top-color:var(--warn)}
+.bcard.think{display:flex;align-items:center;gap:12px;border-top-color:var(--accent)}
+.bcard.think p{flex:1;color:var(--muted)}
+.srow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.chipst{font:800 12.5px/1 var(--fh);padding:7px 11px;border-radius:999px;background:var(--sub)}
+.st-bad .chipst{background:var(--bad-soft);color:var(--bad)}.st-ok .chipst{background:var(--ok-soft);color:var(--ok)}.st-meh .chipst{background:var(--warn-soft);color:var(--warn)}
+.att{margin-inline-start:auto;font-size:13px;font-weight:700;color:var(--faint);display:inline-flex;align-items:center}
+.tdots i.okd{background:var(--ok)}
+.srow .score{margin-inline-start:auto}
+.sbox{background:var(--sub);border-radius:12px;padding:11px 14px;display:grid;gap:4px}
+.sbox p{font-size:16.5px;line-height:1.65}
+.k{font:700 12px/1.2 var(--fh);color:var(--faint)}
+mark.err{background:var(--bad-soft);color:inherit;border-radius:4px;padding:0 2px;text-decoration:underline wavy var(--bad);text-decoration-thickness:1.5px;text-underline-offset:4px}
+del.rm{color:var(--bad);text-decoration:line-through;text-decoration-thickness:2px}
+ins.add{background:var(--ok-soft);color:var(--ok);text-decoration:none;border-radius:4px;padding:0 3px;font-weight:700}
+.errs{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:e}
+.errs li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:4px 10px;align-items:start}
+.errs li::before{counter-increment:e;content:counter(e);grid-row:1/span 2;width:26px;height:26px;border-radius:50%;background:var(--sub);color:var(--muted);font:800 12px/26px var(--fh);text-align:center}
+.errs .itag{justify-self:start;margin:0;background:var(--sub);border:0}
+.errs p{font-size:15px;line-height:1.55;grid-column:2}
+.itag.t-gr{color:var(--bad)}.itag.t-vo{color:var(--brand)}.itag.t-me{color:var(--bad)}.itag.t-sp{color:var(--warn)}.itag.t-na{color:var(--accent)}
+.callout{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:10px;padding:11px 14px;display:grid;gap:4px}
+.callout .k{color:var(--accent)}
+.callout p{font-size:15.5px;line-height:1.55}
+.gram{background:var(--sub);border-radius:10px;padding:10px 12px;display:grid;gap:3px;border-left:4px solid var(--brand)}
+.gram p{font-size:15px}
+.ctxs{font-size:14px;color:var(--muted)}
+.fold{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh2)}
+.fold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:12px 16px;font:700 14.5px/1.2 var(--fh)}
+.fold>summary svg{color:var(--brand)}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::after{content:"";margin-inline-start:auto;width:8px;height:8px;border-right:2.5px solid var(--faint);border-bottom:2.5px solid var(--faint);transform:rotate(45deg);transition:transform .2s}
+.fold[open]>summary::after{transform:rotate(225deg)}
+.foldb{padding:0 16px 14px;display:grid;gap:12px}
+details.mini>summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--faint)}
+details.mini .gl{margin-top:8px}
+.guide .q{font-size:17px}
 @media (max-width:900px){
   body{display:block;height:auto}
   .work{display:block;padding:12px}
@@ -666,7 +713,7 @@ How to grade:
 - Ignore capital letters, final punctuation, contractions versus full forms, and British versus American spelling.
 - Match expectations to the level: at A1-A2 do not demand idioms; at C1-C2 expect natural register.
 
-Write every explanation in Vietnamese, short and encouraging; quote English words in 'single quotes'.
+Write every explanation in Vietnamese, short and encouraging; quote English words in 'single quotes'. When an issue points at a mistake, quote the learner's exact wrong word or words first (copied exactly as they wrote them), so the page can underline them in their sentence. One issue per mistake, at most 2 sentences each.
 If the verdict is "wrong":
 - "issues": each problem — what is wrong and why — WITHOUT writing the corrected sentence.
 - "hint": ${attempt === 1 ? 'a gentle hint about the problem area (tense, a missing idea, word choice), without giving the answer words.' : attempt === 2 ? 'a stronger hint: give the key word(s) or a sentence frame with blanks, e.g. "I\'d like to ___ a room for ___".' : 'an empty string.'}
@@ -994,49 +1041,58 @@ function syncButtons(){
 
 /* ---------- render: guide (khung phải) ---------- */
 function listEn(arr){ return `<ul class="alts">${arr.map(t => `<li><span class="en">${esc(t)}</span>${sayBtn(t)}</li>`).join('')}</ul>`; }
-function issuesHtml(issues){
-  return issues.length ? `<ul class="gl issues">${issues.map(x => `<li>${ITYPE[x.type] ? `<span class="itag">${esc(ITYPE[x.type])}</span>` : ''}<span>${esc(x.text)}</span></li>`).join('')}</ul>` : '';
-}
 const byLine = a => a?.by ? `<p class="by">Chấm bởi: ${esc(a.by)}</p>` : '';
+const ITAG_CLS = t => ({grammar: 't-gr', vocab: 't-vo', meaning: 't-me', spelling: 't-sp', naturalness: 't-na'}[t] || '');
 
-function lineReview(sess, j, opts = {}){
-  const l = sess.lines[j], r = sess.results[j];
-  const last = r.attempts[r.attempts.length - 1];
-  const fb = last?.fb;
-  const back = opts.back ? `<button class="link" type="button" data-act="back">${IC.back}${sess.done ? 'Về kết quả bài' : 'Về câu đang dịch'}</button>` : '';
-  const quote = `<p class="q">${esc(l.vi)}</p>`;
-  if (r.status === 'correct' || r.status === 'acceptable') {
-    const ok = r.status === 'correct';
-    const fixed = fb.corrected && norm(fb.corrected) !== norm(last.text) ? `<div class="sec"><span class="k">Câu của bạn sau khi sửa</span><p><span class="en">${esc(fb.corrected)}</span> ${sayBtn(fb.corrected)}</p></div>` : '';
-    const alts = uniq([...fb.better, ...l.en]).filter(t => norm(t) !== norm(last.text) && norm(t) !== norm(fb.corrected)).slice(0, 3);
-    return `${back}<div class="gcard ${ok ? 'ok' : 'warn'}${anim.guide ? ' anim' : ''}">
-      <div class="gh"><span class="ic">${ok ? IC.ok : IC.meh}</span><div><h3>${ok ? (r.attempts.length === 1 ? 'Đúng ngay lần đầu' : 'Đúng rồi') : 'Được, nhưng chưa thật chuẩn'}</h3><small>Câu ${j + 1} · lần thử ${r.attempts.length}</small></div><span class="score">+${r.score}</span></div>
-      ${quote}
-      <p class="yours">Bạn viết: <span class="en">${esc(last.text)}</span></p>
-      ${fb.praise ? `<p>${esc(fb.praise)}</p>` : ''}${issuesHtml(fb.issues)}${fixed}
-    </div>
-    <div class="gcard${anim.guide ? ' anim' : ''}">
-      ${fb.explain ? `<div class="sec"><span class="k">Giải thích</span><p>${esc(fb.explain)}</p></div>` : ''}
-      ${alts.length ? `<div class="sec"><span class="k">Cách nói khác</span>${listEn(alts)}</div>` : ''}
-      ${lineKit(l) ? `<div class="sec"><span class="k">Ngữ pháp và cụm từ của câu</span>${lineKit(l)}</div>` : ''}
-      ${byLine(last)}
-    </div>`;
+/* Gạch chân trong câu của người học những chữ mà lời nhận xét trích trong 'nháy đơn'. */
+function markErrors(text, issues){
+  const terms = [];
+  for (const x of issues || []) for (const m of String(x.text).matchAll(/'([^']{1,40})'/g)) terms.push(m[1].trim());
+  const low = text.toLowerCase(), ranges = [];
+  for (const t of terms) {
+    if (!t) continue;
+    let from = 0, at;
+    const isW = c => !!c && /[\p{L}\p{N}']/u.test(c);
+    while ((at = low.indexOf(t.toLowerCase(), from)) >= 0) {
+      const end = at + t.length;
+      // Chỉ khớp nguyên từ: 'a' không được tô chữ a nằm trong 'cheap'.
+      if (!isW(low[at - 1]) && !isW(low[end])) ranges.push([at, end]);
+      from = end;
+    }
   }
-  const skipped = r.status === 'skipped';
-  return `${back}<div class="gcard warn${anim.guide ? ' anim' : ''}">
-      <div class="gh"><span class="ic">${IC.eye}</span><div><h3>${skipped ? 'Đã bỏ qua' : 'Đáp án tham khảo'}</h3><small>Câu ${j + 1}${r.attempts.length ? ` · sau ${r.attempts.length} lần thử` : ''}</small></div></div>
-      ${quote}
-      ${listEn(uniq([...l.en, ...(fb?.better || [])]).slice(0, 4))}
-    </div>
-    ${fb ? `<div class="gcard${anim.guide ? ' anim' : ''}">
-      <p class="yours">Bạn viết: <s>${esc(last.text)}</s></p>
-      ${fb.corrected ? `<div class="sec"><span class="k">Câu của bạn sau khi sửa</span><p><span class="en">${esc(fb.corrected)}</span> ${sayBtn(fb.corrected)}</p></div>` : ''}
-      ${fb.issues.length ? `<div class="sec"><span class="k">Lỗi</span>${issuesHtml(fb.issues)}</div>` : ''}
-      ${fb.explain ? `<div class="sec"><span class="k">Giải thích</span><p>${esc(fb.explain)}</p></div>` : ''}
-      ${lineKit(l) ? `<div class="sec"><span class="k">Ngữ pháp và cụm từ của câu</span>${lineKit(l)}</div>` : ''}
-      ${byLine(last)}
-    </div>` : (lineKit(l) ? `<div class="gcard${anim.guide ? ' anim' : ''}"><div class="sec"><span class="k">Ngữ pháp và cụm từ của câu</span>${lineKit(l)}</div></div>` : '')}`;
+  if (!ranges.length) return esc(text);
+  ranges.sort((a, b) => a[0] - b[0]);
+  const merged = [];
+  for (const r of ranges) { const last = merged[merged.length - 1]; if (last && r[0] <= last[1]) last[1] = Math.max(last[1], r[1]); else merged.push([...r]); }
+  let out = '', pos = 0;
+  for (const [a, b] of merged) { out += esc(text.slice(pos, a)) + `<mark class="err">${esc(text.slice(a, b))}</mark>`; pos = b; }
+  return out + esc(text.slice(pos));
 }
+
+/* So sánh theo từ: chữ bỏ đi gạch ngang, chữ thêm vào tô xanh. */
+function wordDiff(a, b){
+  const A = a.split(/\s+/).filter(Boolean), B = b.split(/\s+/).filter(Boolean);
+  const k = w => w.toLowerCase().replace(/[^a-z0-9']/g, '');
+  const n = A.length, m = B.length;
+  const L = Array.from({length: n + 1}, () => new Array(m + 1).fill(0));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = k(A[i]) === k(B[j]) ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const out = [];
+  let i = 0, j = 0;
+  while (i < n && j < m) {
+    if (k(A[i]) === k(B[j])) { out.push(esc(B[j])); i++; j++; }
+    else if (L[i + 1][j] >= L[i][j + 1]) out.push(`<del class="rm">${esc(A[i++])}</del>`);
+    else out.push(`<ins class="add">${esc(B[j++])}</ins>`);
+  }
+  while (i < n) out.push(`<del class="rm">${esc(A[i++])}</del>`);
+  while (j < m) out.push(`<ins class="add">${esc(B[j++])}</ins>`);
+  return out.join(' ');
+}
+
+function errList(issues){
+  if (!issues?.length) return '';
+  return `<ol class="errs">${issues.map(x => `<li>${ITYPE[x.type] ? `<span class="itag ${ITAG_CLS(x.type)}">${esc(ITYPE[x.type])}</span>` : ''}<p>${esc(x.text)}</p></li>`).join('')}</ol>`;
+}
+const blockHead = (icon, title, sub) => `<div class="blkh"><span class="bi">${icon}</span><div><h3>${title}</h3>${sub ? `<small>${sub}</small>` : ''}</div></div>`;
 
 const KIND_CLS = k => /phrasal/i.test(k) ? 'k-pv' : /colloc/i.test(k) ? 'k-col' : '';
 function phrasesHtml(list){
@@ -1046,52 +1102,108 @@ function lineKit(l){
   const g = l.grammar || l.focus;
   const ph = l.phrases || [];
   if (!g && !ph.length) return '';
-  return `<div class="kit">${g ? `<p class="gram"><span class="k" style="font:700 12.5px/1.2 var(--fh);color:var(--faint);display:block;margin-bottom:3px">Ngữ pháp</span>${esc(g)}</p>` : ''}${ph.length ? phrasesHtml(ph) : ''}</div>`;
+  return `<div class="kit">${g ? `<div class="gram"><span class="k">Ngữ pháp</span><p>${esc(g)}</p></div>` : ''}${ph.length ? `<div class="sec"><span class="k">Cụm từ nên dùng</span>${phrasesHtml(ph)}</div>` : ''}</div>`;
 }
 function prepCard(sess, open, a){
   const pr = sess.prep;
   if (!pr || (!pr.grammar?.length && !pr.phrases?.length)) return '';
-  return `<details class="gcard prep${a}"${open ? ' open' : ''}><summary class="gh"><span class="ic">${IC.book}</span><div><h3>Chuẩn bị cho cả bài</h3><small>Ngữ pháp và cụm từ dùng nhiều trong bài</small></div></summary>
-    ${pr.grammar?.length ? `<div class="sec"><span class="k">Ngữ pháp</span><ul class="gl">${pr.grammar.map(g => `<li>${esc(g)}</li>`).join('')}</ul></div>` : ''}
+  return `<details class="fold${a}"${open ? ' open' : ''}><summary>${IC.book}<span>Chuẩn bị cho cả bài</span></summary><div class="foldb">
+    ${pr.grammar?.length ? `<div class="sec"><span class="k">Ngữ pháp dùng trong bài</span><ul class="gl">${pr.grammar.map(g => `<li>${esc(g)}</li>`).join('')}</ul></div>` : ''}
     ${pr.phrases?.length ? `<div class="sec"><span class="k">Collocation, phrasal verb, cụm từ</span>${phrasesHtml(pr.phrases)}</div>` : ''}
-  </details>`;
+  </div></details>`;
+}
+function tipsFold(sess, a){
+  const lv = lvOf(sess.level);
+  return `<details class="fold${a}"><summary>${IC.bulb}<span>Mẹo dịch ở level ${esc(lv.id)}</span></summary><div class="foldb"><ul class="gl tips">${lv.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div></details>`;
+}
+
+/* Khối 2: gợi ý để dịch — câu cần dịch, gợi ý của Claude, ngữ pháp, cụm từ. */
+function helpBlock(sess, j, opts){
+  const l = sess.lines[j], r = sess.results[j];
+  const last = r.attempts[r.attempts.length - 1];
+  const a = anim.guide ? ' anim' : '';
+  const pending = r.status === 'pending';
+  const hint = pending && last?.fb?.hint;
+  const showKit = !pending || st.hints === 'show' || r.focusShown;
+  const kit = lineKit(l);
+  return `<section class="blk${a}" aria-label="Gợi ý để dịch">
+    ${blockHead(IC.bulb, pending ? 'Gợi ý để dịch' : 'Ghi nhớ từ câu này', `Câu ${j + 1}/${sess.lines.length} · ${isPsg(sess) ? esc(sess.genre || 'đoạn văn') : esc(spk(sess, l)) + ' nói'}`)}
+    <div class="bcard">
+      <p class="q">${esc(l.vi)}</p>
+      ${hint ? `<div class="callout"><span class="k">Gợi ý của Claude · sau lần thử ${r.attempts.length}</span><p>${esc(hint)}</p></div>` : ''}
+      ${kit ? (showKit ? kit : `<button class="btn ghost sm reveal-btn" type="button" data-act="focus">${IC.eye}Xem ngữ pháp và cụm từ</button>`) : ''}
+      ${pending && sess.context ? `<p class="ctxs"><span class="k">Ngữ cảnh</span> ${esc(sess.context)}</p>` : ''}
+    </div>
+    ${opts.prep ? prepCard(sess, opts.prepOpen, '') : ''}
+    ${pending ? tipsFold(sess, '') : ''}
+  </section>`;
+}
+
+/* Khối 1: nhận xét câu của người học. */
+function feedbackBlock(sess, j){
+  const l = sess.lines[j], r = sess.results[j];
+  const last = r.attempts[r.attempts.length - 1];
+  const fb = last?.fb;
+  const a = anim.guide ? ' anim' : '';
+  const dots = `<span class="tdots">${[0, 1, 2].map(k => `<i class="${k < r.attempts.length ? (k === r.attempts.length - 1 && r.status !== 'pending' && r.status !== 'revealed' ? 'okd' : 'x') : ''}"></i>`).join('')}</span>`;
+  if (r.status === 'pending') {
+    if (!last) return '';
+    const older = r.attempts.slice(0, -1);
+    return `<section class="blk${a}" aria-label="Nhận xét câu của bạn">
+      ${blockHead(IC.bad, 'Nhận xét câu của bạn', 'Sửa câu trong ô nhập rồi kiểm tra lại')}
+      <div class="bcard st-bad">
+        <div class="srow"><span class="chipst">Chưa đúng</span><span class="att">Lần ${r.attempts.length}/${MAX}${dots}</span></div>
+        <div class="sbox"><span class="k">Bạn viết</span><p>${markErrors(last.text, fb.issues)}</p></div>
+        ${fb.issues.length ? `<div class="sec"><span class="k">Cần sửa</span>${errList(fb.issues)}</div>` : ''}
+        ${older.length ? `<details class="mini"><summary>Lần thử trước (${older.length})</summary><ul class="gl">${older.map(o => `<li><s>${esc(o.text)}</s></li>`).join('')}</ul></details>` : ''}
+        ${byLine(last)}
+      </div>
+    </section>`;
+  }
+  if (r.status === 'correct' || r.status === 'acceptable') {
+    const ok = r.status === 'correct';
+    const fixed = fb.corrected && norm(fb.corrected) !== norm(last.text);
+    const alts = uniq([...fb.better, ...l.en]).filter(t => norm(t) !== norm(last.text) && norm(t) !== norm(fb.corrected)).slice(0, 3);
+    return `<section class="blk${a}" aria-label="Nhận xét câu của bạn">
+      ${blockHead(ok ? IC.ok : IC.meh, 'Nhận xét câu của bạn', fb.praise ? esc(fb.praise) : '')}
+      <div class="bcard ${ok ? 'st-ok' : 'st-meh'}">
+        <div class="srow"><span class="chipst">${ok ? (r.attempts.length === 1 ? 'Đúng ngay lần đầu' : 'Đúng') : 'Tạm được'}</span><span class="score">+${r.score}</span></div>
+        <div class="sbox"><span class="k">${fixed ? 'Câu của bạn → sau khi sửa' : 'Bạn viết'}</span><p>${fixed ? wordDiff(last.text, fb.corrected) : esc(last.text)} ${sayBtn(fixed ? fb.corrected : last.text)}</p></div>
+        ${errList(fb.issues)}
+        ${fb.explain ? `<div class="sec"><span class="k">Giải thích</span><p>${esc(fb.explain)}</p></div>` : ''}
+        ${alts.length ? `<div class="sec"><span class="k">Cách nói khác</span>${listEn(alts)}</div>` : ''}
+        ${byLine(last)}
+      </div>
+    </section>`;
+  }
+  const skipped = r.status === 'skipped';
+  return `<section class="blk${a}" aria-label="Đáp án">
+    ${blockHead(IC.eye, skipped ? 'Đã bỏ qua câu này' : 'Đáp án tham khảo', r.attempts.length ? `Sau ${r.attempts.length} lần thử` : '')}
+    <div class="bcard st-rev">
+      <div class="sec"><span class="k">Bản dịch mẫu</span>${listEn(uniq([...l.en, ...(fb?.better || [])]).slice(0, 4))}</div>
+      ${fb ? `<div class="sbox"><span class="k">${fb.corrected ? 'Câu của bạn → sau khi sửa' : 'Bạn viết'}</span><p>${fb.corrected ? wordDiff(last.text, fb.corrected) : esc(last.text)}</p></div>` : ''}
+      ${fb ? errList(fb.issues) : ''}
+      ${fb?.explain ? `<div class="sec"><span class="k">Giải thích</span><p>${esc(fb.explain)}</p></div>` : ''}
+      ${byLine(last)}
+    </div>
+  </section>`;
+}
+
+function lineReview(sess, j, opts = {}){
+  const back = opts.back ? `<button class="link" type="button" data-act="back">${IC.back}${sess.done ? 'Về kết quả bài' : 'Về câu đang dịch'}</button>` : '';
+  return back + feedbackBlock(sess, j) + helpBlock(sess, j, {prep: false});
 }
 
 function pendingGuide(sess){
-  const j = sess.idx, l = sess.lines[j], r = sess.results[j];
-  const lv = lvOf(sess.level);
-  const last = r.attempts[r.attempts.length - 1];
+  const j = sess.idx, r = sess.results[j];
   const a = anim.guide ? ' anim' : '';
   let html = '';
   if (busy?.kind === 'check') {
-    html += `<div class="gcard${a}"><div class="think"><span class="dots"><i></i><i></i><i></i></span><p class="bt"></p><button class="btn ghost sm" type="button" data-act="stop">Dừng</button></div></div>`;
+    html += `<div class="bcard think${a}"><span class="dots"><i></i><i></i><i></i></span><p class="bt"></p><button class="btn ghost sm" type="button" data-act="stop">Dừng</button></div>`;
   }
-  if (last) {
-    const older = r.attempts.slice(0, -1);
-    html += `<div class="gcard bad${a}">
-      <div class="gh"><span class="ic">${IC.bad}</span><div><h3>Chưa đúng — lần ${r.attempts.length}/${MAX}</h3><small>Sửa câu trong ô nhập rồi kiểm tra lại</small></div></div>
-      <p class="yours">Bạn viết: <s>${esc(last.text)}</s></p>
-      ${issuesHtml(last.fb.issues)}
-      ${last.fb.hint ? `<p class="hint"><b>Gợi ý:</b> ${esc(last.fb.hint)}</p>` : ''}
-      ${older.length ? `<div class="sec"><span class="k">Lần thử trước</span><ul class="gl">${older.map(o => `<li><s>${esc(o.text)}</s></li>`).join('')}</ul></div>` : ''}
-      ${byLine(last)}
-    </div>`;
-  }
-  html += `<div class="gcard${a}">
-    <div class="gh"><span class="ic">${IC.book}</span><div><h3>Câu cần dịch</h3><small>Câu ${j + 1}/${sess.lines.length} · ${isPsg(sess) ? esc(sess.genre || 'đoạn văn') : esc(spk(sess, l)) + ' nói'}</small></div></div>
-    <p class="q">${esc(l.vi)}</p>
-    ${sess.context ? `<div class="sec"><span class="k">Ngữ cảnh</span><p>${esc(sess.context)}</p></div>` : ''}
-  </div>
-  ${lineKit(l) ? `<div class="gcard${a}">
-    <div class="gh"><span class="ic">${IC.bulb}</span><div><h3>Gợi ý cho câu này</h3><small>Ngữ pháp và cụm từ nên dùng</small></div></div>
-    ${(st.hints === 'show' || r.focusShown) ? lineKit(l) : `<button class="btn ghost sm reveal-btn" type="button" data-act="focus">${IC.eye}Xem ngữ pháp và cụm từ</button>`}
-  </div>` : ''}
-  ${prepCard(sess, j === 0 && !last, a)}
-  <div class="gcard${a}">
-    <div class="gh"><span class="ic">${IC.bulb}</span><div><h3>Mẹo level ${esc(lv.id)}</h3><small>Dịch theo ý, không cần giống từng chữ</small></div></div>
-    <ul class="gl tips">${lv.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
-    <p class="by">Chấm bằng: ${esc(MODEL_VI[st.model] || MODEL_VI['claude-haiku-5-5'])}${sess.genBy ? ` · bài soạn bởi ${esc(sess.genBy)}` : ''}</p>
-  </div>`;
+  html += feedbackBlock(sess, j);
+  html += helpBlock(sess, j, {prep: true, prepOpen: j === 0 && !r.attempts.length});
+  html += `<p class="by" style="padding-inline:4px">Chấm bằng: ${esc(MODEL_VI[st.model] || MODEL_VI['claude-haiku-5-5'])}${sess.genBy ? ` · bài soạn bởi ${esc(sess.genBy)}` : ''}</p>`;
   return html;
 }
 
