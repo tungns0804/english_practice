@@ -129,6 +129,8 @@ textarea:disabled{background:var(--sub);color:var(--muted)}
 .hbar span{display:block;height:100%;background:var(--accent)}
 .hrow .s{font-weight:700;text-align:end}
 .empty{color:var(--muted)}
+.by{font-size:13px;color:var(--faint)}
+.mrow{margin-top:14px}
 .foot{font-size:13px;color:var(--faint);text-align:center;padding-bottom:28px}
 @media(max-width:560px){.hrow{grid-template-columns:44px 36px minmax(0,1fr) 40px}.hbar{display:none}.msg{max-width:94%}.sum{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.spin{animation:none}.bar span{transition:none}}
@@ -165,6 +167,17 @@ textarea:disabled{background:var(--sub);color:var(--muted)}
         <button id="gen" class="btn primary" type="button">Tạo hội thoại</button>
         <button id="resume" class="btn ghost" type="button" hidden>Quay lại bài đang làm</button>
       </div>
+      <div class="row mrow">
+        <label for="model">Model</label>
+        <select id="model">
+          <option value="claude-haiku-5-5">Claude Haiku 5.5 (mặc định)</option>
+          <option value="claude-sonnet-5-5">Claude Sonnet 5.5</option>
+          <option value="claude-opus-5-5">Claude Opus 5.5</option>
+          <option value="auto">Tự động (mức default)</option>
+          <option value="complex">Mạnh nhất (mức complex)</option>
+        </select>
+      </div>
+      <p class="lvdesc">Chọn tên model cụ thể chỉ có tác dụng nếu gói Claude của bạn dùng được model đó; nếu không, trang tự chuyển về mức default và ghi rõ dưới mỗi lần chấm.</p>
       <div id="genStatus" class="status" aria-live="polite"></div>
     </section>
 
@@ -174,6 +187,7 @@ textarea:disabled{background:var(--sub);color:var(--muted)}
           <p class="meta" id="pMeta"></p>
           <h2 id="pTitle"></h2>
           <p class="ctx" id="pCtx"></p>
+          <p class="by" id="pBy"></p>
         </div>
         <button id="newBtn" class="btn ghost" type="button">Bài mới</button>
       </div>
@@ -225,7 +239,7 @@ const TOPICS = ['Ngẫu nhiên','Khách sạn','Nhà hàng','Sân bay','Mua sắ
 const PTS = [100, 80, 60];
 const MAX = 3;
 
-let st = {level:'B1', topic:'Ngẫu nhiên', custom:'', len:8, session:null, history:[], view:'setup'};
+let st = {level:'B1', topic:'Ngẫu nhiên', custom:'', len:8, model:'claude-haiku-5-5', session:null, history:[], view:'setup'};
 let samplePromise = null, db = null, dbReady = false, uid = null;
 let busy = null;
 
@@ -248,6 +262,37 @@ function errText(e){
     case 'bad_shape': return 'Bài Claude tạo ra bị thiếu nội dung. Bấm thử lại.';
     default: return 'Không kết nối được Claude. Bấm thử lại.';
   }
+}
+
+const TIER_VI = {quick: 'mức quick (nhanh)', default: 'mức default (cân bằng)', complex: 'mức complex (mạnh nhất)'};
+const MODEL_VI = {auto: 'Tự động (mức default)', complex: 'Mạnh nhất (mức complex)', 'claude-opus-5-5': 'Claude Opus 5.5', 'claude-sonnet-5-5': 'Claude Sonnet 5.5', 'claude-haiku-5-5': 'Claude Haiku 5.5'};
+function callOpts(){
+  const m = st.model;
+  if (m === 'complex') return {modelTier: 'complex'};
+  if (m && m !== 'auto' && MODEL_VI[m]) return {model: m, modelTier: 'default'};
+  return {modelTier: 'default'};
+}
+function byLabel(res, o){
+  const tier = TIER_VI[res.modelTierApplied] || res.modelTierApplied || TIER_VI[o.modelTier];
+  if (o.model) return res.modelApplied ? (MODEL_VI[res.modelApplied] || res.modelApplied) : `${tier} — không dùng được ${MODEL_VI[o.model] || o.model}`;
+  if (res.modelTierApplied && res.modelTierApplied !== o.modelTier) return `${tier} — gói của bạn không có ${TIER_VI[o.modelTier]}`;
+  return tier;
+}
+function parseJson(text){
+  const t = String(text || '').trim();
+  const tries = [t];
+  const fence = t.match(/```(?:json)?\s*([\s\S]*?)```/);
+  if (fence) tries.push(fence[1]);
+  const a = t.search(/[{[]/), b = Math.max(t.lastIndexOf('}'), t.lastIndexOf(']'));
+  if (a >= 0 && b > a) tries.push(t.slice(a, b + 1));
+  for (const x of tries) { try { return JSON.parse(x); } catch {} }
+  throw {code: 'invalid_json'};
+}
+async function ask(s, prompt, signal){
+  const o = callOpts();
+  const res = await s(prompt, {...o, signal, cache: false});
+  if (res.truncated) throw {code: 'invalid_json'};
+  return {data: parseJson(res.text), by: byLabel(res, o)};
 }
 
 async function getSample(statusEl){
@@ -290,7 +335,7 @@ function put(path, obj){
 }
 let curTimer = null;
 function saveLocal(){
-  try { localStorage.setItem('ld.state', JSON.stringify({level:st.level, topic:st.topic, custom:st.custom, len:st.len, session:st.session, history:st.history.slice(0,30)})); } catch {}
+  try { localStorage.setItem('ld.state', JSON.stringify({level:st.level, topic:st.topic, custom:st.custom, len:st.len, model:st.model, session:st.session, history:st.history.slice(0,30)})); } catch {}
 }
 function saveCurrent(){
   saveLocal();
@@ -299,7 +344,7 @@ function saveCurrent(){
 }
 function saveSettings(){
   saveLocal();
-  put(base() + '/settings', {level: st.level, topic: st.topic, len: st.len});
+  put(base() + '/settings', {level: st.level, topic: st.topic, len: st.len, model: st.model});
 }
 
 async function loadDb(){
@@ -317,6 +362,7 @@ async function loadDb(){
     if (v.level) st.level = v.level;
     if (v.topic) st.topic = v.topic;
     if (v.len) st.len = v.len;
+    if (v.model && MODEL_VI[v.model]) st.model = v.model;
   }
   if (curSnap.exists) {
     const c = curSnap.data().session;
@@ -436,8 +482,9 @@ async function generate(){
   const topic = st.custom.trim() || st.topic;
   const ctl = startBusy(el, 'Claude đang soạn hội thoại ' + lv.id);
   try {
-    const data = await s.json(genPrompt(lv, topic, st.len), {signal: ctl.signal, cache: false});
+    const {data, by} = await ask(s, genPrompt(lv, topic, st.len), ctl.signal);
     st.session = toSession(data, lv, topic);
+    st.session.genBy = by;
     st.view = 'practice';
     stopBusy();
     $('answer').value = '';
@@ -466,7 +513,7 @@ async function check(){
   const el = $('checkStatus');
   setStatus(el, '');
   if (line.en.some(e => norm(e) === norm(ans))) {
-    r.attempts.push({text: ans, verdict: 'correct', fb: {verdict: 'correct', issues: [], hint: '', praise: 'Chính xác, trùng với đáp án mẫu.', corrected: ans, better: line.en}});
+    r.attempts.push({text: ans, verdict: 'correct', by: 'khớp đáp án mẫu, không gọi Claude', fb: {verdict: 'correct', issues: [], hint: '', praise: 'Chính xác, trùng với đáp án mẫu.', corrected: ans, better: line.en}});
     resolveLine(r, 'correct');
     return afterGrade();
   }
@@ -474,7 +521,7 @@ async function check(){
   if (!s) return;
   const ctl = startBusy(el, 'Claude đang chấm');
   try {
-    const g = await s.json(gradePrompt(sess, i, ans), {signal: ctl.signal, cache: false});
+    const {data: g, by} = await ask(s, gradePrompt(sess, i, ans), ctl.signal);
     stopBusy();
     const verdict = ['correct', 'acceptable', 'wrong'].includes(g?.verdict) ? g.verdict : null;
     if (!verdict) throw {code: 'invalid_json'};
@@ -485,7 +532,7 @@ async function check(){
       corrected: String(g.corrected || ''),
       better: (Array.isArray(g.better) ? g.better : []).map(String).filter(Boolean)
     };
-    r.attempts.push({text: ans, verdict, fb});
+    r.attempts.push({text: ans, verdict, fb, by});
     if (verdict !== 'wrong') resolveLine(r, verdict);
     else if (r.attempts.length >= MAX) resolveLine(r, 'revealed');
     afterGrade();
@@ -579,6 +626,7 @@ function renderSetup(){
   $('topics').innerHTML = TOPICS.map(t => `<button type="button" class="chip" data-topic="${esc(t)}" aria-pressed="${!custom && t === st.topic}">${esc(t)}</button>`).join('');
   if (document.activeElement !== $('topicCustom')) $('topicCustom').value = st.custom;
   $('len').value = String(st.len);
+  $('model').value = MODEL_VI[st.model] ? st.model : 'claude-haiku-5-5';
   $('resume').hidden = !(st.session && !st.session.done);
 }
 
@@ -631,6 +679,7 @@ function renderFeedback(){
     const fixed = fb?.corrected ? `<p><span class="k">Câu của bạn sau khi sửa:</span> <span class="en">${esc(fb.corrected)}</span> ${sayBtn(fb.corrected)}</p>` : '';
     html = `<div class="box warn"><h3>Đáp án tham khảo</h3>${listEn(uniq([...l.en, ...(fb?.better || [])]).slice(0, 4))}${fixed}${fb ? issuesHtml(fb.issues) : ''}${l.focus ? `<p class="focus">Điểm luyện: ${esc(l.focus)}</p>` : ''}</div>`;
   }
+  if (html && last?.by) html = html.replace(/<\/div>$/, `<p class="by">Chấm bởi: ${esc(last.by)}</p></div>`);
   $('fb').innerHTML = html;
 }
 
@@ -656,6 +705,7 @@ function renderPractice(){
   $('pMeta').textContent = `${lv.id} · ${lv.name} · ${sess.topic}`;
   $('pTitle').textContent = sess.title;
   $('pCtx').textContent = sess.context;
+  $('pBy').textContent = (sess.genBy ? `Bài tạo bởi: ${sess.genBy} · ` : '') + `Đang chọn để chấm: ${MODEL_VI[st.model] || MODEL_VI['claude-haiku-5-5']}`;
   const doneN = sess.results.filter(r => r.status !== 'pending').length;
   $('barFill').style.width = (doneN / sess.lines.length * 100) + '%';
   $('barLbl').textContent = `Câu ${Math.min(sess.idx + 1, sess.lines.length)}/${sess.lines.length} · ${sess.results.reduce((a, r) => a + r.score, 0)} điểm`;
@@ -733,6 +783,7 @@ $('topics').addEventListener('click', e => {
 $('topicCustom').addEventListener('input', e => { st.custom = e.target.value; saveLocal(); $('topics').querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(!st.custom.trim() && c.dataset.topic === st.topic))); });
 $('topicCustom').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); generate(); } });
 $('len').addEventListener('change', e => { st.len = +e.target.value || 8; saveSettings(); });
+$('model').addEventListener('change', e => { st.model = e.target.value; saveSettings(); });
 $('gen').addEventListener('click', generate);
 $('resume').addEventListener('click', () => { st.view = 'practice'; renderAll(); $('answer').focus(); });
 $('newBtn').addEventListener('click', () => { st.view = 'setup'; renderAll(); $('setup').scrollIntoView({block: 'start'}); });
@@ -767,7 +818,7 @@ function boot(data){
   let loaded = data && data.st;
   if (!loaded) { try { loaded = JSON.parse(localStorage.getItem('ld.state') || 'null'); } catch {} }
   if (loaded) {
-    Object.assign(st, {level: loaded.level || st.level, topic: loaded.topic || st.topic, custom: loaded.custom || '', len: loaded.len || st.len, session: loaded.session || null, history: Array.isArray(loaded.history) ? loaded.history : []});
+    Object.assign(st, {level: loaded.level || st.level, topic: loaded.topic || st.topic, custom: loaded.custom || '', len: loaded.len || st.len, model: MODEL_VI[loaded.model] ? loaded.model : st.model, session: loaded.session || null, history: Array.isArray(loaded.history) ? loaded.history : []});
     st.view = loaded.view || (st.session && !st.session.done ? 'practice' : 'setup');
   }
   renderAll();
