@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Luyện dịch Việt Anh</title>
-<meta name="claude:search" content="Trang luyện dịch hội thoại từ tiếng Việt sang tiếng Anh theo level CEFR A1 đến C2. Claude sinh cả đoạn hội thoại hoặc đoạn văn (email, thông báo, bài báo, câu chuyện) theo chủ đề, câu đang dịch được tô sáng, người học gõ bản dịch ở ô bên dưới và xem hướng dẫn, lỗi, gợi ý, đáp án ở khung bên phải. Có chọn model, điểm số, tóm tắt cuối bài và lịch sử bài đã làm.">
+<meta name="claude:search" content="Trang luyện dịch hội thoại từ tiếng Việt sang tiếng Anh theo level CEFR A1 đến C2. Claude sinh cả đoạn hội thoại hoặc đoạn văn (email, thông báo, bài báo, câu chuyện) theo chủ đề, kèm gợi ý ngữ pháp, collocation và phrasal verb cho từng câu; câu đang dịch được tô sáng, người học gõ bản dịch ở ô bên dưới và xem hướng dẫn, lỗi, gợi ý, đáp án ở khung bên phải. Có chọn model, điểm số, tóm tắt cuối bài và lịch sử bài đã làm.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
@@ -200,6 +200,20 @@ kbd{font:700 11.5px/1 var(--fh);border:1px solid var(--line2);border-bottom-widt
 .gcard.warn .score{background:var(--warn);color:var(--warn-soft)}
 @keyframes pop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
 .reveal-btn{justify-self:start}
+.kit{display:grid;gap:8px}
+.kit .gram{background:var(--card);border-radius:10px;padding:10px 12px;font-size:15px;border-left:4px solid var(--brand)}
+.phr{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.phr li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 10px;display:grid;gap:1px;font-size:14px;line-height:1.35}
+.phr li b{font-family:var(--fh);font-size:14px;color:var(--ink)}
+.phr li span{color:var(--muted)}
+.phr li i{font:800 10.5px/1 var(--fh);font-style:normal;color:var(--brand);text-transform:none}
+.phr li.k-pv i{color:var(--accent)}.phr li.k-col i{color:var(--warn)}
+details.prep>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px}
+details.prep>summary::-webkit-details-marker{display:none}
+details.prep>summary::after{content:"";margin-inline-start:auto;width:9px;height:9px;border-right:2.5px solid var(--faint);border-bottom:2.5px solid var(--faint);transform:rotate(45deg);transition:transform .2s}
+details.prep[open]>summary::after{transform:rotate(225deg)}
+details.prep[open]>summary{margin-bottom:12px}
+details.prep .sec+.sec{margin-top:14px}
 .tips li{font-size:14.5px;color:var(--muted)}
 .think{display:flex;align-items:center;gap:12px}
 .think p{flex:1;color:var(--muted)}
@@ -282,13 +296,30 @@ kbd{font:700 11.5px/1 var(--fh);border:1px solid var(--line2);border-bottom-widt
         <select id="len"><option value="6">6 câu</option><option value="8">8 câu</option><option value="10">10 câu</option><option value="12">12 câu</option></select>
       </div>
       <div>
-        <label for="model">Model chấm và tạo bài</label>
+        <label for="genModel">Model soạn bài</label>
+        <select id="genModel">
+          <option value="claude-sonnet-5-5">Claude Sonnet 5.5 (mặc định)</option>
+          <option value="claude-opus-5-5">Claude Opus 5.5</option>
+          <option value="claude-haiku-5-5">Claude Haiku 5.5</option>
+          <option value="auto">Tự động (mức default)</option>
+          <option value="complex">Mạnh nhất (mức complex)</option>
+        </select>
+      </div>
+      <div>
+        <label for="model">Model chấm bài</label>
         <select id="model">
           <option value="claude-haiku-5-5">Claude Haiku 5.5 (mặc định)</option>
           <option value="claude-sonnet-5-5">Claude Sonnet 5.5</option>
           <option value="claude-opus-5-5">Claude Opus 5.5</option>
           <option value="auto">Tự động (mức default)</option>
           <option value="complex">Mạnh nhất (mức complex)</option>
+        </select>
+      </div>
+      <div>
+        <label for="hints">Gợi ý từ và ngữ pháp</label>
+        <select id="hints">
+          <option value="show">Hiện sẵn mỗi câu</option>
+          <option value="click">Bấm mới hiện</option>
         </select>
       </div>
     </div>
@@ -348,13 +379,13 @@ const IC = {
 
 const LEVELS = [
   {id:'A1', name:'Mới bắt đầu', vi:'Câu rất ngắn, từ quen thuộc, thì hiện tại đơn.',
-   spec:'very short lines (4-8 English words), present simple, be/have/can, the most common 500 words, simple questions and answers',
+   spec:'the English for each sentence is simple (about 5-10 words): present simple, there is/are, can, have, very common everyday words',
    tips:['Giữ câu đơn: chủ ngữ + động từ + phần còn lại.','Đừng quên am/is/are trước tính từ hoặc danh từ.','Câu hỏi: đưa trợ động từ lên đầu (Do you…? Are you…?).']},
   {id:'A2', name:'Sơ cấp', vi:'Câu ngắn, quá khứ đơn, dự định, việc hằng ngày.',
-   spec:'short lines (6-12 words), past simple, going to, would like, can/could requests, common everyday vocabulary',
+   spec:'the English for each sentence is short (about 6-13 words): past simple, going to, would like, can/could requests, common everyday vocabulary',
    tips:['Việc đã xong trong quá khứ → quá khứ đơn (went, had, -ed).','Đề nghị lịch sự: Would you like…? / I\'d like…','Dự định: be going to + động từ.']},
   {id:'B1', name:'Trung cấp', vi:'Câu ghép, hiện tại hoàn thành, so sánh, kể trải nghiệm.',
-   spec:'lines of 10-16 words, present perfect, comparatives, modal advice (should, have to), linking words (because, although, so), everyday and basic workplace vocabulary',
+   spec:'the English for each sentence is about 10-18 words: present perfect, comparatives, modals (should, have to), linking words (because, although, so), everyday and basic workplace vocabulary, common phrasal verbs',
    tips:['Trải nghiệm hoặc việc vừa xảy ra → hiện tại hoàn thành (have + V3).','Nối ý bằng because, although, so, however.','Khuyên: should / had better + động từ.']},
   {id:'B2', name:'Trên trung cấp', vi:'Bị động, câu điều kiện, mệnh đề quan hệ — gần TOEIC 600–800.',
    spec:'lines of 12-22 words, passive voice, conditionals type 1-2, relative clauses, reported speech, gerund/infinitive patterns, TOEIC-style business vocabulary and collocations',
@@ -378,7 +409,7 @@ const ITYPE = {grammar:'Ngữ pháp', vocab:'Từ vựng', meaning:'Ý nghĩa', 
 const PTS = [100, 80, 60];
 const MAX = 3;
 
-let st = {mode:'dialogue', genre:'Ngẫu nhiên', level:'B1', topic:'Ngẫu nhiên', custom:'', len:8, model:'claude-haiku-5-5', session:null, history:[], view:'setup'};
+let st = {mode:'dialogue', genre:'Ngẫu nhiên', level:'B1', topic:'Ngẫu nhiên', custom:'', len:8, model:'claude-haiku-5-5', genModel:'claude-sonnet-5-5', hints:'show', session:null, history:[], view:'setup'};
 let sel = null;            // dòng đang xem lại ở khung phải (null = câu đang dịch)
 let samplePromise = null, db = null, dbReady = false, uid = null;
 let busy = null;
@@ -409,8 +440,8 @@ function errText(e){
 
 const TIER_VI = {quick: 'mức quick (nhanh)', default: 'mức default (cân bằng)', complex: 'mức complex (mạnh nhất)'};
 const MODEL_VI = {auto: 'Tự động (mức default)', complex: 'Mạnh nhất (mức complex)', 'claude-opus-5-5': 'Claude Opus 5.5', 'claude-sonnet-5-5': 'Claude Sonnet 5.5', 'claude-haiku-5-5': 'Claude Haiku 5.5'};
-function callOpts(){
-  const m = st.model;
+function callOpts(kind){
+  const m = kind === 'gen' ? st.genModel : st.model;
   if (m === 'complex') return {modelTier: 'complex'};
   if (m && m !== 'auto' && MODEL_VI[m]) return {model: m, modelTier: 'default'};
   return {modelTier: 'default'};
@@ -431,8 +462,8 @@ function parseJson(text){
   for (const x of tries) { try { return JSON.parse(x); } catch {} }
   throw {code: 'invalid_json'};
 }
-async function ask(s, prompt, signal){
-  const o = callOpts();
+async function ask(s, prompt, signal, kind){
+  const o = callOpts(kind);
   const res = await s(prompt, {...o, signal, cache: false});
   if (res.truncated) throw {code: 'invalid_json'};
   return {data: parseJson(res.text), by: byLabel(res, o)};
@@ -481,7 +512,7 @@ function put(path, obj){
 }
 let curTimer = null;
 function saveLocal(){
-  try { localStorage.setItem('ld.state', JSON.stringify({mode:st.mode, genre:st.genre, level:st.level, topic:st.topic, custom:st.custom, len:st.len, model:st.model, session:st.session, history:st.history.slice(0,30)})); } catch {}
+  try { localStorage.setItem('ld.state', JSON.stringify({genModel:st.genModel, hints:st.hints, mode:st.mode, genre:st.genre, level:st.level, topic:st.topic, custom:st.custom, len:st.len, model:st.model, session:st.session, history:st.history.slice(0,30)})); } catch {}
 }
 function saveCurrent(){
   saveLocal();
@@ -490,7 +521,7 @@ function saveCurrent(){
 }
 function saveSettings(){
   saveLocal();
-  put(base() + '/settings', {mode: st.mode, genre: st.genre, level: st.level, topic: st.topic, len: st.len, model: st.model});
+  put(base() + '/settings', {genModel: st.genModel, hints: st.hints, mode: st.mode, genre: st.genre, level: st.level, topic: st.topic, len: st.len, model: st.model});
 }
 async function loadDb(){
   const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 10000));
@@ -507,6 +538,8 @@ async function loadDb(){
     if (v.level) st.level = v.level;
     if (v.mode === 'passage' || v.mode === 'dialogue') st.mode = v.mode;
     if (v.genre) st.genre = v.genre;
+    if (v.genModel && MODEL_VI[v.genModel]) st.genModel = v.genModel;
+    if (v.hints === 'show' || v.hints === 'click') st.hints = v.hints;
     if (v.topic) st.topic = v.topic;
     if (v.len) st.len = v.len;
     if (v.model && MODEL_VI[v.model]) st.model = v.model;
@@ -540,6 +573,24 @@ async function init(){
 function showNotice(msg){ const n = $('notice'); n.textContent = msg; n.hidden = !msg; }
 
 /* ---------- prompts ---------- */
+const VI_QUALITY = `Vietnamese quality — the most important requirement:
+- Write as a native Vietnamese writer would for this exact text type, situation and audience. Read aloud, it must sound like something a real Vietnamese person wrote or said — never like a translation from English or a list of isolated facts.
+- Do not start consecutive sentences with the same subject. Vietnamese often drops the subject, or refers back with "quán", "ở đây", "chỗ này", "chị ấy"… instead of repeating the full name.
+- Join related ideas the way a native would (và, nhưng, nên, thì, mà, còn, lại, cũng), and use natural particles and register markers where they fit (nhé, ạ, nhỉ, đấy, lắm, khá).
+- Write numbers and times the Vietnamese way (mười giờ sáng, khoảng bốn mươi chỗ) unless the text type uses digits.
+- The CEFR level limits only the difficulty of the ENGLISH translation (words, grammar, length). It never makes the Vietnamese choppy or childish; at A1-A2 write short, simple, but natural sentences such as you would see in a real menu, message or chat.
+- Bad (choppy, repetitive): "Nhà hàng Hoa Sen ở gần chợ. Nhà hàng có bốn mươi chỗ ngồi. Nhà hàng mở cửa từ 10 giờ sáng."
+  Good: "Nhà hàng Hoa Sen nằm ngay cạnh chợ. Quán không rộng lắm, chỉ khoảng bốn mươi chỗ, mở cửa từ mười giờ sáng."
+- Before you reply, reread every Vietnamese sentence and rewrite any that a Vietnamese person would not naturally write. Then make sure "en" translates the final Vietnamese faithfully and naturally.`;
+
+const KIT_RULES = `Help for the learner (all explanations in Vietnamese):
+- "grammar" on each line: the one grammar point the learner needs for this sentence, with the English pattern, at most 15 words (e.g. "Bị động hiện tại đơn: is/are + V3", "Hiện tại hoàn thành: have/has + V3 — việc vừa xảy ra").
+- "phrases" on each line: 1-3 English chunks the learner will need — collocations, phrasal verbs, fixed expressions or key words — each with a short Vietnamese meaning and a kind: "collocation", "phrasal verb", "cụm cố định" or "từ vựng". Give the dictionary form (e.g. "be located next to", "book a table", "drop by"), never the whole translated sentence.
+- "prep" for the whole text: "grammar" = 2-3 grammar points used across the text; "phrases" = 5-8 most useful chunks across the text, same shape as above.`;
+
+const KIT_JSON = `"grammar":"...","phrases":[{"en":"...","vi":"...","kind":"collocation"}]`;
+const PREP_JSON = `"prep":{"grammar":["..."],"phrases":[{"en":"...","vi":"...","kind":"phrasal verb"}]}`;
+
 function genPrompt(lv, topic, n){
   const recent = st.history.slice(0, 8).map(h => h.title).filter(Boolean);
   return `Create a realistic two-person conversation for a Vietnamese learner of English to translate from Vietnamese into English, one line at a time.
@@ -549,14 +600,18 @@ Topic: ${topic === 'Ngẫu nhiên' ? 'choose any everyday or workplace situation
 Number of lines: exactly ${n}, alternating speaker A and speaker B, starting with A. The conversation should have a clear beginning, middle and natural ending.
 ${recent.length ? 'Pick a different situation from these recent ones: ' + recent.join('; ') + '.' : ''}
 
-Requirements:
-- Vietnamese lines must sound like natural spoken Vietnamese a real person would say (not translated from English), with pronouns (anh/chị/em/bạn/tôi...) that fit the relationship.
+${VI_QUALITY}
+- This is SPOKEN Vietnamese: people answer briefly, react ("Dạ", "Vâng", "Ừ", "Thế à"), use pronouns that fit the relationship (anh/chị/em/bạn/tôi/mình), and do not repeat information the other person just said.
+  Bad: "Chúng tôi có hai người." Good: "Hai người em ạ, cho anh bàn gần cửa sổ nhé."
+
+Other requirements:
 - Each line is one or two sentences whose English translation matches the level above.
-- Each line should practise one useful structure or collocation for this level. Describe it in "focus" in Vietnamese, at most 8 words (e.g. "Thì hiện tại hoàn thành", "Cụm 'book a room'").
 - "en": two natural English translations that differ in wording or structure, both correct for the context.
 
+${KIT_RULES}
+
 Reply with only JSON in this shape:
-{"title":"Vietnamese title, at most 6 words","context":"one Vietnamese sentence describing the situation and who is speaking","speakers":{"A":"short Vietnamese role, e.g. Lễ tân","B":"short Vietnamese role, e.g. Khách"},"lines":[{"s":"A","vi":"...","en":["...","..."],"focus":"..."}]}`;
+{"title":"Vietnamese title, at most 6 words","context":"one Vietnamese sentence describing the situation and who is speaking","speakers":{"A":"short Vietnamese role, e.g. Lễ tân","B":"short Vietnamese role, e.g. Khách"},${PREP_JSON},"lines":[{"s":"A","vi":"...","en":["...","..."],${KIT_JSON}}]}`;
 }
 function passagePrompt(lv, topic, genre, n){
   const recent = st.history.slice(0, 8).map(h => h.title).filter(Boolean);
@@ -568,14 +623,17 @@ Text type: ${genre === 'Ngẫu nhiên' ? 'choose one: work email, notice/announc
 Length: exactly ${n} sentences forming one coherent text, in one to three paragraphs. Set "p": true on the first sentence of each new paragraph (the first sentence too).
 ${recent.length ? 'Pick a different subject from these recent ones: ' + recent.join('; ') + '.' : ''}
 
-Requirements:
-- Natural written Vietnamese that fits the text type (greetings and sign-off for an email, headline-like opening for news, etc.), not translated from English.
+${VI_QUALITY}
+- This is WRITTEN Vietnamese in the conventions of the text type: an email has a greeting and sign-off, a notice states what/when/what to do, news opens with the main fact, a story has a flow of events, an advertisement addresses the reader. Sentences must connect to each other, not just list facts.
+
+Other requirements:
 - Each item in "lines" is exactly one sentence whose English translation matches the level above.
-- Each sentence should practise one useful structure or collocation for this level. Describe it in "focus" in Vietnamese, at most 8 words.
 - "en": two natural English translations that differ in wording or structure, both correct in this text.
 
+${KIT_RULES}
+
 Reply with only JSON in this shape:
-{"title":"Vietnamese title, at most 6 words","genre":"Vietnamese name of the text type","context":"one Vietnamese sentence: what the text is, who wrote it and for whom","lines":[{"p":true,"vi":"...","en":["...","..."],"focus":"..."}]}`;
+{"title":"Vietnamese title, at most 6 words","genre":"Vietnamese name of the text type","context":"one Vietnamese sentence: what the text is, who wrote it and for whom",${PREP_JSON},"lines":[{"p":true,"vi":"...","en":["...","..."],${KIT_JSON}}]}`;
 }
 
 function gradePrompt(sess, i, answer){
@@ -594,6 +652,7 @@ ${prev ? (psg ? 'Earlier sentences of the text:\n' : 'Earlier lines of the conve
 ${psg ? `Sentence to translate (sentence ${i + 1} of ${sess.lines.length} in a ${sess.genre || 'text'}):` : `Line to translate (spoken by ${spk(sess, line)}):`}
 "${line.vi}"
 
+${line.grammar ? 'Grammar point this line practises: ' + line.grammar + '\n' : ''}${line.phrases?.length ? 'Useful chunks suggested to the learner: ' + line.phrases.map(p => p.en).join(', ') + ' (not required if the meaning is right)\n' : ''}
 Reference translations — examples only, NOT the only correct answers:
 ${line.en.map(e => '- ' + e).join('\n')}
 ${tries ? '\nThe learner\'s earlier attempts on this line:\n' + tries + '\n' : ''}
@@ -620,12 +679,17 @@ Reply with only JSON:
 }
 
 /* ---------- actions ---------- */
+function cleanPhrases(arr, max){
+  return (Array.isArray(arr) ? arr : []).map(x => ({en: String(x?.en || '').trim(), vi: String(x?.vi || '').trim(), kind: String(x?.kind || '').trim()})).filter(x => x.en).slice(0, max);
+}
 function toSession(d, lv, topic, mode, genre){
   const lines = Array.isArray(d?.lines) ? d.lines.map(l => ({
     s: l?.s === 'B' ? 'B' : 'A',
     vi: String(l?.vi || '').trim(),
     en: (Array.isArray(l?.en) ? l.en : [l?.en]).map(x => String(x || '').trim()).filter(Boolean).slice(0, 3),
     focus: String(l?.focus || '').trim(),
+    grammar: String(l?.grammar || '').trim(),
+    phrases: cleanPhrases(l?.phrases, 3),
     p: !!l?.p
   })).filter(l => l.vi && l.en.length) : [];
   if (lines.length) lines[0].p = true;
@@ -635,6 +699,7 @@ function toSession(d, lv, topic, mode, genre){
     genre: mode === 'passage' ? String(d.genre || (genre !== 'Ngẫu nhiên' ? genre : 'Đoạn văn')).trim() : '',
     title: String(d.title || topic).trim(),
     context: String(d.context || '').trim(),
+    prep: {grammar: (Array.isArray(d.prep?.grammar) ? d.prep.grammar : []).map(String).filter(Boolean).slice(0, 3), phrases: cleanPhrases(d.prep?.phrases, 8)},
     speakers: mode === 'passage' ? {} : {A: String(d.speakers?.A || 'A').trim(), B: String(d.speakers?.B || 'B').trim()},
     lines,
     results: lines.map(() => ({status: 'pending', attempts: [], score: 0})),
@@ -653,7 +718,7 @@ async function generate(){
   const ctl = startBusy('gen', `Claude đang soạn ${psg ? 'đoạn văn' : 'hội thoại'} ${lv.id}`);
   try {
     const prompt = psg ? passagePrompt(lv, topic, st.genre, st.len) : genPrompt(lv, topic, st.len);
-    const {data, by} = await ask(s, prompt, ctl.signal);
+    const {data, by} = await ask(s, prompt, ctl.signal, 'gen');
     st.session = toSession(data, lv, topic, psg ? 'passage' : 'dialogue', st.genre);
     st.session.genBy = by;
     st.view = 'practice';
@@ -695,7 +760,7 @@ async function check(){
   if (!s) return;
   const ctl = startBusy('check', 'Claude đang chấm');
   try {
-    const {data: g, by} = await ask(s, gradePrompt(sess, i, ans), ctl.signal);
+    const {data: g, by} = await ask(s, gradePrompt(sess, i, ans), ctl.signal, 'check');
     stopBusy();
     const verdict = ['correct', 'acceptable', 'wrong'].includes(g?.verdict) ? g.verdict : null;
     if (!verdict) throw {code: 'invalid_json'};
@@ -809,6 +874,8 @@ function renderSetup(){
   if (document.activeElement !== $('topicCustom')) $('topicCustom').value = st.custom;
   $('len').value = String(st.len);
   $('model').value = MODEL_VI[st.model] ? st.model : 'claude-haiku-5-5';
+  $('genModel').value = MODEL_VI[st.genModel] ? st.genModel : 'claude-sonnet-5-5';
+  $('hints').value = st.hints;
   $('resume').hidden = !(st.session && !st.session.done);
 }
 
@@ -951,7 +1018,7 @@ function lineReview(sess, j, opts = {}){
     <div class="gcard${anim.guide ? ' anim' : ''}">
       ${fb.explain ? `<div class="sec"><span class="k">Giải thích</span><p>${esc(fb.explain)}</p></div>` : ''}
       ${alts.length ? `<div class="sec"><span class="k">Cách nói khác</span>${listEn(alts)}</div>` : ''}
-      ${l.focus ? `<div class="sec"><span class="k">Điểm luyện</span><p>${esc(l.focus)}</p></div>` : ''}
+      ${lineKit(l) ? `<div class="sec"><span class="k">Ngữ pháp và cụm từ của câu</span>${lineKit(l)}</div>` : ''}
       ${byLine(last)}
     </div>`;
   }
@@ -966,9 +1033,28 @@ function lineReview(sess, j, opts = {}){
       ${fb.corrected ? `<div class="sec"><span class="k">Câu của bạn sau khi sửa</span><p><span class="en">${esc(fb.corrected)}</span> ${sayBtn(fb.corrected)}</p></div>` : ''}
       ${fb.issues.length ? `<div class="sec"><span class="k">Lỗi</span>${issuesHtml(fb.issues)}</div>` : ''}
       ${fb.explain ? `<div class="sec"><span class="k">Giải thích</span><p>${esc(fb.explain)}</p></div>` : ''}
-      ${l.focus ? `<div class="sec"><span class="k">Điểm luyện</span><p>${esc(l.focus)}</p></div>` : ''}
+      ${lineKit(l) ? `<div class="sec"><span class="k">Ngữ pháp và cụm từ của câu</span>${lineKit(l)}</div>` : ''}
       ${byLine(last)}
-    </div>` : (l.focus ? `<div class="gcard${anim.guide ? ' anim' : ''}"><div class="sec"><span class="k">Điểm luyện</span><p>${esc(l.focus)}</p></div></div>` : '')}`;
+    </div>` : (lineKit(l) ? `<div class="gcard${anim.guide ? ' anim' : ''}"><div class="sec"><span class="k">Ngữ pháp và cụm từ của câu</span>${lineKit(l)}</div></div>` : '')}`;
+}
+
+const KIND_CLS = k => /phrasal/i.test(k) ? 'k-pv' : /colloc/i.test(k) ? 'k-col' : '';
+function phrasesHtml(list){
+  return `<ul class="phr">${list.map(p => `<li class="${KIND_CLS(p.kind)}">${p.kind ? `<i>${esc(p.kind)}</i>` : ''}<b>${esc(p.en)}</b>${p.vi ? `<span>${esc(p.vi)}</span>` : ''}</li>`).join('')}</ul>`;
+}
+function lineKit(l){
+  const g = l.grammar || l.focus;
+  const ph = l.phrases || [];
+  if (!g && !ph.length) return '';
+  return `<div class="kit">${g ? `<p class="gram"><span class="k" style="font:700 12.5px/1.2 var(--fh);color:var(--faint);display:block;margin-bottom:3px">Ngữ pháp</span>${esc(g)}</p>` : ''}${ph.length ? phrasesHtml(ph) : ''}</div>`;
+}
+function prepCard(sess, open, a){
+  const pr = sess.prep;
+  if (!pr || (!pr.grammar?.length && !pr.phrases?.length)) return '';
+  return `<details class="gcard prep${a}"${open ? ' open' : ''}><summary class="gh"><span class="ic">${IC.book}</span><div><h3>Chuẩn bị cho cả bài</h3><small>Ngữ pháp và cụm từ dùng nhiều trong bài</small></div></summary>
+    ${pr.grammar?.length ? `<div class="sec"><span class="k">Ngữ pháp</span><ul class="gl">${pr.grammar.map(g => `<li>${esc(g)}</li>`).join('')}</ul></div>` : ''}
+    ${pr.phrases?.length ? `<div class="sec"><span class="k">Collocation, phrasal verb, cụm từ</span>${phrasesHtml(pr.phrases)}</div>` : ''}
+  </details>`;
 }
 
 function pendingGuide(sess){
@@ -995,12 +1081,16 @@ function pendingGuide(sess){
     <div class="gh"><span class="ic">${IC.book}</span><div><h3>Câu cần dịch</h3><small>Câu ${j + 1}/${sess.lines.length} · ${isPsg(sess) ? esc(sess.genre || 'đoạn văn') : esc(spk(sess, l)) + ' nói'}</small></div></div>
     <p class="q">${esc(l.vi)}</p>
     ${sess.context ? `<div class="sec"><span class="k">Ngữ cảnh</span><p>${esc(sess.context)}</p></div>` : ''}
-    ${l.focus ? (r.focusShown ? `<div class="sec"><span class="k">Trọng tâm câu này</span><p>${esc(l.focus)}</p></div>` : `<button class="btn ghost sm reveal-btn" type="button" data-act="focus">${IC.bulb}Xem trọng tâm câu này</button>`) : ''}
   </div>
+  ${lineKit(l) ? `<div class="gcard${a}">
+    <div class="gh"><span class="ic">${IC.bulb}</span><div><h3>Gợi ý cho câu này</h3><small>Ngữ pháp và cụm từ nên dùng</small></div></div>
+    ${(st.hints === 'show' || r.focusShown) ? lineKit(l) : `<button class="btn ghost sm reveal-btn" type="button" data-act="focus">${IC.eye}Xem ngữ pháp và cụm từ</button>`}
+  </div>` : ''}
+  ${prepCard(sess, j === 0 && !last, a)}
   <div class="gcard${a}">
     <div class="gh"><span class="ic">${IC.bulb}</span><div><h3>Mẹo level ${esc(lv.id)}</h3><small>Dịch theo ý, không cần giống từng chữ</small></div></div>
     <ul class="gl tips">${lv.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
-    <p class="by">Đang chọn để chấm: ${esc(MODEL_VI[st.model] || MODEL_VI['claude-haiku-5-5'])}${sess.genBy ? ` · bài tạo bởi ${esc(sess.genBy)}` : ''}</p>
+    <p class="by">Chấm bằng: ${esc(MODEL_VI[st.model] || MODEL_VI['claude-haiku-5-5'])}${sess.genBy ? ` · bài soạn bởi ${esc(sess.genBy)}` : ''}</p>
   </div>`;
   return html;
 }
@@ -1026,6 +1116,7 @@ function summaryGuide(sess){
       </div>
       <div id="sumStatus" class="status" aria-live="polite"></div>
     </div>
+    ${prepCard(sess, false, a)}
     <div class="gcard${a}"><p class="by">Bấm vào từng câu trong ${isPsg(sess) ? 'đoạn văn' : 'hội thoại'} để xem lại lỗi, giải thích và cách nói khác.</p></div>`;
 }
 
@@ -1080,6 +1171,8 @@ $('topicCustom').addEventListener('input', e => { st.custom = e.target.value; sa
 $('topicCustom').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); generate(); } });
 $('len').addEventListener('change', e => { st.len = +e.target.value || 8; saveSettings(); });
 $('model').addEventListener('change', e => { st.model = e.target.value; saveSettings(); });
+$('genModel').addEventListener('change', e => { st.genModel = e.target.value; saveSettings(); });
+$('hints').addEventListener('change', e => { st.hints = e.target.value; saveSettings(); });
 $('gen').addEventListener('click', generate);
 $('resume').addEventListener('click', () => { st.view = 'practice'; anim = {enter: st.session.id, pulse: st.session.idx, guide: true}; renderAll(); $('answer').focus({preventScroll: true}); });
 $('newBtn').addEventListener('click', () => { if (busy) return; st.view = 'setup'; renderAll(); window.scrollTo(0, 0); });
@@ -1128,7 +1221,7 @@ function boot(data){
   let loaded = data && data.st;
   if (!loaded) { try { loaded = JSON.parse(localStorage.getItem('ld.state') || 'null'); } catch {} }
   if (loaded) {
-    Object.assign(st, {mode: loaded.mode === 'passage' ? 'passage' : 'dialogue', genre: loaded.genre || st.genre, level: loaded.level || st.level, topic: loaded.topic || st.topic, custom: loaded.custom || '', len: loaded.len || st.len, model: MODEL_VI[loaded.model] ? loaded.model : st.model, session: loaded.session || null, history: Array.isArray(loaded.history) ? loaded.history : []});
+    Object.assign(st, {genModel: MODEL_VI[loaded.genModel] ? loaded.genModel : st.genModel, hints: loaded.hints === 'click' ? 'click' : 'show', mode: loaded.mode === 'passage' ? 'passage' : 'dialogue', genre: loaded.genre || st.genre, level: loaded.level || st.level, topic: loaded.topic || st.topic, custom: loaded.custom || '', len: loaded.len || st.len, model: MODEL_VI[loaded.model] ? loaded.model : st.model, session: loaded.session || null, history: Array.isArray(loaded.history) ? loaded.history : []});
     st.view = loaded.view || (st.session && !st.session.done ? 'practice' : 'setup');
   }
   if (st.session && st.view === 'practice') anim = {enter: st.session.id, pulse: st.session.done ? null : st.session.idx, guide: true};

@@ -21,7 +21,14 @@
   </a>
 
   <nav class="side-nav" [attr.aria-label]="t('app.nav')">
-    <ng-container [ngTemplateOutlet]="navLinks" />
+    @for (section of navSections; track section.id) {
+      <div class="nav-section" role="group" [attr.aria-labelledby]="section.labelKey ? 'nav-sec-' + section.id : null">
+        @if (section.labelKey; as key) {
+          <span class="nav-section-label" [id]="'nav-sec-' + section.id"><app-t [key]="key" /></span>
+        }
+        <ng-container [ngTemplateOutlet]="navLinks" [ngTemplateOutletContext]="{ $implicit: section.items }" />
+      </div>
+    }
   </nav>
 </aside>
 
@@ -106,7 +113,7 @@
      đẩy nó lên che câu hỏi. -->
 @if (group() !== null) {
   <nav class="bottom-nav" [attr.aria-label]="t('app.nav')">
-    <ng-container [ngTemplateOutlet]="navLinks" />
+    <ng-container [ngTemplateOutlet]="navLinks" [ngTemplateOutletContext]="{ $implicit: navGroups }" />
   </nav>
 }
 
@@ -128,8 +135,8 @@
 <!-- Một bộ mục menu cho cả thanh bên lẫn thanh đáy: hai nơi chỉ khác nhau ở CSS.
      Nơi nào không hợp khổ màn hình thì display: none, nên trình đọc màn hình luôn
      chỉ gặp đúng một menu. -->
-<ng-template #navLinks>
-  @for (item of navGroups; track item.id) {
+<ng-template #navLinks let-items>
+  @for (item of items; track item.id) {
     <a
       class="nav-link"
       [routerLink]="item.path"

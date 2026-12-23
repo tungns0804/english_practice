@@ -17,7 +17,7 @@ import { ActivityStore } from './core/activity/activity-store';
 import { LanguageStore } from './core/i18n/language-store';
 import type { MessageKey } from './core/i18n/messages';
 import { T } from './core/i18n/t';
-import { NAV_GROUPS, groupOf, pathOf } from './core/navigation';
+import { NAV_GROUPS, NAV_SECTIONS, groupOf, pathOf } from './core/navigation';
 import { NavigationProgress } from './core/services/navigation-progress';
 import { ThemeStore } from './core/services/theme-store';
 import { Icon } from './shared/icon';
@@ -57,6 +57,7 @@ export class App {
   protected readonly t = this.lang.t.bind(this.lang);
 
   protected readonly navGroups = NAV_GROUPS;
+  protected readonly navSections = NAV_SECTIONS;
   protected readonly activity = inject(ActivityStore);
 
   /** Chú thích của chip 🔥: chuỗi mấy ngày, hôm nay đã làm bao nhiêu câu. */

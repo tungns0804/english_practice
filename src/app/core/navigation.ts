@@ -2,7 +2,7 @@ import type { MessageKey } from './i18n/messages';
 import type { IconName } from '../shared/icon';
 
 /**
- * Menu chính: chín mục, mỗi mục một khu của app.
+ * Menu chính: chín mục, mỗi mục một khu của app, gom thành bốn nhóm trên thanh bên.
  *
  * Dựng theo khung của dự án minano_nihongo (thanh bên trên máy tính, thanh đáy trên
  * điện thoại, breadcrumb trên thanh trên cùng). Ở đây mỗi nhóm chỉ có MỘT trang
@@ -29,16 +29,44 @@ export interface NavGroup {
   readonly icon: IconName;
 }
 
+// Thứ tự ở đây là thứ tự trên thanh menu đáy của điện thoại, và khớp với thứ tự
+// các nhóm trên thanh bên (NAV_SECTIONS).
 export const NAV_GROUPS: readonly NavGroup[] = [
   { id: 'today', path: '/', labelKey: 'app.nav.today', icon: 'calendar' },
   { id: 'daily', path: '/daily', labelKey: 'app.nav.daily', icon: 'target' },
   { id: 'translate', path: '/translate', labelKey: 'app.nav.translate', icon: 'translate' },
-  { id: 'class', path: '/class', labelKey: 'app.nav.class', icon: 'board' },
+  { id: 'speaking', path: '/speaking', labelKey: 'app.nav.speaking', icon: 'mic' },
   { id: 'grammar', path: '/grammar', labelKey: 'app.nav.grammar', icon: 'cap' },
   { id: 'tenses', path: '/tenses', labelKey: 'app.nav.tense', icon: 'clock' },
   { id: 'vocabulary', path: '/vocabulary', labelKey: 'app.nav.vocabulary', icon: 'book' },
   { id: 'exercise', path: '/exercise', labelKey: 'app.nav.exercise', icon: 'clipboard' },
-  { id: 'speaking', path: '/speaking', labelKey: 'app.nav.speaking', icon: 'mic' },
+  { id: 'class', path: '/class', labelKey: 'app.nav.class', icon: 'board' },
+];
+
+export interface NavSection {
+  readonly id: string;
+  /** null: nhóm không có tiêu đề (Hôm nay đứng riêng trên cùng). */
+  readonly labelKey: MessageKey | null;
+  readonly items: readonly NavGroup[];
+}
+
+const pick = (...ids: NavGroupId[]): NavGroup[] =>
+  ids.map((id) => NAV_GROUPS.find((group) => group.id === id)!);
+
+/**
+ * Thanh bên gom mục theo mục đích học: luyện hằng ngày, học kiến thức nền, và
+ * bài trên lớp. Chín mục xếp một dãy dài khó tìm; bốn nhóm thì nhìn là biết
+ * mỗi mục để làm gì.
+ */
+export const NAV_SECTIONS: readonly NavSection[] = [
+  { id: 'home', labelKey: null, items: pick('today') },
+  { id: 'practice', labelKey: 'app.navSection.practice', items: pick('daily', 'translate', 'speaking') },
+  {
+    id: 'knowledge',
+    labelKey: 'app.navSection.knowledge',
+    items: pick('grammar', 'tenses', 'vocabulary', 'exercise'),
+  },
+  { id: 'class', labelKey: 'app.navSection.class', items: pick('class') },
 ];
 
 /** Đường dẫn trần của một URL: bỏ query, fragment và tham số ma trận. */

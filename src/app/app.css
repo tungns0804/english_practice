@@ -142,7 +142,21 @@ main:focus-visible {
 .side-nav {
   display: flex;
   flex-direction: column;
+  gap: var(--sp-4);
+}
+
+.nav-section {
+  display: flex;
+  flex-direction: column;
   gap: 2px;
+}
+
+/* Tiêu đề nhóm: chữ nhỏ, nhạt, để nhóm hiện ra mà không giành chú ý với mục menu. */
+.nav-section-label {
+  padding: 0 12px 4px;
+  font-size: var(--fs-2xs);
+  font-weight: 700;
+  color: var(--text-faint);
 }
 
 .nav-link {
@@ -436,7 +450,26 @@ main:focus-visible {
      mới biết là gì. */
   .side-nav {
     align-items: center;
+    gap: var(--sp-2);
+  }
+
+  .nav-section {
+    align-items: center;
     gap: 4px;
+  }
+
+  /* Thanh chỉ còn biểu tượng: tiêu đề nhóm thành một vạch ngăn mảnh. Chữ vẫn còn
+     cho trình đọc màn hình (cắt khung, không display: none). */
+  .nav-section-label {
+    position: relative;
+    width: 32px;
+    height: 1px;
+    padding: 0;
+    margin-bottom: 4px;
+    overflow: hidden;
+    color: transparent;
+    background: var(--border-strong);
+    white-space: nowrap;
   }
 
   .side-nav .nav-link {
