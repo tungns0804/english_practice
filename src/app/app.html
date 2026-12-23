@@ -108,12 +108,49 @@
   </main>
 </div>
 
-<!-- Menu đáy của điện thoại: năm mục, luôn trong tầm ngón cái. Ẩn ở màn hình luyện
-     tập và kết quả (group() === null) để người học tập trung và bàn phím ảo không
-     đẩy nó lên che câu hỏi. -->
+<!-- Menu đáy của điện thoại: bốn mục chính và nút Thêm, luôn trong tầm ngón cái.
+     Nút Thêm mở bảng trượt liệt kê đủ chín mục theo nhóm như thanh bên. Ẩn ở màn
+     hình luyện tập và kết quả (group() === null) để người học tập trung và bàn phím
+     ảo không đẩy nó lên che câu hỏi. -->
 @if (group() !== null) {
+  @if (moreOpen()) {
+    <div class="sheet-backdrop" (click)="closeMore()" aria-hidden="true"></div>
+    <div
+      id="more-sheet"
+      class="more-sheet"
+      role="dialog"
+      aria-modal="true"
+      [attr.aria-label]="t('app.nav.more')"
+      (keydown.escape)="closeMore(true)"
+      (click)="onSheetClick($event)"
+    >
+      <span class="sheet-handle" aria-hidden="true"></span>
+      @for (section of navSections; track section.id) {
+        <div class="sheet-section">
+          @if (section.labelKey; as key) {
+            <span class="sheet-label"><app-t [key]="key" /></span>
+          }
+          <div class="sheet-grid">
+            <ng-container [ngTemplateOutlet]="navLinks" [ngTemplateOutletContext]="{ $implicit: section.items }" />
+          </div>
+        </div>
+      }
+    </div>
+  }
+
   <nav class="bottom-nav" [attr.aria-label]="t('app.nav')">
-    <ng-container [ngTemplateOutlet]="navLinks" [ngTemplateOutletContext]="{ $implicit: navGroups }" />
+    <ng-container [ngTemplateOutlet]="navLinks" [ngTemplateOutletContext]="{ $implicit: bottomMain }" />
+    <button
+      type="button"
+      class="nav-link more-btn"
+      [class.is-active]="moreActive() || moreOpen()"
+      [attr.aria-expanded]="moreOpen()"
+      aria-controls="more-sheet"
+      (click)="toggleMore()"
+    >
+      <app-icon name="more" />
+      <span class="nav-label">{{ t('app.nav.more') }}</span>
+    </button>
   </nav>
 }
 

@@ -48,6 +48,7 @@ export const MESSAGES = {
   'app.navSection.practice': { vi: 'Luyện mỗi ngày', en: 'Daily practice' },
   'app.navSection.knowledge': { vi: 'Kiến thức', en: 'Knowledge' },
   'app.navSection.class': { vi: 'Lớp học', en: 'Class' },
+  'app.nav.more': { vi: 'Thêm', en: 'More' },
   'app.nav.translate': { vi: 'Luyện dịch', en: 'Translate' },
   'app.nav.class': { vi: 'English Class', en: 'English Class' },
   'app.language.switch': { vi: 'Chuyển sang {name}', en: 'Switch to {name}' },

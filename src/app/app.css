@@ -515,7 +515,7 @@ main:focus-visible {
     font-size: 0.78rem;
   }
 
-  /* Năm nhóm ở đáy màn hình, trong tầm ngón cái. Trước đây là dải chín mục cuộn
+  /* Bốn mục chính và nút Thêm ở đáy màn hình, trong tầm ngón cái. Trước đây là dải chín mục cuộn
      ngang dưới thanh trên: mục đang mở hay nằm khuất ngoài mép, và header dính cao
      thêm 44px suốt lúc đọc. */
   .bottom-nav {
@@ -523,7 +523,7 @@ main:focus-visible {
     inset: auto 0 0;
     z-index: 30;
     display: grid;
-    grid-template-columns: repeat(9, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     padding: 4px max(6px, env(safe-area-inset-right)) max(4px, env(safe-area-inset-bottom))
       max(6px, env(safe-area-inset-left));
     background: color-mix(in srgb, var(--bg-elevated) 92%, transparent);
@@ -554,6 +554,104 @@ main:focus-visible {
 
   .bottom-nav .nav-link.is-active app-icon {
     color: var(--brand);
+  }
+
+  .more-btn {
+    border: 0;
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  /* Bảng "Thêm": trượt lên từ đáy, nằm ngay trên thanh đáy (thanh vẫn hiện để bấm
+     Thêm lần nữa là đóng). */
+  .sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 28;
+    background: rgb(0 0 0 / 35%);
+  }
+
+  .more-sheet {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 29;
+    display: grid;
+    gap: var(--sp-4);
+    max-height: 80dvh;
+    overflow-y: auto;
+    padding: var(--sp-2) max(var(--sp-4), env(safe-area-inset-right))
+      calc(76px + env(safe-area-inset-bottom)) max(var(--sp-4), env(safe-area-inset-left));
+    background: var(--bg-elevated);
+    border-top: 1px solid var(--border);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .sheet-handle {
+    justify-self: center;
+    width: 40px;
+    height: 4px;
+    border-radius: var(--radius-pill);
+    background: var(--border-strong);
+  }
+
+  .sheet-section {
+    display: grid;
+    gap: var(--sp-2);
+  }
+
+  .sheet-label {
+    padding-inline: 4px;
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    color: var(--text-faint);
+  }
+
+  .sheet-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-2);
+  }
+
+  .sheet-grid .nav-link {
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    min-height: 76px;
+    padding: 10px 6px;
+    background: var(--bg-subtle);
+    font-size: var(--fs-xs);
+    line-height: 1.25;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .sheet-grid .nav-link app-icon {
+    font-size: 1.35rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .more-sheet {
+      animation: sheet-up 0.22s var(--ease, ease-out);
+    }
+
+    .sheet-backdrop {
+      animation: sheet-fade 0.2s ease-out;
+    }
+  }
+
+  @keyframes sheet-up {
+    from {
+      transform: translateY(24px);
+      opacity: 0;
+    }
+  }
+
+  @keyframes sheet-fade {
+    from {
+      opacity: 0;
+    }
   }
 
   /* Chừa chỗ cho thanh đáy để dòng cuối của trang không nằm dưới nó. */

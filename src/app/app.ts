@@ -3,6 +3,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  effect,
   ElementRef,
   inject,
   signal,
@@ -17,7 +18,7 @@ import { ActivityStore } from './core/activity/activity-store';
 import { LanguageStore } from './core/i18n/language-store';
 import type { MessageKey } from './core/i18n/messages';
 import { T } from './core/i18n/t';
-import { NAV_GROUPS, NAV_SECTIONS, groupOf, pathOf } from './core/navigation';
+import { BOTTOM_NAV_MAIN, NAV_GROUPS, NAV_SECTIONS, groupOf, pathOf } from './core/navigation';
 import { NavigationProgress } from './core/services/navigation-progress';
 import { ThemeStore } from './core/services/theme-store';
 import { Icon } from './shared/icon';
@@ -58,6 +59,16 @@ export class App {
 
   protected readonly navGroups = NAV_GROUPS;
   protected readonly navSections = NAV_SECTIONS;
+  protected readonly bottomMain = NAV_GROUPS.filter((g) => BOTTOM_NAV_MAIN.includes(g.id));
+
+  /** Bảng "Thêm" của thanh đáy điện thoại đang mở hay không. */
+  protected readonly moreOpen = signal(false);
+
+  /** Trang đang mở nằm trong bảng Thêm: nút Thêm sáng lên thay cho mục đó. */
+  protected readonly moreActive = computed(() => {
+    const id = this.group()?.id;
+    return !!id && !BOTTOM_NAV_MAIN.includes(id);
+  });
   protected readonly activity = inject(ActivityStore);
 
   /** Chú thích của chip 🔥: chuỗi mấy ngày, hôm nay đã làm bao nhiêu câu. */
@@ -101,6 +112,12 @@ export class App {
   constructor() {
     afterNextRender(() => this.trackHeaderHeight());
 
+    // Chuyển trang (kể cả bấm một mục trong bảng Thêm) thì đóng bảng.
+    effect(() => {
+      this.url();
+      this.moreOpen.set(false);
+    });
+
     if (typeof window === 'undefined') return;
 
     const update = () => this.scrolledDown.set(window.scrollY > BACK_TO_TOP_AT);
@@ -133,6 +150,24 @@ export class App {
    */
   protected scrollToTop(): void {
     window.scrollTo({ top: 0 });
+  }
+
+  protected toggleMore(): void {
+    if (this.moreOpen()) return this.closeMore(false);
+    this.moreOpen.set(true);
+    // Đợi bảng vẽ xong rồi đưa focus vào mục đầu tiên cho người dùng bàn phím.
+    setTimeout(() => document.querySelector<HTMLElement>('#more-sheet a')?.focus());
+  }
+
+  /** returnFocus: đóng bằng Esc thì trả focus về nút Thêm. */
+  protected closeMore(returnFocus = false): void {
+    this.moreOpen.set(false);
+    if (returnFocus) document.querySelector<HTMLElement>('.more-btn')?.focus();
+  }
+
+  /** Bấm một mục trong bảng: đóng luôn, cả khi bấm lại đúng trang đang mở. */
+  protected onSheetClick(event: MouseEvent): void {
+    if ((event.target as HTMLElement).closest('a')) this.closeMore();
   }
 
   /** Đưa focus vào vùng nội dung chính (cần `tabindex="-1"` trên <main>). */

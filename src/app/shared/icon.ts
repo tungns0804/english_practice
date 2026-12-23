@@ -19,7 +19,8 @@ export type IconName =
   | 'mic'
   | 'volume'
   | 'board'
-  | 'translate';
+  | 'translate'
+  | 'more';
 
 /**
  * Biểu tượng nét mảnh, vẽ bằng SVG nội tuyến.
@@ -128,6 +129,12 @@ export type IconName =
           <path d="M4 4h9a1.5 1.5 0 0 1 1.5 1.5v5A1.5 1.5 0 0 1 13 12H8.5L5 15v-3H4a1.5 1.5 0 0 1-1.5-1.5v-5A1.5 1.5 0 0 1 4 4z" />
           <path d="M17.5 9H20a1.5 1.5 0 0 1 1.5 1.5v5A1.5 1.5 0 0 1 20 17h-1v3l-3.5-3H11a1.5 1.5 0 0 1-1.5-1.5V15" />
           <path d="m6 9.5 2.5-4 2.5 4M6.8 8.3h3.4" />
+        }
+        @case ('more') {
+          <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" />
+          <rect x="13.5" y="3.5" width="7" height="7" rx="1.5" />
+          <rect x="3.5" y="13.5" width="7" height="7" rx="1.5" />
+          <rect x="13.5" y="13.5" width="7" height="7" rx="1.5" />
         }
         @case ('candle') {
           <path d="M12 2.5c2 2.4 3 4.1 3 5.6a3 3 0 0 1-6 0c0-1.5 1-3.2 3-5.6z" />

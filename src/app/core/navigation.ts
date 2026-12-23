@@ -43,6 +43,13 @@ export const NAV_GROUPS: readonly NavGroup[] = [
   { id: 'class', path: '/class', labelKey: 'app.nav.class', icon: 'board' },
 ];
 
+/**
+ * Bốn mục luôn nằm trên thanh đáy của điện thoại; các mục còn lại vào bảng "Thêm".
+ * Chín ô một hàng thì mỗi ô chỉ rộng chừng 40px, chữ phải xuống hai dòng và dễ bấm
+ * nhầm; bốn ô cộng nút Thêm vừa ngón cái.
+ */
+export const BOTTOM_NAV_MAIN: readonly NavGroupId[] = ['today', 'daily', 'translate', 'grammar'];
+
 export interface NavSection {
   readonly id: string;
   /** null: nhóm không có tiêu đề (Hôm nay đứng riêng trên cùng). */
