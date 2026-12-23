@@ -86,8 +86,8 @@ export const MESSAGES = {
   // ── Luyện dịch ─────────────────────────────────────────────────────────
   'translate.title': { vi: 'Luyện dịch Việt → Anh', en: 'Vietnamese → English translation' },
   'translate.lead': {
-    vi: 'Claude soạn một đoạn hội thoại theo level và chủ đề bạn chọn. Bạn dịch từng câu, Claude chấm theo ý nghĩa nên nhiều cách nói đều được tính đúng.',
-    en: 'Claude writes a dialogue at your level and topic. You translate it line by line, and Claude grades by meaning, so different wordings can all be right.',
+    vi: 'Claude soạn một đoạn hội thoại hoặc một đoạn văn (email, thông báo, bài báo, câu chuyện…) theo level và chủ đề bạn chọn. Bạn dịch từng câu, Claude chấm theo ý nghĩa nên nhiều cách nói đều được tính đúng.',
+    en: 'Claude writes a dialogue or a passage (email, notice, article, story…) at your level and topic. You translate it sentence by sentence, and Claude grades by meaning, so different wordings can all be right.',
   },
   'translate.open': { vi: 'Mở trang luyện dịch', en: 'Open the translation page' },
   'translate.openNote': {
@@ -95,10 +95,13 @@ export const MESSAGES = {
     en: 'The page lives on claude.ai and opens in a new tab. It needs a Claude sign-in; each check uses the account owner\'s Claude plan.',
   },
   'translate.howTitle': { vi: 'Cách luyện', en: 'How it works' },
-  'translate.step1': { vi: 'Chọn level A1 → C2, chủ đề và số câu.', en: 'Pick a level from A1 to C2, a topic and the number of lines.' },
+  'translate.step1': {
+    vi: 'Chọn kiểu bài (hội thoại hoặc đoạn văn), level A1 → C2, chủ đề và số câu.',
+    en: 'Pick dialogue or passage, a level from A1 to C2, a topic and the number of sentences.',
+  },
   'translate.step2': {
-    vi: 'Đọc cả đoạn hội thoại; câu cần dịch được tô sáng.',
-    en: 'Read the whole dialogue; the line to translate is highlighted.',
+    vi: 'Đọc cả bài; câu cần dịch được tô sáng, bản dịch của bạn ghép dần bên dưới.',
+    en: 'Read the whole text; the sentence to translate is highlighted and your translation builds up below.',
   },
   'translate.step3': {
     vi: 'Gõ bản dịch. Sai thì khung bên phải chỉ lỗi và gợi ý, lần sau rõ hơn lần trước.',

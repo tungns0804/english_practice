@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Luyện dịch Việt Anh</title>
-<meta name="claude:search" content="Trang luyện dịch hội thoại từ tiếng Việt sang tiếng Anh theo level CEFR A1 đến C2. Claude sinh cả đoạn hội thoại theo chủ đề, câu đang dịch được tô sáng, người học gõ bản dịch ở ô bên dưới và xem hướng dẫn, lỗi, gợi ý, đáp án ở khung bên phải. Có chọn model, điểm số, tóm tắt cuối bài và lịch sử bài đã làm.">
+<meta name="claude:search" content="Trang luyện dịch hội thoại từ tiếng Việt sang tiếng Anh theo level CEFR A1 đến C2. Claude sinh cả đoạn hội thoại hoặc đoạn văn (email, thông báo, bài báo, câu chuyện) theo chủ đề, câu đang dịch được tô sáng, người học gõ bản dịch ở ô bên dưới và xem hướng dẫn, lỗi, gợi ý, đáp án ở khung bên phải. Có chọn model, điểm số, tóm tắt cuối bài và lịch sử bài đã làm.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
@@ -78,6 +78,7 @@ select{width:auto;cursor:pointer}
 .setup aside.card{animation-delay:.08s}
 .lbl{font:700 15px/1.3 var(--fh);margin:24px 0 10px;display:flex;align-items:center;gap:8px}
 .lbl:first-child{margin-top:0}
+#genreBox .lbl{margin-top:24px}
 .levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
 .lv{all:unset;box-sizing:border-box;cursor:pointer;border:1.5px solid var(--line2);border-radius:14px;padding:12px 14px;background:var(--card);display:grid;gap:2px;min-height:44px;transition:border-color .15s,background .15s,transform .2s var(--ease),box-shadow .2s}
 .lv:hover{transform:translateY(-2px);box-shadow:var(--sh2)}
@@ -210,6 +211,27 @@ kbd{font:700 11.5px/1 var(--fh);border:1px solid var(--line2);border-bottom-widt
 .sumgrid span{font-size:12.5px;color:var(--muted)}
 .sumact{display:flex;flex-wrap:wrap;gap:8px}
 
+.mode{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.psg{display:grid;gap:18px;max-width:780px;width:100%;justify-self:center}
+.psg.enter{animation:rise .5s var(--ease) both}
+.ptext p{font-size:18px;line-height:2.05;margin:0 0 12px}
+.snt{border-radius:6px;padding:2px 3px;transition:background .25s,box-shadow .25s,opacity .25s;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.snt sup{font:800 10px/1 var(--fh);color:var(--faint);margin-inline-end:3px}
+.snt.next{opacity:.5}
+.snt.done{cursor:pointer;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.snt.ok{text-decoration-color:var(--accent)}.snt.meh{text-decoration-color:var(--warn)}.snt.bad{text-decoration-color:var(--bad)}
+.snt.done:hover{background:var(--sub)}
+.snt.cur{background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent);font-weight:700}
+.snt.cur sup{color:var(--accent)}
+.snt.sel{background:var(--brand-soft);box-shadow:0 0 0 2px var(--brand)}
+.snt.pulse{animation:spulse 1.1s var(--ease) 1}
+@keyframes spulse{40%{box-shadow:0 0 0 7px var(--ring)}}
+.snt:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.trans{border-top:1.5px dashed var(--line2);padding-top:16px}
+.trans>.k{font:700 12.5px/1.2 var(--fh);color:var(--faint);display:block;margin-bottom:8px}
+.trans p{font-size:16px;line-height:1.85;margin:0 0 8px}
+.trans .tw.bad{color:var(--muted);font-style:italic}
+.trans .wait{color:var(--faint);letter-spacing:.1em}
 @media (max-width:900px){
   body{display:block;height:auto}
   .work{display:block;padding:12px}
@@ -239,11 +261,17 @@ kbd{font:700 11.5px/1 var(--fh);border:1px solid var(--line2);border-bottom-widt
 
 <div id="setup" class="setup" hidden>
   <section class="card">
+    <h2 class="lbl">Kiểu bài</h2>
+    <div class="mode" id="modes"></div>
     <h2 class="lbl">Chọn level</h2>
     <div class="levels" id="levels"></div>
     <p class="lvdesc" id="lvdesc"></p>
     <h2 class="lbl">Chủ đề</h2>
     <div class="topics" id="topics"></div>
+    <div id="genreBox" hidden>
+      <h2 class="lbl">Thể loại đoạn văn</h2>
+      <div class="topics" id="genres"></div>
+    </div>
     <div class="custom">
       <label for="topicCustom">Hoặc tự nhập chủ đề</label>
       <input type="text" id="topicCustom" placeholder="Ví dụ: Đặt lịch hẹn cắt tóc" autocomplete="off">
@@ -274,7 +302,7 @@ kbd{font:700 11.5px/1 var(--fh);border:1px solid var(--line2);border-bottom-widt
 </div>
 
 <div id="work" class="work" hidden>
-  <section class="convo" aria-label="Đoạn hội thoại">
+  <section class="convo" aria-label="Bài luyện dịch">
     <div class="chead">
       <p class="meta" id="pMeta"></p>
       <h2 id="pTitle"></h2>
@@ -339,11 +367,18 @@ const LEVELS = [
    tips:['Dịch ý và sắc thái, không dịch từng chữ.','Giữ thái độ người nói: lịch sự, mỉa mai, nói giảm…','Có thành ngữ tương đương thì dùng.']}
 ];
 const TOPICS = ['Ngẫu nhiên','Khách sạn','Nhà hàng','Sân bay','Mua sắm','Công sở','Họp nhóm','Phỏng vấn xin việc','Gọi điện thoại','Hỏi đường','Khám bệnh','Chăm sóc khách hàng','Bạn bè cuối tuần'];
+const MODES = [
+  {id: 'dialogue', name: 'Hội thoại', vi: 'Hai người nói qua lại, dịch từng lượt lời.'},
+  {id: 'passage', name: 'Đoạn văn', vi: 'Email, thông báo, bài báo, câu chuyện… dịch từng câu.'}
+];
+const GENRES = ['Ngẫu nhiên','Email công việc','Thông báo','Bài báo ngắn','Câu chuyện','Mô tả','Quảng cáo','Thư mời'];
+const isPsg = sess => sess?.mode === 'passage';
+const spk = (sess, l) => sess.speakers?.[l.s] || l.s || '';
 const ITYPE = {grammar:'Ngữ pháp', vocab:'Từ vựng', meaning:'Ý nghĩa', spelling:'Chính tả', naturalness:'Tự nhiên'};
 const PTS = [100, 80, 60];
 const MAX = 3;
 
-let st = {level:'B1', topic:'Ngẫu nhiên', custom:'', len:8, model:'claude-haiku-5-5', session:null, history:[], view:'setup'};
+let st = {mode:'dialogue', genre:'Ngẫu nhiên', level:'B1', topic:'Ngẫu nhiên', custom:'', len:8, model:'claude-haiku-5-5', session:null, history:[], view:'setup'};
 let sel = null;            // dòng đang xem lại ở khung phải (null = câu đang dịch)
 let samplePromise = null, db = null, dbReady = false, uid = null;
 let busy = null;
@@ -446,7 +481,7 @@ function put(path, obj){
 }
 let curTimer = null;
 function saveLocal(){
-  try { localStorage.setItem('ld.state', JSON.stringify({level:st.level, topic:st.topic, custom:st.custom, len:st.len, model:st.model, session:st.session, history:st.history.slice(0,30)})); } catch {}
+  try { localStorage.setItem('ld.state', JSON.stringify({mode:st.mode, genre:st.genre, level:st.level, topic:st.topic, custom:st.custom, len:st.len, model:st.model, session:st.session, history:st.history.slice(0,30)})); } catch {}
 }
 function saveCurrent(){
   saveLocal();
@@ -455,7 +490,7 @@ function saveCurrent(){
 }
 function saveSettings(){
   saveLocal();
-  put(base() + '/settings', {level: st.level, topic: st.topic, len: st.len, model: st.model});
+  put(base() + '/settings', {mode: st.mode, genre: st.genre, level: st.level, topic: st.topic, len: st.len, model: st.model});
 }
 async function loadDb(){
   const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 10000));
@@ -470,6 +505,8 @@ async function loadDb(){
   if (setSnap.exists) {
     const v = setSnap.data();
     if (v.level) st.level = v.level;
+    if (v.mode === 'passage' || v.mode === 'dialogue') st.mode = v.mode;
+    if (v.genre) st.genre = v.genre;
     if (v.topic) st.topic = v.topic;
     if (v.len) st.len = v.len;
     if (v.model && MODEL_VI[v.model]) st.model = v.model;
@@ -521,19 +558,40 @@ Requirements:
 Reply with only JSON in this shape:
 {"title":"Vietnamese title, at most 6 words","context":"one Vietnamese sentence describing the situation and who is speaking","speakers":{"A":"short Vietnamese role, e.g. Lễ tân","B":"short Vietnamese role, e.g. Khách"},"lines":[{"s":"A","vi":"...","en":["...","..."],"focus":"..."}]}`;
 }
+function passagePrompt(lv, topic, genre, n){
+  const recent = st.history.slice(0, 8).map(h => h.title).filter(Boolean);
+  return `Write a short Vietnamese text for a Vietnamese learner of English to translate into English, one sentence at a time.
+
+Learner level: ${lv.id} (CEFR) — ${lv.spec}.
+Topic: ${topic === 'Ngẫu nhiên' ? 'choose any everyday or workplace subject that is useful for TOEIC' : topic}.
+Text type: ${genre === 'Ngẫu nhiên' ? 'choose one: work email, notice/announcement, short news article, short story, description, advertisement, invitation' : genre}.
+Length: exactly ${n} sentences forming one coherent text, in one to three paragraphs. Set "p": true on the first sentence of each new paragraph (the first sentence too).
+${recent.length ? 'Pick a different subject from these recent ones: ' + recent.join('; ') + '.' : ''}
+
+Requirements:
+- Natural written Vietnamese that fits the text type (greetings and sign-off for an email, headline-like opening for news, etc.), not translated from English.
+- Each item in "lines" is exactly one sentence whose English translation matches the level above.
+- Each sentence should practise one useful structure or collocation for this level. Describe it in "focus" in Vietnamese, at most 8 words.
+- "en": two natural English translations that differ in wording or structure, both correct in this text.
+
+Reply with only JSON in this shape:
+{"title":"Vietnamese title, at most 6 words","genre":"Vietnamese name of the text type","context":"one Vietnamese sentence: what the text is, who wrote it and for whom","lines":[{"p":true,"vi":"...","en":["...","..."],"focus":"..."}]}`;
+}
+
 function gradePrompt(sess, i, answer){
   const lv = lvOf(sess.level);
   const line = sess.lines[i];
   const r = sess.results[i];
   const attempt = r.attempts.length + 1;
-  const prev = sess.lines.slice(Math.max(0, i - 4), i).map(l => `${sess.speakers[l.s] || l.s}: ${l.vi}  (≈ ${l.en[0]})`).join('\n');
+  const psg = isPsg(sess);
+  const prev = sess.lines.slice(Math.max(0, i - 4), i).map(l => `${psg ? '' : spk(sess, l) + ': '}${l.vi}  (≈ ${l.en[0]})`).join('\n');
   const tries = r.attempts.map((a, k) => `${k + 1}. "${a.text}" → judged wrong`).join('\n');
   return `You are a friendly English teacher grading a Vietnamese learner's translation from Vietnamese into English.
 
 Learner level: ${lv.id} (CEFR).
 Situation: ${sess.context}
-${prev ? 'Earlier lines of the conversation:\n' + prev + '\n' : ''}
-Line to translate (spoken by ${sess.speakers[line.s] || line.s}):
+${prev ? (psg ? 'Earlier sentences of the text:\n' : 'Earlier lines of the conversation:\n') + prev + '\n' : ''}
+${psg ? `Sentence to translate (sentence ${i + 1} of ${sess.lines.length} in a ${sess.genre || 'text'}):` : `Line to translate (spoken by ${spk(sess, line)}):`}
 "${line.vi}"
 
 Reference translations — examples only, NOT the only correct answers:
@@ -562,19 +620,22 @@ Reply with only JSON:
 }
 
 /* ---------- actions ---------- */
-function toSession(d, lv, topic){
+function toSession(d, lv, topic, mode, genre){
   const lines = Array.isArray(d?.lines) ? d.lines.map(l => ({
     s: l?.s === 'B' ? 'B' : 'A',
     vi: String(l?.vi || '').trim(),
     en: (Array.isArray(l?.en) ? l.en : [l?.en]).map(x => String(x || '').trim()).filter(Boolean).slice(0, 3),
-    focus: String(l?.focus || '').trim()
+    focus: String(l?.focus || '').trim(),
+    p: !!l?.p
   })).filter(l => l.vi && l.en.length) : [];
+  if (lines.length) lines[0].p = true;
   if (lines.length < 2) throw {code: 'bad_shape'};
   return {
-    id: 's' + Date.now(), level: lv.id, topic,
+    id: 's' + Date.now(), level: lv.id, topic, mode,
+    genre: mode === 'passage' ? String(d.genre || (genre !== 'Ngẫu nhiên' ? genre : 'Đoạn văn')).trim() : '',
     title: String(d.title || topic).trim(),
     context: String(d.context || '').trim(),
-    speakers: {A: String(d.speakers?.A || 'A').trim(), B: String(d.speakers?.B || 'B').trim()},
+    speakers: mode === 'passage' ? {} : {A: String(d.speakers?.A || 'A').trim(), B: String(d.speakers?.B || 'B').trim()},
     lines,
     results: lines.map(() => ({status: 'pending', attempts: [], score: 0})),
     idx: 0, done: false, startedAt: Date.now(), updatedAt: Date.now()
@@ -588,10 +649,12 @@ async function generate(){
   if (!s) return;
   const lv = lvOf(st.level);
   const topic = st.custom.trim() || st.topic;
-  const ctl = startBusy('gen', `Claude đang soạn hội thoại ${lv.id}`);
+  const psg = st.mode === 'passage';
+  const ctl = startBusy('gen', `Claude đang soạn ${psg ? 'đoạn văn' : 'hội thoại'} ${lv.id}`);
   try {
-    const {data, by} = await ask(s, genPrompt(lv, topic, st.len), ctl.signal);
-    st.session = toSession(data, lv, topic);
+    const prompt = psg ? passagePrompt(lv, topic, st.genre, st.len) : genPrompt(lv, topic, st.len);
+    const {data, by} = await ask(s, prompt, ctl.signal);
+    st.session = toSession(data, lv, topic, psg ? 'passage' : 'dialogue', st.genre);
     st.session.genBy = by;
     st.view = 'practice';
     sel = null;
@@ -701,7 +764,7 @@ function finishSession(){
   sess.score = Math.round(sess.results.reduce((a, r) => a + r.score, 0) / sess.results.length);
   sess.updatedAt = Date.now();
   const entry = {
-    id: sess.id, at: Date.now(), level: sess.level, topic: sess.topic, title: sess.title, score: sess.score,
+    id: sess.id, at: Date.now(), level: sess.level, topic: sess.topic, mode: sess.mode || 'dialogue', title: sess.title, score: sess.score,
     n: sess.lines.length,
     first: sess.results.filter(r => r.status === 'correct' && r.attempts.length === 1).length
   };
@@ -735,6 +798,10 @@ function renderTop(){
 }
 
 function renderSetup(){
+  $('modes').innerHTML = MODES.map(m => `<button type="button" class="lv" data-mode="${m.id}" aria-pressed="${m.id === st.mode}"><b>${esc(m.name)}</b><span>${esc(m.vi)}</span></button>`).join('');
+  $('genreBox').hidden = st.mode !== 'passage';
+  $('genres').innerHTML = GENRES.map(g => `<button type="button" class="chip" data-genre="${esc(g)}" aria-pressed="${g === st.genre}">${esc(g)}</button>`).join('');
+  $('gen').textContent = st.mode === 'passage' ? 'Tạo đoạn văn' : 'Tạo hội thoại';
   $('levels').innerHTML = LEVELS.map(l => `<button type="button" class="lv" data-lv="${l.id}" aria-pressed="${l.id === st.level}"><b>${l.id}</b><span>${esc(l.name)}</span></button>`).join('');
   $('lvdesc').textContent = lvOf(st.level).vi;
   const custom = st.custom.trim();
@@ -754,9 +821,9 @@ function renderHistory(){
     <div class="hstat"><div><b>${h.length}</b><span>bài</span></div><div><b>${esc(avg)}</b><span>điểm TB 10 bài</span></div><div><b>${lines}</b><span>câu đã dịch</span></div></div>
     ${h.length ? h.slice(0, 12).map(x => `
       <div class="hrow"><span class="l">${esc(x.level)}</span><span class="t" title="${esc(x.title)}">${esc(x.title)}</span><span class="s">${esc(x.score)}</span>
-      <span class="d">${esc(dm(x.at))} · ${esc(x.first ?? 0)}/${esc(x.n)} câu đúng ngay</span>
+      <span class="d">${esc(dm(x.at))} · ${x.mode === 'passage' ? 'Đoạn văn' : 'Hội thoại'} · ${esc(x.first ?? 0)}/${esc(x.n)} câu đúng ngay</span>
       <span class="hbar"><span style="width:${Math.max(0, Math.min(100, +x.score || 0))}%"></span></span></div>`).join('')
-      : '<p class="empty">Chưa có bài nào. Chọn level và chủ đề rồi bấm Tạo hội thoại.</p>'}`;
+      : '<p class="empty">Chưa có bài nào. Chọn kiểu bài, level và chủ đề rồi bấm nút Tạo.</p>'}`;
 }
 
 /* ---------- render: workspace ---------- */
@@ -766,7 +833,7 @@ function statusClass(r){
 
 function renderHead(){
   const sess = st.session, lv = lvOf(sess.level);
-  $('pMeta').innerHTML = `<span class="lvtag">${esc(lv.id)}</span><span>${esc(lv.name)} · ${esc(sess.topic)}</span>`;
+  $('pMeta').innerHTML = `<span class="lvtag">${esc(lv.id)}</span><span>${esc(lv.name)} · ${isPsg(sess) ? esc(sess.genre || 'Đoạn văn') : 'Hội thoại'} · ${esc(sess.topic)}</span>`;
   $('pTitle').textContent = sess.title;
   $('pCtx').textContent = sess.context;
   $('bar').innerHTML = sess.results.map((r, j) => `<i class="${statusClass(r) || (j === sess.idx && !sess.done ? 'cur' : '')}"></i>`).join('');
@@ -774,8 +841,37 @@ function renderHead(){
   $('barLbl').textContent = sess.done ? `Xong · ${sess.score}/100` : `Câu ${sess.idx + 1}/${sess.lines.length} · ${total} điểm`;
 }
 
+function lineState(sess, j){
+  const r = sess.results[j];
+  const done = r.status !== 'pending';
+  const cur = !sess.done && j === sess.idx && !done;
+  const curDone = !sess.done && j === sess.idx && done;
+  return {r, done, cur, isSel: sel === j || (curDone && sel === null)};
+}
+function finalEn(sess, j){
+  const r = sess.results[j], last = r.attempts[r.attempts.length - 1];
+  return (r.status === 'correct' || r.status === 'acceptable') ? (last.fb.corrected || last.text) : sess.lines[j].en[0];
+}
+function renderPassage(sess){
+  const enter = anim.enter === sess.id;
+  const paras = [], trans = [];
+  sess.lines.forEach((l, j) => {
+    const {r, done, cur, isSel} = lineState(sess, j);
+    if (l.p || !paras.length) { paras.push([]); trans.push([]); }
+    const cls = ['snt', done ? 'done ' + statusClass(r) : '', cur ? 'cur' : '', !done && !cur ? 'next' : '', isSel ? 'sel' : '', cur && anim.pulse === j ? 'pulse' : ''].filter(Boolean).join(' ');
+    const attrs = done ? ` tabindex="0" role="button" data-i="${j}" aria-label="Xem lại câu ${j + 1}"` : '';
+    paras[paras.length - 1].push(`<span class="${cls}"${attrs}><sup>${j + 1}</sup>${esc(l.vi)}</span>`);
+    if (done) trans[trans.length - 1].push(`<span class="tw ${statusClass(r)}">${esc(finalEn(sess, j))}</span>`);
+    else if (cur) trans[trans.length - 1].push(`<span class="wait">…</span>`);
+  });
+  const anyDone = sess.results.some(r => r.status !== 'pending');
+  $('thread').innerHTML = `<li class="psg${enter ? ' enter' : ''}"><div class="ptext">${paras.map(p => `<p>${p.join(' ')}</p>`).join('')}</div>
+    <div class="trans"><span class="k">Bản dịch của bạn</span>${anyDone ? trans.filter(t => t.length).map(t => `<p>${t.join(' ')}</p>`).join('') : '<p class="wait">Bản dịch tiếng Anh sẽ ghép dần ở đây sau mỗi câu.</p>'}</div></li>`;
+}
+
 function renderThread(){
   const sess = st.session;
+  if (isPsg(sess)) { renderPassage(sess); return afterThread(); }
   const enter = anim.enter === sess.id;
   $('thread').innerHTML = sess.lines.map((l, j) => {
     const r = sess.results[j];
@@ -787,13 +883,16 @@ function renderThread(){
     const icon = r.status === 'correct' ? IC.ok : r.status === 'acceptable' ? IC.meh : IC.bad;
     const shown = (r.status === 'correct' || r.status === 'acceptable') ? (last.fb.corrected || last.text) : l.en[0];
     const mine = done ? `<p class="mine">${icon}<span>${esc(shown)}</span></p>` : '';
-    const who = esc(sess.speakers[l.s] || l.s);
+    const who = esc(spk(sess, l));
     const attrs = done ? ` tabindex="0" role="button" data-i="${j}" aria-label="Xem lại câu ${j + 1}"` : '';
-    return `<li class="${cls}" style="--i:${j}"${attrs}><span class="av" aria-hidden="true">${esc(initial(sess.speakers[l.s]))}</span><div class="bd"><span class="who">${who}${cur ? '<span class="pill">Đang dịch</span>' : ''}</span><div class="bub"><p class="vi">${esc(l.vi)}</p>${mine}</div></div></li>`;
+    return `<li class="${cls}" style="--i:${j}"${attrs}><span class="av" aria-hidden="true">${esc(initial(spk(sess, l)))}</span><div class="bd"><span class="who">${who}${cur ? '<span class="pill">Đang dịch</span>' : ''}</span><div class="bub"><p class="vi">${esc(l.vi)}</p>${mine}</div></div></li>`;
   }).join('');
+  afterThread();
+}
+function afterThread(){
   anim.enter = null;
   if (anim.pulse !== null) {
-    const curEl = $('thread').querySelector('.ln.cur');
+    const curEl = $('thread').querySelector('.ln.cur, .snt.cur');
     anim.pulse = null;
     if (curEl && window.matchMedia('(min-width: 901px)').matches) curEl.scrollIntoView({block: 'center', behavior: reduced() ? 'auto' : 'smooth'});
   }
@@ -804,7 +903,7 @@ function renderComposer(){
   $('composer').hidden = sess.done;
   if (sess.done) return;
   const l = sess.lines[sess.idx], r = sess.results[sess.idx];
-  $('curLbl').textContent = `Câu ${sess.idx + 1} · lời của ${sess.speakers[l.s] || l.s}`;
+  $('curLbl').textContent = isPsg(sess) ? `Câu ${sess.idx + 1}/${sess.lines.length} của đoạn văn` : `Câu ${sess.idx + 1} · lời của ${spk(sess, l)}`;
   const n = r.attempts.length;
   $('tries').innerHTML = r.status === 'pending' ? `Lần thử ${n + 1}/${MAX}<span class="tdots">${[0, 1, 2].map(k => `<i class="${k < n ? 'x' : k === n ? 'now' : ''}"></i>`).join('')}</span>` : '';
   $('answer').placeholder = n ? 'Sửa câu theo gợi ý rồi kiểm tra lại…' : 'Gõ câu tiếng Anh…';
@@ -893,7 +992,7 @@ function pendingGuide(sess){
     </div>`;
   }
   html += `<div class="gcard${a}">
-    <div class="gh"><span class="ic">${IC.book}</span><div><h3>Câu cần dịch</h3><small>Câu ${j + 1}/${sess.lines.length} · ${esc(sess.speakers[l.s] || l.s)} nói</small></div></div>
+    <div class="gh"><span class="ic">${IC.book}</span><div><h3>Câu cần dịch</h3><small>Câu ${j + 1}/${sess.lines.length} · ${isPsg(sess) ? esc(sess.genre || 'đoạn văn') : esc(spk(sess, l)) + ' nói'}</small></div></div>
     <p class="q">${esc(l.vi)}</p>
     ${sess.context ? `<div class="sec"><span class="k">Ngữ cảnh</span><p>${esc(sess.context)}</p></div>` : ''}
     ${l.focus ? (r.focusShown ? `<div class="sec"><span class="k">Trọng tâm câu này</span><p>${esc(l.focus)}</p></div>` : `<button class="btn ghost sm reveal-btn" type="button" data-act="focus">${IC.bulb}Xem trọng tâm câu này</button>`) : ''}
@@ -927,7 +1026,7 @@ function summaryGuide(sess){
       </div>
       <div id="sumStatus" class="status" aria-live="polite"></div>
     </div>
-    <div class="gcard${a}"><p class="by">Bấm vào từng câu trong hội thoại để xem lại lỗi, giải thích và cách nói khác.</p></div>`;
+    <div class="gcard${a}"><p class="by">Bấm vào từng câu trong ${isPsg(sess) ? 'đoạn văn' : 'hội thoại'} để xem lại lỗi, giải thích và cách nói khác.</p></div>`;
 }
 
 function renderGuide(){
@@ -957,6 +1056,16 @@ function renderAll(){
 }
 
 /* ---------- events ---------- */
+$('modes').addEventListener('click', e => {
+  const b = e.target.closest('[data-mode]'); if (!b) return;
+  st.mode = b.dataset.mode; saveSettings(); renderSetup();
+  $('modes').querySelector(`[data-mode="${st.mode}"]`)?.focus();
+});
+$('genres').addEventListener('click', e => {
+  const b = e.target.closest('[data-genre]'); if (!b) return;
+  st.genre = b.dataset.genre; saveSettings(); renderSetup();
+  $('genres').querySelector(`[data-genre="${CSS.escape(st.genre)}"]`)?.focus();
+});
 $('levels').addEventListener('click', e => {
   const b = e.target.closest('[data-lv]'); if (!b) return;
   st.level = b.dataset.lv; saveSettings(); renderSetup(); renderTop();
@@ -991,9 +1100,9 @@ function openLine(li){
   renderThread(); renderGuide();
   if (!window.matchMedia('(min-width: 901px)').matches) $('guide').scrollIntoView({block: 'start', behavior: reduced() ? 'auto' : 'smooth'});
 }
-$('thread').addEventListener('click', e => { const li = e.target.closest('.ln[data-i]'); if (li) openLine(li); });
+$('thread').addEventListener('click', e => { const li = e.target.closest('[data-i]'); if (li) openLine(li); });
 $('thread').addEventListener('keydown', e => {
-  const li = e.target.closest('.ln[data-i]');
+  const li = e.target.closest('[data-i]');
   if (li && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openLine(li); }
 });
 
@@ -1019,7 +1128,7 @@ function boot(data){
   let loaded = data && data.st;
   if (!loaded) { try { loaded = JSON.parse(localStorage.getItem('ld.state') || 'null'); } catch {} }
   if (loaded) {
-    Object.assign(st, {level: loaded.level || st.level, topic: loaded.topic || st.topic, custom: loaded.custom || '', len: loaded.len || st.len, model: MODEL_VI[loaded.model] ? loaded.model : st.model, session: loaded.session || null, history: Array.isArray(loaded.history) ? loaded.history : []});
+    Object.assign(st, {mode: loaded.mode === 'passage' ? 'passage' : 'dialogue', genre: loaded.genre || st.genre, level: loaded.level || st.level, topic: loaded.topic || st.topic, custom: loaded.custom || '', len: loaded.len || st.len, model: MODEL_VI[loaded.model] ? loaded.model : st.model, session: loaded.session || null, history: Array.isArray(loaded.history) ? loaded.history : []});
     st.view = loaded.view || (st.session && !st.session.done ? 'practice' : 'setup');
   }
   if (st.session && st.view === 'practice') anim = {enter: st.session.id, pulse: st.session.done ? null : st.session.idx, guide: true};
