@@ -87,6 +87,11 @@ export const MESSAGES = {
     vi: 'Kế hoạch 60 phút mỗi ngày: nghe, nói và từ mới. Chọn một ngày để học.',
     en: 'A 60-minute daily plan: listening, speaking and new words. Pick a day to study.',
   },
+  'daily.translateTitle': { vi: 'Luyện dịch Việt → Anh với Claude', en: 'Vietnamese → English translation with Claude' },
+  'daily.translateLead': {
+    vi: 'Dịch từng câu trong hội thoại theo level. Claude chấm, gợi ý khi sai và cho xem đáp án sau 3 lần. Mở trên claude.ai, cần đăng nhập.',
+    en: 'Translate a dialogue line by line at your level. Claude grades, gives hints and shows answers after 3 tries. Opens on claude.ai, sign-in required.',
+  },
   'daily.week': { vi: 'Tuần {week}', en: 'Week {week}' },
   'daily.subtitle': { vi: 'Nghe · Nói · Từ vựng bổ sung', en: 'Listening · Speaking · Extra vocabulary' },
   'daily.back': { vi: 'Tất cả các ngày', en: 'All days' },

@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luyện dịch Việt Anh</title>
+<meta name="claude:search" content="Trang luyện dịch hội thoại từ tiếng Việt sang tiếng Anh theo level CEFR A1 đến C2. Claude sinh đoạn hội thoại theo chủ đề, người học dịch từng câu, Claude chấm theo ý nghĩa, đưa gợi ý khi sai và hiện đáp án tham khảo sau ba lần. Giao diện dạng khung chat với thanh tiến độ, điểm số và lịch sử bài đã làm.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#faf9f7,#0f1318);--card:light-dark(#fff,#181d24);--sub:light-dark(#f3f1ee,#20262e);--inset:light-dark(#eae6e1,#29303a);
+--ink:light-dark(#222d39,#edebe8);--muted:light-dark(#4f5d70,#a0a6ae);--faint:light-dark(#66727f,#868d97);
+--line:light-dark(#e6e1db,#2a313a);--line2:light-dark(#d2cac1,#3c4550);
+--accent:light-dark(#15855f,#2cc594);--accent-h:light-dark(#0f6e4e,#56d4ab);--accent-soft:light-dark(#e6f4ee,#173a31);--on-accent:light-dark(#fff,#06140f);
+--brand:light-dark(#0057b8,#5c9be0);--brand-bg:light-dark(#0057b8,#13263d);--brand-soft:light-dark(#e6eef8,#1e2f44);
+--ok:light-dark(#3d7a3d,#86c28f);--ok-soft:light-dark(#e9f3e7,#1b3223);--ok-b:light-dark(#a9d0a5,#3a6a45);
+--bad:light-dark(#b3361f,#e0877b);--bad-soft:light-dark(#fcebe7,#3a1f1c);--bad-b:light-dark(#eba99c,#74392f);
+--warn:light-dark(#94620b,#e0c77a);--warn-soft:light-dark(#fdf3dc,#342a10);--warn-b:light-dark(#ebd08c,#6d5a22);
+--r:12px;--rl:16px;--sh:0 4px 16px light-dark(rgb(34 45 57/8%),rgb(0 0 0/35%));
+--fh:'Montserrat',system-ui,sans-serif;--fb:'Quicksand',system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{height:100%}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:500 16px/1.55 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fh);margin:0;line-height:1.1}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+.band{padding-block:clamp(20px,3.5vw,44px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:980px;margin:0 auto}
+.top{background:var(--brand-bg);color:#fff}
+.head{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:flex-end;justify-content:space-between}
+.head h1{font-size:clamp(30px,4.6vw,46px);font-weight:800;letter-spacing:-.01em}
+.head .sub{margin-top:10px;max-width:56ch;color:rgb(255 255 255/86%)}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:rgb(255 255 255/12%);border-radius:var(--r);padding:10px 16px;min-width:96px}
+.stat b{display:block;font:800 26px/1.1 var(--fh)}
+.stat span{font-size:13px;color:rgb(255 255 255/80%)}
+main .wrap{display:grid;gap:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--rl);box-shadow:var(--sh);padding:clamp(18px,3vw,30px)}
+.notice{background:var(--warn-soft);border:1px solid var(--warn-b);color:var(--ink);border-radius:var(--r);padding:12px 16px}
+.lbl{font:700 15px/1.3 var(--fh);margin:22px 0 10px}
+.lbl:first-child{margin-top:0}
+.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.lv{all:unset;box-sizing:border-box;cursor:pointer;border:1.5px solid var(--line2);border-radius:var(--r);padding:12px 14px;background:var(--card);display:grid;gap:2px;min-height:44px}
+.lv b{font:800 20px/1.1 var(--fh)}
+.lv span{font-size:14px;color:var(--muted);line-height:1.35}
+.lv[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 3px light-dark(rgb(21 133 95/16%),rgb(44 197 148/22%))}
+.lv[aria-pressed=true] b{color:var(--accent)}
+.lv:focus-visible,.chip:focus-visible,.btn:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.lvdesc{margin-top:10px;color:var(--muted);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{all:unset;box-sizing:border-box;cursor:pointer;border:1.5px solid var(--line2);border-radius:999px;padding:8px 14px;min-height:40px;display:inline-flex;align-items:center;font-weight:600;font-size:15px}
+.chip[aria-pressed=true]{border-color:var(--brand);background:var(--brand-soft);color:var(--brand)}
+input[type=text],select,textarea{width:100%;background:var(--card);border:1.5px solid var(--line2);border-radius:var(--r);padding:11px 14px;font-size:16px}
+input[type=text]:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px light-dark(rgb(21 133 95/16%),rgb(44 197 148/22%))}
+textarea{resize:vertical;min-height:84px;line-height:1.5}
+textarea:disabled{background:var(--sub);color:var(--muted)}
+.custom{margin-top:12px}
+.custom label{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+.row select{width:auto}
+.btn{border:0;cursor:pointer;border-radius:var(--r);padding:11px 20px;min-height:44px;font:700 15px/1.2 var(--fh);background:var(--sub);color:var(--ink)}
+.btn:hover{background:var(--inset)}
+.btn.primary{background:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{background:var(--accent-h)}
+.btn.ghost{background:transparent;border:1.5px solid var(--line2)}
+.btn.ghost:hover{background:var(--sub)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.status{margin-top:14px;color:var(--muted);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.status.err{color:var(--bad)}
+.status .btn{padding:6px 14px;min-height:36px}
+.spin{width:16px;height:16px;border-radius:50%;border:2.5px solid var(--line2);border-top-color:var(--accent);animation:sp 1s linear infinite;flex:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+.ph{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:flex-start}
+.meta{font-size:14px;color:var(--muted);font-weight:600}
+.ph h2{font-size:clamp(24px,3.4vw,32px);font-weight:800;margin-top:4px}
+.ctx{margin-top:8px;color:var(--muted);max-width:62ch}
+.bar{height:8px;background:var(--inset);border-radius:999px;overflow:hidden;margin:20px 0 6px}
+.bar span{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .3s}
+.barlbl{font-size:13px;color:var(--faint)}
+.thread{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:14px}
+.msg{display:grid;gap:4px;max-width:min(560px,88%)}
+.msg.s-B{justify-self:end;text-align:start}
+.who{font-size:13px;font-weight:700;color:var(--faint);padding-inline:4px}
+.s-B .who{text-align:end}
+.bubble{background:var(--sub);border:1.5px solid transparent;border-radius:var(--rl);padding:12px 16px;display:grid;gap:8px}
+.s-A .bubble{border-top-left-radius:4px}
+.s-B .bubble{background:var(--brand-soft);border-top-right-radius:4px}
+.msg.cur .bubble{border-color:var(--accent);background:var(--card);box-shadow:var(--sh)}
+.vi{font-size:17px;font-weight:600}
+.mine{font-size:15px;color:var(--muted);display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.ref{font-size:15px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ref em{font-style:normal;color:var(--accent);font-weight:700}
+.focus{font-size:13px;color:var(--faint)}
+.tag{font:700 12px/1 var(--fh);padding:5px 8px;border-radius:999px;white-space:nowrap}
+.tag.ok{background:var(--ok-soft);color:var(--ok)}
+.tag.meh{background:var(--warn-soft);color:var(--warn)}
+.tag.bad{background:var(--bad-soft);color:var(--bad)}
+.say{all:unset;cursor:pointer;font-size:13px;font-weight:700;color:var(--brand);padding:4px 8px;border-radius:8px;border:1px solid var(--line2)}
+.say:hover{background:var(--sub)}
+.say:focus-visible{outline:2px solid var(--brand)}
+.composer{margin-top:22px;border-top:1px solid var(--line);padding-top:20px}
+.composer .lbl{margin:0 0 10px}
+.tries{font-size:14px;color:var(--faint);margin-inline-start:auto}
+.fb{margin-top:16px;display:grid;gap:12px}
+.box{border-radius:var(--r);padding:14px 18px;border:1.5px solid;display:grid;gap:8px}
+.box h3{font-size:17px;font-weight:800}
+.box.ok{background:var(--ok-soft);border-color:var(--ok-b)}.box.ok h3{color:var(--ok)}
+.box.bad{background:var(--bad-soft);border-color:var(--bad-b)}.box.bad h3{color:var(--bad)}
+.box.warn{background:var(--warn-soft);border-color:var(--warn-b)}.box.warn h3{color:var(--warn)}
+.box ul{margin:0;padding-inline-start:20px;display:grid;gap:4px}
+.box .k{font-weight:700}
+.hint{background:var(--card);border-radius:10px;padding:10px 14px;border:1px dashed var(--line2)}
+.en{font-weight:700}
+.sum{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 28px;align-items:center}
+.big{font:800 clamp(56px,10vw,88px)/1 var(--fh);color:var(--accent)}
+.big small{font-size:.4em;color:var(--faint)}
+.sumlist{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+.sumlist li{background:var(--sub);border-radius:var(--r);padding:12px 16px;display:grid;gap:4px}
+.hist h2{font-size:20px;margin-bottom:12px}
+.hrow{display:grid;grid-template-columns:52px 44px minmax(0,1fr) minmax(70px,160px) 40px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.hrow:last-child{border-bottom:0}
+.hrow .d{color:var(--faint);font-size:14px}
+.hrow .l{font:800 14px/1 var(--fh);color:var(--brand)}
+.hrow .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hbar{height:8px;background:var(--inset);border-radius:999px;overflow:hidden}
+.hbar span{display:block;height:100%;background:var(--accent)}
+.hrow .s{font-weight:700;text-align:end}
+.empty{color:var(--muted)}
+.foot{font-size:13px;color:var(--faint);text-align:center;padding-bottom:28px}
+@media(max-width:560px){.hrow{grid-template-columns:44px 36px minmax(0,1fr) 40px}.hbar{display:none}.msg{max-width:94%}.sum{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}.bar span{transition:none}}
+</style>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap head">
+    <div>
+      <h1>Luyện dịch Việt → Anh</h1>
+      <p class="sub">Dịch từng câu trong hội thoại. Claude chấm theo ý nghĩa nên nhiều cách nói đều được tính đúng; sai thì có gợi ý, sai 3 lần thì xem đáp án.</p>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap">
+    <p id="notice" class="notice" hidden></p>
+
+    <section id="setup" class="card" hidden>
+      <h2 class="lbl">Chọn level</h2>
+      <div class="levels" id="levels"></div>
+      <p class="lvdesc" id="lvdesc"></p>
+      <h2 class="lbl">Chủ đề</h2>
+      <div class="chips" id="topics"></div>
+      <div class="custom">
+        <label for="topicCustom">Hoặc tự nhập chủ đề</label>
+        <input type="text" id="topicCustom" placeholder="Ví dụ: Đặt lịch hẹn cắt tóc" autocomplete="off">
+      </div>
+      <div class="row">
+        <label for="len">Số câu</label>
+        <select id="len"><option value="6">6 câu</option><option value="8">8 câu</option><option value="10">10 câu</option></select>
+        <button id="gen" class="btn primary" type="button">Tạo hội thoại</button>
+        <button id="resume" class="btn ghost" type="button" hidden>Quay lại bài đang làm</button>
+      </div>
+      <div id="genStatus" class="status" aria-live="polite"></div>
+    </section>
+
+    <section id="practice" class="card" hidden>
+      <div class="ph">
+        <div>
+          <p class="meta" id="pMeta"></p>
+          <h2 id="pTitle"></h2>
+          <p class="ctx" id="pCtx"></p>
+        </div>
+        <button id="newBtn" class="btn ghost" type="button">Bài mới</button>
+      </div>
+      <div class="bar"><span id="barFill"></span></div>
+      <p class="barlbl" id="barLbl"></p>
+      <ol class="thread" id="thread"></ol>
+      <div class="composer" id="composer">
+        <p class="lbl" id="curLbl">Dịch câu này sang tiếng Anh</p>
+        <textarea id="answer" rows="2" placeholder="Gõ bản dịch tiếng Anh… (Enter để kiểm tra, Shift+Enter để xuống dòng)" autocomplete="off" spellcheck="false"></textarea>
+        <div class="row">
+          <button id="check" class="btn primary" type="button">Kiểm tra</button>
+          <button id="reveal" class="btn ghost" type="button" hidden>Xem đáp án</button>
+          <button id="skip" class="btn ghost" type="button">Bỏ qua</button>
+          <button id="next" class="btn primary" type="button" hidden>Câu tiếp theo →</button>
+          <span class="tries" id="tries"></span>
+        </div>
+        <div id="checkStatus" class="status" aria-live="polite"></div>
+        <div class="fb" id="fb" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="summary" class="card" hidden></section>
+
+    <section id="history" class="card hist" hidden></section>
+  </div>
+</main>
+<p class="foot">Mỗi lần tạo bài hoặc chấm câu dùng hạn mức gói Claude của bạn. Câu gõ trùng hẳn với đáp án mẫu được chấm ngay, không tốn lượt.</p>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const LEVELS = [
+  {id:'A1', name:'Mới bắt đầu', vi:'Câu rất ngắn, từ quen thuộc, thì hiện tại đơn.',
+   spec:'very short lines (4-8 English words), present simple, be/have/can, the most common 500 words, simple questions and answers'},
+  {id:'A2', name:'Sơ cấp', vi:'Câu ngắn, quá khứ đơn, dự định, việc hằng ngày.',
+   spec:'short lines (6-12 words), past simple, going to, would like, can/could requests, common everyday vocabulary'},
+  {id:'B1', name:'Trung cấp', vi:'Câu ghép, hiện tại hoàn thành, so sánh, kể trải nghiệm.',
+   spec:'lines of 10-16 words, present perfect, comparatives, modal advice (should, have to), linking words (because, although, so), everyday and basic workplace vocabulary'},
+  {id:'B2', name:'Trên trung cấp', vi:'Bị động, câu điều kiện, mệnh đề quan hệ — gần TOEIC 600–800.',
+   spec:'lines of 12-22 words, passive voice, conditionals type 1-2, relative clauses, reported speech, gerund/infinitive patterns, TOEIC-style business vocabulary and collocations'},
+  {id:'C1', name:'Cao cấp', vi:'Thành ngữ, cụm động từ, giọng trang trọng hoặc thân mật.',
+   spec:'lines of 15-28 words, phrasal verbs and idioms, conditional type 3 and mixed, nuanced modals, clear register differences (formal vs casual)'},
+  {id:'C2', name:'Thành thạo', vi:'Sắc thái tinh tế, cách nói tự nhiên như người bản xứ.',
+   spec:'native-like nuance, idiomatic and figurative expressions, subtle tone (polite refusal, irony, understatement), complex sentences that still sound spoken'}
+];
+const TOPICS = ['Ngẫu nhiên','Khách sạn','Nhà hàng','Sân bay','Mua sắm','Công sở','Họp nhóm','Phỏng vấn xin việc','Gọi điện thoại','Hỏi đường','Khám bệnh','Chăm sóc khách hàng','Bạn bè cuối tuần'];
+const PTS = [100, 80, 60];
+const MAX = 3;
+
+let st = {level:'B1', topic:'Ngẫu nhiên', custom:'', len:8, session:null, history:[], view:'setup'};
+let samplePromise = null, db = null, dbReady = false, uid = null;
+let busy = null;
+
+/* ---------- helpers ---------- */
+const norm = s => String(s||'').toLowerCase().replace(/[’‘`]/g,"'").replace(/[^a-z0-9' ]+/g,' ').replace(/\s+/g,' ').trim();
+const lvOf = id => LEVELS.find(l => l.id === id) || LEVELS[2];
+const today = t => { const d = new Date(t); return d.getDate() + '/' + (d.getMonth()+1); };
+const canSpeak = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance === 'function';
+const sayBtn = t => canSpeak ? `<button class="say" type="button" data-say="${esc(t)}">Nghe</button>` : '';
+const uniq = arr => { const seen = new Set(); return arr.filter(x => { const k = norm(x); if (!x || seen.has(k)) return false; seen.add(k); return true; }); };
+
+function errText(e){
+  switch (e?.code) {
+    case 'not_granted': return 'Bạn chưa cho phép trang dùng Claude. Tải lại trang và bấm Cho phép khi được hỏi.';
+    case 'rate_limited': return e.reason === 'usage_limit' ? 'Gói Claude của bạn đã hết hạn mức tạm thời. Chờ hạn mức hồi lại rồi thử lại.' : 'Đang gửi quá nhiều yêu cầu. Đợi một lát rồi thử lại.';
+    case 'session_expired': return 'Phiên đăng nhập claude.ai đã hết hạn. Đăng nhập lại rồi thử lại.';
+    case 'sampling_disabled': case 'capability_disabled': case 'not_declared': return 'Tài khoản này không dùng được Claude trong trang này.';
+    case 'refused': return 'Claude không làm yêu cầu này. Thử chủ đề hoặc câu khác.';
+    case 'invalid_json': case 'empty_completion': return 'Claude trả lời không đúng định dạng. Bấm thử lại.';
+    case 'bad_shape': return 'Bài Claude tạo ra bị thiếu nội dung. Bấm thử lại.';
+    default: return 'Không kết nối được Claude. Bấm thử lại.';
+  }
+}
+
+async function getSample(statusEl){
+  const s = samplePromise ? await samplePromise : null;
+  if (!s) { setStatus(statusEl, 'Không gọi được Claude ở đây. Hãy mở trang này trên claude.ai khi đã đăng nhập.', true); }
+  return s;
+}
+
+function setStatus(el, msg, err){ el.className = 'status' + (err ? ' err' : ''); el.textContent = msg || ''; }
+
+function startBusy(el, label){
+  stopBusy();
+  const ctl = new AbortController();
+  const t0 = Date.now();
+  el.className = 'status';
+  el.innerHTML = `<span class="spin"></span><span class="bt"></span><button class="btn ghost" type="button">Dừng</button>`;
+  const bt = el.querySelector('.bt');
+  const tick = () => { bt.textContent = label + '… ' + Math.round((Date.now()-t0)/1000) + ' giây'; };
+  tick();
+  el.querySelector('button').onclick = () => ctl.abort();
+  busy = {ctl, el, timer: setInterval(tick, 1000)};
+  syncButtons();
+  return ctl;
+}
+function stopBusy(){
+  if (!busy) return;
+  clearInterval(busy.timer);
+  busy.el.innerHTML = '';
+  busy = null;
+  syncButtons();
+}
+
+/* ---------- storage ---------- */
+const base = () => 'data/users/' + uid;
+const wq = {};
+function put(path, obj){
+  if (!db || !dbReady) return;
+  const clean = JSON.parse(JSON.stringify(obj));
+  wq[path] = (wq[path] || Promise.resolve()).then(() => db.doc(path).set(clean)).catch(e => console.warn('save failed', path, e));
+}
+let curTimer = null;
+function saveLocal(){
+  try { localStorage.setItem('ld.state', JSON.stringify({level:st.level, topic:st.topic, custom:st.custom, len:st.len, session:st.session, history:st.history.slice(0,30)})); } catch {}
+}
+function saveCurrent(){
+  saveLocal();
+  clearTimeout(curTimer);
+  curTimer = setTimeout(() => put(base() + '/current', {session: st.session}), 400);
+}
+function saveSettings(){
+  saveLocal();
+  put(base() + '/settings', {level: st.level, topic: st.topic, len: st.len});
+}
+
+async function loadDb(){
+  const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 10000));
+  const col = db.collection(base() + '/lists/history');
+  const hist = (async () => {
+    let snap;
+    try { snap = await col.orderBy('at', 'desc').limit(30).get(); } catch { snap = await col.get(); }
+    return snap.docs.map(d => JSON.parse(JSON.stringify(d.data())));
+  })();
+  const [setSnap, curSnap, h] = await Promise.race([Promise.all([db.doc(base() + '/settings').get(), db.doc(base() + '/current').get(), hist]), timeout]);
+  dbReady = true;
+  if (setSnap.exists) {
+    const v = setSnap.data();
+    if (v.level) st.level = v.level;
+    if (v.topic) st.topic = v.topic;
+    if (v.len) st.len = v.len;
+  }
+  if (curSnap.exists) {
+    const c = curSnap.data().session;
+    if (c && (!st.session || (c.updatedAt || 0) > (st.session.updatedAt || 0))) {
+      st.session = JSON.parse(JSON.stringify(c));
+      if (st.view === 'setup' && !st.session.done) st.view = 'practice';
+    }
+  }
+  const byId = new Map();
+  for (const x of [...h, ...st.history]) if (x && x.id && !byId.has(x.id)) byId.set(x.id, x);
+  st.history = [...byId.values()].sort((a, b) => b.at - a.at).slice(0, 30);
+  saveLocal();
+  renderAll();
+}
+
+async function init(){
+  const C = window.claude;
+  if (!C?.use) { showNotice('Mở trang này trên claude.ai (đã đăng nhập) để Claude tạo bài và chấm câu.'); return; }
+  samplePromise = C.use('sample');
+  samplePromise.then(s => { if (!s) showNotice('Không gọi được Claude ở chế độ xem này. Hãy mở trang trên claude.ai khi đã đăng nhập.'); });
+  try {
+    const [u, d] = await Promise.all([C.use('user'), C.use('db')]);
+    if (u && d) {
+      uid = await u.id();
+      if (uid) { db = d; await loadDb(); }
+    }
+  } catch (e) { console.warn('db unavailable', e); }
+}
+function showNotice(msg){ const n = $('notice'); n.textContent = msg; n.hidden = !msg; }
+
+/* ---------- prompts ---------- */
+function genPrompt(lv, topic, n){
+  const recent = st.history.slice(0, 8).map(h => h.title).filter(Boolean);
+  return `Create a short realistic two-person conversation for a Vietnamese learner of English to translate from Vietnamese into English, one line at a time.
+
+Learner level: ${lv.id} (CEFR) — ${lv.spec}.
+Topic: ${topic === 'Ngẫu nhiên' ? 'choose any everyday or workplace situation that is useful for TOEIC' : topic}.
+Number of lines: exactly ${n}, alternating speaker A and speaker B, starting with A.
+${recent.length ? 'Pick a different situation from these recent ones: ' + recent.join('; ') + '.' : ''}
+
+Requirements:
+- Vietnamese lines must sound like natural spoken Vietnamese a real person would say (not translated from English), with pronouns (anh/chị/em/bạn/tôi...) that fit the relationship.
+- Each line is one or two sentences whose English translation matches the level above.
+- Each line should practise one useful structure or collocation for this level. Describe it in "focus" in Vietnamese, at most 8 words (e.g. "Thì hiện tại hoàn thành", "Cụm 'book a room'").
+- "en": two natural English translations that differ in wording or structure, both correct for the context.
+
+Reply with only JSON in this shape:
+{"title":"Vietnamese title, at most 6 words","context":"one Vietnamese sentence describing the situation and who is speaking","speakers":{"A":"short Vietnamese role, e.g. Lễ tân","B":"short Vietnamese role, e.g. Khách"},"lines":[{"s":"A","vi":"...","en":["...","..."],"focus":"..."}]}`;
+}
+
+function gradePrompt(sess, i, answer){
+  const lv = lvOf(sess.level);
+  const line = sess.lines[i];
+  const r = sess.results[i];
+  const attempt = r.attempts.length + 1;
+  const prev = sess.lines.slice(Math.max(0, i - 4), i).map(l => `${sess.speakers[l.s] || l.s}: ${l.vi}  (≈ ${l.en[0]})`).join('\n');
+  const tries = r.attempts.map((a, k) => `${k + 1}. "${a.text}" → judged wrong`).join('\n');
+  return `You are a friendly English teacher grading a Vietnamese learner's translation from Vietnamese into English.
+
+Learner level: ${lv.id} (CEFR).
+Situation: ${sess.context}
+${prev ? 'Earlier lines of the conversation:\n' + prev + '\n' : ''}
+Line to translate (spoken by ${sess.speakers[line.s] || line.s}):
+"${line.vi}"
+
+Reference translations — examples only, NOT the only correct answers:
+${line.en.map(e => '- ' + e).join('\n')}
+${tries ? '\nThe learner\'s earlier attempts on this line:\n' + tries + '\n' : ''}
+The learner's answer now (attempt ${attempt} of ${MAX}):
+"${answer}"
+
+How to grade:
+- Judge meaning and grammar, not similarity to the references. Any natural English that fully conveys the Vietnamese meaning in this context with correct grammar is "correct", even with completely different words or structure.
+- "acceptable": the full meaning is there and understandable, but there is a small slip (one article, preposition or spelling mistake) or it sounds unnatural or in the wrong register for this situation.
+- "wrong": meaning missing, added or changed; a tense or grammar error a teacher would mark; or not English.
+- Ignore capital letters, final punctuation, contractions versus full forms, and British versus American spelling.
+- Match expectations to the level: at A1-A2 do not demand idioms; at C1-C2 expect natural register.
+
+Write every explanation in Vietnamese, short and encouraging; quote English words in 'single quotes'.
+If the verdict is "wrong":
+- "issues": each problem — what is wrong and why — WITHOUT writing the corrected sentence.
+- "hint": ${attempt === 1 ? 'a gentle hint about the problem area (tense, a missing idea, word choice), without giving the answer words.' : attempt === 2 ? 'a stronger hint: give the key word(s) or a sentence frame with blanks, e.g. "I\'d like to ___ a room for ___".' : 'an empty string.'}
+If the verdict is "correct" or "acceptable": "issues" lists only the small slips or unnatural parts (empty for correct), "hint" is empty, "praise" is one short sentence.
+Always fill "corrected" (the learner's own sentence with the smallest fixes that make it correct and natural) and "better" (1-2 natural ways a native speaker would say it). The learner sees these only after passing or giving up.
+
+Reply with only JSON:
+{"verdict":"correct|acceptable|wrong","issues":[{"type":"grammar|vocab|meaning|spelling|naturalness","text":"..."}],"hint":"...","praise":"...","corrected":"...","better":["..."]}`;
+}
+
+/* ---------- actions ---------- */
+function toSession(d, lv, topic){
+  const lines = Array.isArray(d?.lines) ? d.lines.map(l => ({
+    s: l?.s === 'B' ? 'B' : 'A',
+    vi: String(l?.vi || '').trim(),
+    en: (Array.isArray(l?.en) ? l.en : [l?.en]).map(x => String(x || '').trim()).filter(Boolean).slice(0, 3),
+    focus: String(l?.focus || '').trim()
+  })).filter(l => l.vi && l.en.length) : [];
+  if (lines.length < 2) throw {code: 'bad_shape'};
+  return {
+    id: 's' + Date.now(),
+    level: lv.id, topic,
+    title: String(d.title || topic).trim(),
+    context: String(d.context || '').trim(),
+    speakers: {A: String(d.speakers?.A || 'A').trim(), B: String(d.speakers?.B || 'B').trim()},
+    lines,
+    results: lines.map(() => ({status: 'pending', attempts: [], score: 0})),
+    idx: 0, done: false, startedAt: Date.now(), updatedAt: Date.now()
+  };
+}
+
+async function generate(){
+  if (busy) return;
+  const el = $('genStatus');
+  const s = await getSample(el);
+  if (!s) return;
+  const lv = lvOf(st.level);
+  const topic = st.custom.trim() || st.topic;
+  const ctl = startBusy(el, 'Claude đang soạn hội thoại ' + lv.id);
+  try {
+    const data = await s.json(genPrompt(lv, topic, st.len), {signal: ctl.signal, cache: false});
+    st.session = toSession(data, lv, topic);
+    st.view = 'practice';
+    stopBusy();
+    $('answer').value = '';
+    saveCurrent();
+    renderAll();
+    $('answer').focus();
+  } catch (e) {
+    stopBusy();
+    if (e?.code !== 'cancelled') setStatus(el, errText(e), true);
+  }
+}
+
+function resolveLine(r, status){
+  const n = r.attempts.length;
+  r.status = status;
+  r.score = status === 'correct' ? PTS[n - 1] : status === 'acceptable' ? PTS[n - 1] - 10 : 0;
+}
+
+async function check(){
+  const sess = st.session;
+  if (!sess || busy) return;
+  const i = sess.idx, line = sess.lines[i], r = sess.results[i];
+  if (r.status !== 'pending') return;
+  const ans = $('answer').value.trim();
+  if (!ans) { $('answer').focus(); return; }
+  const el = $('checkStatus');
+  setStatus(el, '');
+  if (line.en.some(e => norm(e) === norm(ans))) {
+    r.attempts.push({text: ans, verdict: 'correct', fb: {verdict: 'correct', issues: [], hint: '', praise: 'Chính xác, trùng với đáp án mẫu.', corrected: ans, better: line.en}});
+    resolveLine(r, 'correct');
+    return afterGrade();
+  }
+  const s = await getSample(el);
+  if (!s) return;
+  const ctl = startBusy(el, 'Claude đang chấm');
+  try {
+    const g = await s.json(gradePrompt(sess, i, ans), {signal: ctl.signal, cache: false});
+    stopBusy();
+    const verdict = ['correct', 'acceptable', 'wrong'].includes(g?.verdict) ? g.verdict : null;
+    if (!verdict) throw {code: 'invalid_json'};
+    const fb = {
+      verdict,
+      issues: (Array.isArray(g.issues) ? g.issues : []).map(x => ({type: String(x?.type || ''), text: String(x?.text ?? x ?? '')})).filter(x => x.text),
+      hint: String(g.hint || ''), praise: String(g.praise || ''),
+      corrected: String(g.corrected || ''),
+      better: (Array.isArray(g.better) ? g.better : []).map(String).filter(Boolean)
+    };
+    r.attempts.push({text: ans, verdict, fb});
+    if (verdict !== 'wrong') resolveLine(r, verdict);
+    else if (r.attempts.length >= MAX) resolveLine(r, 'revealed');
+    afterGrade();
+  } catch (e) {
+    stopBusy();
+    if (e?.code !== 'cancelled') setStatus(el, errText(e), true);
+  }
+}
+
+function afterGrade(){
+  st.session.updatedAt = Date.now();
+  saveCurrent();
+  renderPractice();
+  const r = st.session.results[st.session.idx];
+  if (r.status === 'pending') { const a = $('answer'); a.focus(); a.select(); }
+  else $('next').focus();
+}
+
+function giveUp(status){
+  const sess = st.session;
+  if (!sess || busy) return;
+  const r = sess.results[sess.idx];
+  if (r.status !== 'pending') return;
+  resolveLine(r, status);
+  afterGrade();
+}
+
+function next(){
+  const sess = st.session;
+  if (!sess || busy) return;
+  if (sess.results[sess.idx].status === 'pending') return;
+  $('answer').value = '';
+  setStatus($('checkStatus'), '');
+  if (sess.idx < sess.lines.length - 1) {
+    sess.idx++;
+    sess.updatedAt = Date.now();
+    saveCurrent();
+    renderPractice();
+    $('answer').focus();
+    $('composer').scrollIntoView({block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  } else finishSession();
+}
+
+function finishSession(){
+  const sess = st.session;
+  sess.done = true;
+  sess.score = Math.round(sess.results.reduce((a, r) => a + r.score, 0) / sess.results.length);
+  sess.updatedAt = Date.now();
+  const entry = {
+    id: sess.id, at: Date.now(), level: sess.level, topic: sess.topic, title: sess.title, score: sess.score,
+    n: sess.lines.length,
+    first: sess.results.filter(r => r.status === 'correct' && r.attempts.length === 1).length
+  };
+  st.history = [entry, ...st.history.filter(h => h.id !== entry.id)].slice(0, 30);
+  put(base() + '/lists/history/' + entry.id, entry);
+  saveCurrent();
+  renderAll();
+  $('summary').scrollIntoView({block: 'start'});
+}
+
+function retry(){
+  const sess = st.session;
+  sess.id = 's' + Date.now();
+  sess.results = sess.lines.map(() => ({status: 'pending', attempts: [], score: 0}));
+  sess.idx = 0; sess.done = false; sess.score = 0; sess.updatedAt = Date.now();
+  st.view = 'practice';
+  $('answer').value = '';
+  saveCurrent();
+  renderAll();
+  $('answer').focus();
+}
+
+/* ---------- render ---------- */
+function renderStats(){
+  const h = st.history;
+  const last = h.slice(0, 10);
+  const avg = last.length ? Math.round(last.reduce((a, x) => a + (x.score || 0), 0) / last.length) : 0;
+  const lines = h.reduce((a, x) => a + (x.n || 0), 0);
+  $('stats').innerHTML = [
+    [st.level, 'level đang chọn'],
+    [h.length, 'bài đã làm'],
+    [last.length ? avg : '–', 'điểm TB 10 bài gần nhất'],
+    [lines, 'câu đã dịch']
+  ].map(([b, s]) => `<div class="stat"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+}
+
+function renderSetup(){
+  $('levels').innerHTML = LEVELS.map(l => `<button type="button" class="lv" data-lv="${l.id}" aria-pressed="${l.id === st.level}"><b>${l.id}</b><span>${esc(l.name)}</span></button>`).join('');
+  $('lvdesc').textContent = lvOf(st.level).vi;
+  const custom = st.custom.trim();
+  $('topics').innerHTML = TOPICS.map(t => `<button type="button" class="chip" data-topic="${esc(t)}" aria-pressed="${!custom && t === st.topic}">${esc(t)}</button>`).join('');
+  if (document.activeElement !== $('topicCustom')) $('topicCustom').value = st.custom;
+  $('len').value = String(st.len);
+  $('resume').hidden = !(st.session && !st.session.done);
+}
+
+function verdictTag(r){
+  if (r.status === 'correct') return `<span class="tag ok">${r.attempts.length === 1 ? 'Đúng ngay' : 'Đúng'}</span>`;
+  if (r.status === 'acceptable') return `<span class="tag meh">Tạm được</span>`;
+  if (r.status === 'revealed') return `<span class="tag bad">Xem đáp án</span>`;
+  if (r.status === 'skipped') return `<span class="tag bad">Bỏ qua</span>`;
+  return '';
+}
+
+function renderThread(){
+  const sess = st.session;
+  const items = [];
+  for (let j = 0; j <= sess.idx && j < sess.lines.length; j++) {
+    const l = sess.lines[j], r = sess.results[j];
+    const cur = j === sess.idx && r.status === 'pending';
+    const last = r.attempts[r.attempts.length - 1];
+    let extra = '';
+    if (r.status !== 'pending') {
+      const mine = last ? `<p class="mine">${verdictTag(r)}<span>${esc(last.text)}</span></p>` : `<p class="mine">${verdictTag(r)}</p>`;
+      const show = (r.status === 'correct' || r.status === 'acceptable') ? (last.fb.corrected || last.text) : l.en[0];
+      extra = mine + `<p class="ref"><em>→</em><span class="en">${esc(show)}</span>${sayBtn(show)}</p>` + (l.focus ? `<p class="focus">Điểm luyện: ${esc(l.focus)}</p>` : '');
+    }
+    items.push(`<li class="msg s-${l.s}${cur ? ' cur' : ''}"><span class="who">${esc(sess.speakers[l.s] || l.s)}</span><div class="bubble"><p class="vi">${esc(l.vi)}</p>${extra}</div></li>`);
+  }
+  $('thread').innerHTML = items.join('');
+}
+
+function listEn(arr){
+  return `<ul>${arr.map(t => `<li><span class="en">${esc(t)}</span> ${sayBtn(t)}</li>`).join('')}</ul>`;
+}
+function issuesHtml(issues){
+  return issues.length ? `<ul>${issues.map(x => `<li>${esc(x.text)}</li>`).join('')}</ul>` : '';
+}
+
+function renderFeedback(){
+  const sess = st.session, i = sess.idx, l = sess.lines[i], r = sess.results[i];
+  const last = r.attempts[r.attempts.length - 1];
+  let html = '';
+  if (r.status === 'pending' && last) {
+    html = `<div class="box bad"><h3>Chưa đúng — lần ${r.attempts.length}/${MAX}</h3>${issuesHtml(last.fb.issues)}${last.fb.hint ? `<p class="hint"><span class="k">Gợi ý:</span> ${esc(last.fb.hint)}</p>` : ''}<p>Sửa câu ở ô trên rồi bấm Kiểm tra lần nữa.</p></div>`;
+  } else if (r.status === 'correct' || r.status === 'acceptable') {
+    const fb = last.fb;
+    const fixed = fb.corrected && norm(fb.corrected) !== norm(last.text) ? `<p><span class="k">Câu của bạn sau khi sửa:</span> <span class="en">${esc(fb.corrected)}</span> ${sayBtn(fb.corrected)}</p>` : '';
+    const alts = uniq([...fb.better, ...l.en]).filter(t => norm(t) !== norm(last.text) && norm(t) !== norm(fb.corrected));
+    html = `<div class="box ${r.status === 'correct' ? 'ok' : 'warn'}"><h3>${r.status === 'correct' ? 'Đúng rồi' : 'Được, nhưng chưa thật chuẩn'} · +${r.score} điểm</h3>${fb.praise ? `<p>${esc(fb.praise)}</p>` : ''}${issuesHtml(fb.issues)}${fixed}${alts.length ? `<p class="k">Cách nói khác:</p>${listEn(alts.slice(0, 3))}` : ''}</div>`;
+  } else if (r.status === 'revealed' || r.status === 'skipped') {
+    const fb = last?.fb;
+    const fixed = fb?.corrected ? `<p><span class="k">Câu của bạn sau khi sửa:</span> <span class="en">${esc(fb.corrected)}</span> ${sayBtn(fb.corrected)}</p>` : '';
+    html = `<div class="box warn"><h3>Đáp án tham khảo</h3>${listEn(uniq([...l.en, ...(fb?.better || [])]).slice(0, 4))}${fixed}${fb ? issuesHtml(fb.issues) : ''}${l.focus ? `<p class="focus">Điểm luyện: ${esc(l.focus)}</p>` : ''}</div>`;
+  }
+  $('fb').innerHTML = html;
+}
+
+function syncButtons(){
+  const sess = st.session;
+  $('gen').disabled = !!busy;
+  if (!sess || sess.done) return;
+  const r = sess.results[sess.idx];
+  const pending = r.status === 'pending';
+  $('answer').disabled = !pending || !!busy;
+  $('check').hidden = !pending; $('check').disabled = !!busy;
+  $('skip').hidden = !pending || r.attempts.length > 0; $('skip').disabled = !!busy;
+  $('reveal').hidden = !pending || r.attempts.length === 0; $('reveal').disabled = !!busy;
+  $('next').hidden = pending;
+  $('next').textContent = sess.idx < sess.lines.length - 1 ? 'Câu tiếp theo →' : 'Xem kết quả →';
+  $('newBtn').disabled = !!busy;
+  $('tries').textContent = pending ? `Lần thử ${r.attempts.length + 1}/${MAX}` : '';
+}
+
+function renderPractice(){
+  const sess = st.session;
+  const lv = lvOf(sess.level);
+  $('pMeta').textContent = `${lv.id} · ${lv.name} · ${sess.topic}`;
+  $('pTitle').textContent = sess.title;
+  $('pCtx').textContent = sess.context;
+  const doneN = sess.results.filter(r => r.status !== 'pending').length;
+  $('barFill').style.width = (doneN / sess.lines.length * 100) + '%';
+  $('barLbl').textContent = `Câu ${Math.min(sess.idx + 1, sess.lines.length)}/${sess.lines.length} · ${sess.results.reduce((a, r) => a + r.score, 0)} điểm`;
+  const l = sess.lines[sess.idx];
+  $('curLbl').textContent = `Dịch câu của ${sess.speakers[l.s] || l.s} sang tiếng Anh`;
+  renderThread();
+  renderFeedback();
+  syncButtons();
+}
+
+function renderSummary(){
+  const sess = st.session;
+  const lv = lvOf(sess.level);
+  const li = LEVELS.indexOf(lv);
+  const first = sess.results.filter(r => r.status === 'correct' && r.attempts.length === 1).length;
+  const passed = sess.results.filter(r => r.status === 'correct' || r.status === 'acceptable').length;
+  let advice = 'Làm thêm vài bài ở level này cho chắc tay.', suggest = null;
+  if (sess.score >= 85 && li < LEVELS.length - 1) { suggest = LEVELS[li + 1]; advice = `Rất tốt! Bạn có thể thử lên ${suggest.id}.`; }
+  else if (sess.score < 45 && li > 0) { suggest = LEVELS[li - 1]; advice = `Bài này hơi khó. Thử ${suggest.id} để củng cố trước nhé.`; }
+  $('summary').innerHTML = `
+    <div class="sum">
+      <p class="big">${sess.score}<small>/100</small></p>
+      <div>
+        <p class="meta">${esc(lv.id)} · ${esc(sess.topic)}</p>
+        <h2 style="font-size:clamp(22px,3vw,30px);margin-top:4px">${esc(sess.title)}</h2>
+        <p style="margin-top:8px">${passed}/${sess.lines.length} câu qua · ${first} câu đúng ngay lần đầu. ${esc(advice)}</p>
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn primary" type="button" data-act="again-level">Bài mới ${esc(lv.id)}</button>
+      ${suggest ? `<button class="btn ghost" type="button" data-act="level" data-lv="${suggest.id}">Bài mới ${suggest.id}</button>` : ''}
+      <button class="btn ghost" type="button" data-act="retry">Làm lại bài này</button>
+      <button class="btn ghost" type="button" data-act="setup">Đổi chủ đề</button>
+    </div>
+    <ol class="sumlist">${sess.lines.map((l, j) => {
+      const r = sess.results[j], last = r.attempts[r.attempts.length - 1];
+      return `<li><p class="vi">${esc(l.vi)}</p><p class="mine">${verdictTag(r)}<span>${last ? esc(last.text) : '—'}</span></p><p class="ref"><em>→</em><span class="en">${esc(l.en[0])}</span>${sayBtn(l.en[0])}</p></li>`;
+    }).join('')}</ol>`;
+}
+
+function renderHistory(){
+  const h = st.history.slice(0, 10);
+  $('history').hidden = !h.length;
+  if (!h.length) return;
+  $('history').innerHTML = `<h2>Bài đã làm</h2>` + h.map(x => `
+    <div class="hrow"><span class="d">${esc(today(x.at))}</span><span class="l">${esc(x.level)}</span><span class="t" title="${esc(x.title)}">${esc(x.title)}</span><span class="hbar"><span style="width:${Math.max(0, Math.min(100, +x.score || 0))}%"></span></span><span class="s">${esc(x.score)}</span></div>`).join('');
+}
+
+function renderAll(){
+  renderStats();
+  renderSetup();
+  const sess = st.session;
+  const showPractice = st.view === 'practice' && sess && !sess.done;
+  const showSummary = st.view === 'practice' && sess && sess.done;
+  $('setup').hidden = showPractice || showSummary;
+  $('practice').hidden = !showPractice;
+  $('summary').hidden = !showSummary;
+  if (showPractice) renderPractice();
+  if (showSummary) renderSummary();
+  renderHistory();
+  syncButtons();
+}
+
+/* ---------- events ---------- */
+$('levels').addEventListener('click', e => {
+  const b = e.target.closest('[data-lv]'); if (!b) return;
+  st.level = b.dataset.lv; saveSettings(); renderSetup(); renderStats();
+  $('levels').querySelector(`[data-lv="${st.level}"]`)?.focus();
+});
+$('topics').addEventListener('click', e => {
+  const b = e.target.closest('[data-topic]'); if (!b) return;
+  st.topic = b.dataset.topic; st.custom = ''; $('topicCustom').value = ''; saveSettings(); renderSetup();
+  $('topics').querySelector(`[data-topic="${CSS.escape(st.topic)}"]`)?.focus();
+});
+$('topicCustom').addEventListener('input', e => { st.custom = e.target.value; saveLocal(); $('topics').querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(!st.custom.trim() && c.dataset.topic === st.topic))); });
+$('topicCustom').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); generate(); } });
+$('len').addEventListener('change', e => { st.len = +e.target.value || 8; saveSettings(); });
+$('gen').addEventListener('click', generate);
+$('resume').addEventListener('click', () => { st.view = 'practice'; renderAll(); $('answer').focus(); });
+$('newBtn').addEventListener('click', () => { st.view = 'setup'; renderAll(); $('setup').scrollIntoView({block: 'start'}); });
+$('check').addEventListener('click', check);
+$('reveal').addEventListener('click', () => giveUp('revealed'));
+$('skip').addEventListener('click', () => giveUp('skipped'));
+$('next').addEventListener('click', next);
+$('answer').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); check(); }
+});
+$('summary').addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const act = b.dataset.act;
+  if (act === 'retry') return retry();
+  if (act === 'setup') { st.view = 'setup'; renderAll(); return; }
+  if (act === 'level') { st.level = b.dataset.lv; saveSettings(); }
+  st.view = 'setup'; renderAll();
+  generate();
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-say]'); if (!b || !canSpeak) return;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(b.dataset.say);
+    u.lang = 'en-US'; u.rate = 0.95;
+    speechSynthesis.speak(u);
+  } catch {}
+});
+
+/* ---------- boot ---------- */
+function boot(data){
+  let loaded = data && data.st;
+  if (!loaded) { try { loaded = JSON.parse(localStorage.getItem('ld.state') || 'null'); } catch {} }
+  if (loaded) {
+    Object.assign(st, {level: loaded.level || st.level, topic: loaded.topic || st.topic, custom: loaded.custom || '', len: loaded.len || st.len, session: loaded.session || null, history: Array.isArray(loaded.history) ? loaded.history : []});
+    st.view = loaded.view || (st.session && !st.session.done ? 'practice' : 'setup');
+  }
+  renderAll();
+  if (data?.draft && !$('answer').disabled) $('answer').value = data.draft;
+  init();
+}
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => ({st, draft: $('answer').value}));
+if (hot?.ready) hot.ready(boot); else boot(hot?.data ?? null);
+}
+</script>
+</body>
+</html>

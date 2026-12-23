@@ -58,3 +58,27 @@
 .steps li {
   transition: color var(--dur) var(--ease);
 }
+
+.translate-card {
+  display: block;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  color: inherit;
+  transition: box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+
+.translate-card:hover {
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+.translate-card h2 {
+  margin: var(--sp-1) 0 0;
+  font-size: var(--fs-xl);
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .translate-card:hover { transform: none; }
+}

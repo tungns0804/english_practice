@@ -5,6 +5,20 @@
       <p class="muted">{{ t('daily.listLead') }}</p>
     </header>
 
+    <!-- Trang luyện dịch nằm trên claude.ai (artifact) để dùng gói Claude của chủ app
+         mà không cần API key. Mã nguồn: artifacts/luyen-dich/index.html. -->
+    <a class="card translate-card" [href]="translateUrl" target="_blank" rel="noopener">
+      <div class="card-body stack stack-sm">
+        <div class="row">
+          <span class="badge badge-accent">A1 → C2</span>
+          <span class="spacer"></span>
+          <span class="faint small">claude.ai ↗</span>
+        </div>
+        <h2>{{ t('daily.translateTitle') }}</h2>
+        <p class="muted small">{{ t('daily.translateLead') }}</p>
+      </div>
+    </a>
+
     <div class="day-list">
       @for (day of days; track day.id) {
         @let s = store.of(day.id);
