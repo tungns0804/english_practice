@@ -1,3 +1,10 @@
+/* Khung hẹp và nằm giữa: từ, đáp án và nút ở gần nhau, mắt không phải chạy ngang. */
+.drill {
+  width: 100%;
+  max-width: 760px;
+  margin-inline: auto;
+}
+
 .drill-h {
   margin: 0;
   font-size: var(--fs-md);
@@ -71,6 +78,79 @@
   font-size: var(--fs-lg);
 }
 
+.ipa {
+  color: var(--text-muted);
+  font-size: var(--fs-lg);
+}
+
+.row .ipa,
+.review .ipa {
+  font-size: var(--fs-md);
+}
+
+.sound {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-3);
+}
+
+/* Thẻ lật: hai mặt chồng cùng một ô lưới nên thẻ luôn cao bằng mặt cao hơn. */
+.flip {
+  perspective: 1200px;
+  cursor: pointer;
+}
+
+.flip-inner {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.3s var(--ease);
+}
+
+.flip.is-flipped .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.side {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  min-height: 230px;
+  padding: var(--sp-5);
+  border-radius: var(--radius);
+  background: var(--bg-subtle);
+  text-align: center;
+  backface-visibility: hidden;
+}
+
+.side-back {
+  background: var(--brand-soft);
+  transform: rotateY(180deg);
+}
+
+.side .meaning {
+  font-size: var(--fs-xl);
+  font-weight: 650;
+  animation: none;
+}
+
+.side-term {
+  color: var(--brand);
+  font-weight: 650;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: var(--sp-3);
+}
+
+.actions .btn {
+  flex: 0 1 11rem;
+}
+
 .options {
   display: grid;
   gap: var(--sp-2);
@@ -87,6 +167,12 @@
 
 .option:hover:not(:disabled) {
   border-color: var(--brand);
+}
+
+/* Chấm xong các nút bị khoá và mờ đi, trừ hai đáp án cần đọc. */
+.option.is-right,
+.option.is-wrong {
+  opacity: 1;
 }
 
 .option.is-right {
@@ -161,7 +247,7 @@
   }
 }
 
-/* Mỗi từ mới trượt vào: `@for`/`@if` dựng lại phần tử, nên hiệu ứng chạy lại mỗi từ. */
+/* Mỗi từ mới trượt vào: `@for` dựng lại phần tử, nên hiệu ứng chạy lại mỗi từ. */
 .drill .card {
   animation: card-in 0.28s var(--ease) backwards;
 }

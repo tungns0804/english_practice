@@ -10,6 +10,7 @@ import { LanguageStore } from '../../core/i18n/language-store';
 import type { MessageKey } from '../../core/i18n/messages';
 import { SpeakButton } from '../../shared/speak-button';
 import { DailyDrill } from './daily-drill';
+import { DailyTerms } from './daily-terms';
 import { formatDay } from './format-day';
 
 type Tab = 'listening' | 'speaking' | 'vocab' | 'drill';
@@ -24,7 +25,7 @@ const TABS: readonly { id: Tab; key: MessageKey; icon: string }[] = [
 /** Một ngày Daily Practice: Nghe, Nói, Từ mới và Luyện từ. Tab nằm trên URL (`?tab=`). */
 @Component({
   selector: 'app-daily-day',
-  imports: [RouterLink, SpeakButton, DailyDrill],
+  imports: [RouterLink, SpeakButton, DailyDrill, DailyTerms],
   templateUrl: './daily-day.html',
   styleUrl: './daily-day.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -49,6 +50,8 @@ export class DailyDayPage {
     const day = this.day();
     return day ? drillItems(day) : [];
   });
+  protected readonly phrases = computed(() => this.items().filter((i) => i.source === 'speaking'));
+  protected readonly words = computed(() => this.items().filter((i) => i.source === 'extra'));
   /** Ngày không có phần Nghe thì bỏ tab Nghe và mở thẳng tab Nói. */
   protected readonly tabs = computed(() =>
     this.day()?.listening ? TABS : TABS.filter((t) => t.id !== 'listening'),
@@ -61,8 +64,6 @@ export class DailyDayPage {
 
   /** Đáp án nghe đã mở. */
   protected readonly shown = signal<ReadonlySet<number>>(new Set());
-  protected readonly hideMeaning = signal(false);
-  protected readonly revealed = signal<ReadonlySet<string>>(new Set());
 
   protected go(tab: Tab): void {
     void this.router.navigate([], {
@@ -80,19 +81,6 @@ export class DailyDayPage {
       else next.add(index);
       return next;
     });
-  }
-
-  protected toggleHide(): void {
-    this.hideMeaning.update((v) => !v);
-    this.revealed.set(new Set());
-  }
-
-  protected isHidden(id: string): boolean {
-    return this.hideMeaning() && !this.revealed().has(id);
-  }
-
-  protected reveal(id: string): void {
-    if (this.hideMeaning()) this.revealed.update((set) => new Set(set).add(id));
   }
 
   protected setListeningDone(event: Event): void {

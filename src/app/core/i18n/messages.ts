@@ -147,6 +147,7 @@ export const MESSAGES = {
   'daily.usefulVocab': { vi: 'Useful vocab', en: 'Useful vocab' },
   'daily.extraVocab': { vi: 'Extra vocab', en: 'Extra vocab' },
   'daily.hideMeaning': { vi: 'Che nghĩa để tự kiểm tra', en: 'Hide meanings to test yourself' },
+  'daily.revealMeaning': { vi: 'Xem nghĩa', en: 'Show the meaning' },
   'daily.drill.mode': { vi: 'Cách luyện', en: 'Practice mode' },
   'daily.drill.modeCard': { vi: 'Thẻ lật', en: 'Flashcards' },
   'daily.drill.modeQuiz': { vi: 'Trắc nghiệm', en: 'Multiple choice' },

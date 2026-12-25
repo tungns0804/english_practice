@@ -14,6 +14,8 @@ export interface DailyListeningQuestion {
 /** Cụm hữu ích cho phần Nói, kèm nghĩa để luyện. */
 export interface DailyUsefulPhrase {
   readonly term: string;
+  /** Phiên âm IPA của cả cụm, giọng Mỹ, có hai dấu gạch chéo. */
+  readonly ipa: string;
   readonly meaning: string;
 }
 
@@ -22,6 +24,8 @@ type CefrLevel = 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2';
 /** Từ mới bổ sung, có cấp độ CEFR như trong bảng kế hoạch. */
 export interface DailyExtraWord {
   readonly term: string;
+  /** Phiên âm IPA giọng Mỹ, có hai dấu gạch chéo: /əˈproʊtʃ/. */
+  readonly ipa: string;
   readonly pos: string;
   /** Từ có hai từ loại khác cấp thì ghi hai cấp theo thứ tự của `pos`, vd. 'A2, B1'. */
   readonly level: CefrLevel | `${CefrLevel}, ${CefrLevel}`;
@@ -52,9 +56,12 @@ export interface DailyPractice {
 export interface DailyDrillItem {
   readonly id: string;
   readonly term: string;
+  readonly ipa: string;
   readonly meaning: string;
   readonly source: 'speaking' | 'extra';
-  readonly hint?: string;
+  /** Từ loại và cấp CEFR, chỉ từ bổ sung mới có. */
+  readonly pos?: string;
+  readonly level?: string;
 }
 
 export function drillItems(day: DailyPractice): DailyDrillItem[] {
@@ -62,15 +69,18 @@ export function drillItems(day: DailyPractice): DailyDrillItem[] {
     ...day.speaking.vocab.map((p, i) => ({
       id: `s${i}`,
       term: p.term,
+      ipa: p.ipa,
       meaning: p.meaning,
       source: 'speaking' as const,
     })),
     ...day.extraVocab.map((w, i) => ({
       id: `e${i}`,
       term: w.term,
+      ipa: w.ipa,
       meaning: w.meaning,
       source: 'extra' as const,
-      hint: `${w.pos} · ${w.level}`,
+      pos: w.pos,
+      level: w.level,
     })),
   ];
 }

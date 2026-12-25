@@ -1,4 +1,14 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  computed,
+  effect,
+  inject,
+  input,
+  signal,
+  viewChild,
+} from '@angular/core';
 
 import { DailyStore } from '../../core/daily/daily-store';
 import type { DailyDrillItem } from '../../core/daily/daily.model';
@@ -52,6 +62,18 @@ export class DailyDrill {
 
   protected readonly known = computed(() => new Set(this.store.of(this.dayId()).known));
   protected readonly current = computed(() => this.queue()[this.index()]);
+  /** Từ đang làm, bọc trong mảng để `@for` dựng lại thẻ mỗi từ: hiệu ứng vào chạy lại. */
+  protected readonly currentList = computed(() => {
+    const item = this.current();
+    return item ? [item] : [];
+  });
+
+  private readonly typeInput = viewChild<ElementRef<HTMLInputElement>>('typeInput');
+
+  constructor() {
+    // Mỗi từ là một ô nhập mới: đưa con trỏ vào luôn để gõ liền tay.
+    effect(() => this.typeInput()?.nativeElement.focus());
+  }
 
   protected readonly pools = computed(() => {
     const all = this.items();
@@ -129,7 +151,7 @@ export class DailyDrill {
   }
 
   protected flip(): void {
-    this.flipped.set(true);
+    this.flipped.update((v) => !v);
   }
 
   /** Thẻ lật: tự đánh giá rồi sang câu kế. */
@@ -164,12 +186,14 @@ export class DailyDrill {
   protected onKey(event: KeyboardEvent): void {
     if (this.phase() !== 'run' || event.ctrlKey || event.metaKey || event.altKey) return;
     const target = event.target as HTMLElement | null;
-    if (target && /^(INPUT|TEXTAREA|BUTTON|SELECT)$/.test(target.tagName)) return;
+    if (target && /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)) return;
+    // Nút đang focus tự xử lý Space/Enter; các phím khác vẫn là phím tắt.
+    if (target?.closest('button, a') && (event.key === ' ' || event.key === 'Enter')) return;
     const item = this.current();
     if (!item) return;
     const mode = this.mode();
     if (mode === 'card') {
-      if (event.key === ' ' && !this.flipped()) this.flip();
+      if (event.key === ' ') this.flip();
       else if (this.flipped() && event.key === 'ArrowRight') this.rate(true);
       else if (this.flipped() && event.key === 'ArrowLeft') this.rate(false);
       else return;

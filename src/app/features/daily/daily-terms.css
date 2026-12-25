@@ -1,0 +1,167 @@
+.heading {
+  margin: 0;
+  font-size: var(--fs-lg);
+}
+
+.count {
+  color: var(--text-muted);
+}
+
+.hide-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.terms {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: var(--sp-3);
+}
+
+/* Thứ tự đọc của một thẻ: từ -> cách đọc -> nghĩa. */
+.term {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding: var(--sp-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+  animation: rise 0.28s var(--ease) backwards;
+}
+
+.term:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.term.is-known {
+  border-color: var(--success-border);
+}
+
+.term-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.term-word {
+  color: var(--brand);
+  font-size: var(--fs-lg);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.term-sound {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.ipa {
+  color: var(--text-muted);
+}
+
+.term-tag {
+  flex-shrink: 0;
+  margin-left: auto;
+  color: var(--text-faint);
+  font-size: var(--fs-xs);
+}
+
+.term-meaning {
+  width: 100%;
+  margin: auto 0 0;
+  padding: var(--sp-2) 0 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+}
+
+.term-meaning:disabled {
+  opacity: 1;
+  cursor: text;
+}
+
+/* Che bằng làm nhoè: khung giữ nguyên chỗ, bấm vào thì chữ nét dần. */
+.term-meaning span {
+  display: block;
+  transition: filter 0.25s var(--ease), opacity 0.25s var(--ease);
+}
+
+.term-meaning.is-hidden {
+  cursor: pointer;
+  user-select: none;
+}
+
+.term-meaning.is-hidden span {
+  filter: blur(7px);
+  opacity: 0.6;
+}
+
+.term-meaning.is-hidden:hover span {
+  opacity: 0.85;
+}
+
+.known-btn {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-faint);
+  font-size: 0.8rem;
+  transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease),
+    color var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+
+.known-btn:hover {
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.known-btn:active {
+  transform: scale(0.88);
+}
+
+.known-btn[aria-pressed='true'] {
+  border-color: var(--success);
+  background: var(--success);
+  color: var(--bg-elevated);
+}
+
+/* Thẻ hiện lần lượt, dừng trễ ở thẻ thứ năm để danh sách dài không phải chờ. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.term:nth-child(2) {
+  animation-delay: 0.04s;
+}
+
+.term:nth-child(3) {
+  animation-delay: 0.08s;
+}
+
+.term:nth-child(4) {
+  animation-delay: 0.12s;
+}
+
+.term:nth-child(n + 5) {
+  animation-delay: 0.16s;
+}

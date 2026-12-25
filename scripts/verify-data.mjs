@@ -296,6 +296,7 @@ function checkDaily() {
     if (day.speaking.questions.length === 0) fail(`${at}: không có câu hỏi Nói`);
     const items = drillItems(day);
     if (items.some((i) => !i.term.trim() || !i.meaning.trim())) fail(`${at}: có từ thiếu nghĩa`);
+    for (const i of items) if (!/^\/[^/]+\/$/.test(i.ipa ?? '')) fail(`${at}: từ "${i.term}" thiếu phiên âm dạng /…/`);
     const terms = items.map((i) => i.term.toLowerCase());
     for (const term of terms) if (terms.indexOf(term) !== terms.lastIndexOf(term)) fail(`${at}: từ "${term}" bị trùng`);
   }

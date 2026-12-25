@@ -90,35 +90,7 @@
               }
             </ol>
 
-            <div class="stack stack-sm">
-              <div class="row">
-                <h2 class="sec-h">{{ t('daily.usefulVocab') }}</h2>
-                <span class="spacer"></span>
-                <label class="small">
-                  <input type="checkbox" class="checkbox" [checked]="hideMeaning()" (change)="toggleHide()" />
-                  {{ t('daily.hideMeaning') }}
-                </label>
-              </div>
-              <ul class="terms">
-                @for (p of day.speaking.vocab; track p.term; let i = $index) {
-                  <li class="term-row">
-                    <span class="term-name">
-                      <strong lang="en">{{ p.term }}</strong>
-                      <app-speak [text]="p.term" />
-                    </span>
-                    <button
-                      type="button"
-                      class="term-meaning"
-                      [class.is-hidden]="isHidden('s' + i)"
-                      [disabled]="!isHidden('s' + i)"
-                      (click)="reveal('s' + i)"
-                    >
-                      {{ p.meaning }}
-                    </button>
-                  </li>
-                }
-              </ul>
-            </div>
+            <app-daily-terms [heading]="t('daily.usefulVocab')" [dayId]="day.id" [items]="phrases()" />
 
             <div class="notice">📝 {{ day.speaking.note }}</div>
 
@@ -130,37 +102,7 @@
         }
 
         @case ('vocab') {
-          <section class="stack stack-sm">
-            <div class="row">
-              <h2 class="sec-h">{{ t('daily.extraVocab') }}</h2>
-              <span class="spacer"></span>
-              <label class="small">
-                <input type="checkbox" class="checkbox" [checked]="hideMeaning()" (change)="toggleHide()" />
-                {{ t('daily.hideMeaning') }}
-              </label>
-            </div>
-            <ul class="terms">
-              @for (w of day.extraVocab; track w.term; let i = $index) {
-                <li class="term-row">
-                  <span class="term-name">
-                    <strong lang="en">{{ w.term }}</strong>
-                    <span class="faint small">{{ w.pos }}</span>
-                    <span class="badge">{{ w.level }}</span>
-                    <app-speak [text]="w.term" />
-                  </span>
-                  <button
-                    type="button"
-                    class="term-meaning"
-                    [class.is-hidden]="isHidden('e' + i)"
-                    [disabled]="!isHidden('e' + i)"
-                    (click)="reveal('e' + i)"
-                  >
-                    {{ w.meaning }}
-                  </button>
-                </li>
-              }
-            </ul>
-          </section>
+          <app-daily-terms [heading]="t('daily.extraVocab')" [dayId]="day.id" [items]="words()" />
         }
 
         @case ('drill') {

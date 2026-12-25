@@ -81,40 +81,50 @@
     }
 
     @case ('run') {
-      @if (current(); as item) {
-        <div class="row small muted">
-          <span class="tnum">{{ t('daily.drill.progress', { current: index() + 1, total: queue().length }) }}</span>
-          <span class="spacer"></span>
-          <button type="button" class="btn btn-sm" (click)="backToSetup()">{{ t('daily.drill.quit') }}</button>
-        </div>
-        <div class="bar" aria-hidden="true">
-          <span [style.width.%]="(index() / queue().length) * 100"></span>
-        </div>
+      <div class="row small muted">
+        <span class="tnum">{{ t('daily.drill.progress', { current: index() + 1, total: queue().length }) }}</span>
+        <span class="spacer"></span>
+        <button type="button" class="btn btn-sm" (click)="backToSetup()">{{ t('daily.drill.quit') }}</button>
+      </div>
+      <div class="bar" aria-hidden="true">
+        <span [style.width.%]="(index() / queue().length) * 100"></span>
+      </div>
 
+      @for (item of currentList(); track item.id) {
         <div class="card">
           <div class="card-body stack stack-lg">
             @switch (mode()) {
               @case ('card') {
-                <div class="face">
-                  <strong class="term" lang="en">{{ item.term }}</strong>
-                  <app-speak [text]="item.term" />
+                <div class="flip" [class.is-flipped]="flipped()" (click)="flip()">
+                  <div class="flip-inner">
+                    <div class="side" [inert]="flipped()">
+                      <strong class="term" lang="en">{{ item.term }}</strong>
+                      <span class="ipa">{{ item.ipa }}</span>
+                      @if (item.pos) {
+                        <span class="faint small">{{ item.pos }} · {{ item.level }}</span>
+                      }
+                      <app-speak [text]="item.term" />
+                    </div>
+                    <div class="side side-back" [inert]="!flipped()">
+                      <p class="meaning">{{ item.meaning }}</p>
+                      <span class="side-term" lang="en">{{ item.term }}</span>
+                      <span class="ipa">{{ item.ipa }}</span>
+                      <app-speak [text]="item.term" />
+                    </div>
+                  </div>
                 </div>
-                @if (item.hint) {
-                  <span class="faint small">{{ item.hint }}</span>
-                }
-                @if (flipped()) {
-                  <p class="meaning">{{ item.meaning }}</p>
-                  <div class="row">
+                <div class="actions">
+                  @if (flipped()) {
                     <button type="button" class="btn btn-danger" (click)="rate(false)">
                       {{ t('daily.drill.again') }}
                     </button>
                     <button type="button" class="btn btn-primary" (click)="rate(true)">
                       {{ t('daily.drill.gotIt') }}
                     </button>
-                  </div>
-                } @else {
-                  <div><button type="button" class="btn" (click)="flip()">{{ t('daily.drill.flip') }}</button></div>
-                }
+                  } @else {
+                    <button type="button" class="btn" (click)="flip()">{{ t('daily.drill.flip') }}</button>
+                  }
+                </div>
               }
 
               @case ('quiz') {
@@ -122,9 +132,12 @@
                   <strong class="term" lang="en">{{ item.term }}</strong>
                   <app-speak [text]="item.term" />
                 </div>
-                @if (item.hint) {
-                  <span class="faint small">{{ item.hint }}</span>
-                }
+                <div class="sound">
+                  <span class="ipa">{{ item.ipa }}</span>
+                  @if (item.pos) {
+                    <span class="faint small">{{ item.pos }} · {{ item.level }}</span>
+                  }
+                </div>
                 <div class="options">
                   @for (o of options(); track o) {
                     <button
@@ -152,14 +165,14 @@
 
               @case ('type') {
                 <p class="meaning">{{ item.meaning }}</p>
-                @if (item.hint) {
-                  <span class="faint small">{{ item.hint }}</span>
+                @if (item.pos) {
+                  <span class="faint small">{{ item.pos }} · {{ item.level }}</span>
                 }
                 <form class="stack stack-sm" (submit)="$event.preventDefault(); checked() ? next() : check()">
                   <input
+                    #typeInput
                     type="text"
                     class="input"
-                    autofocus
                     lang="en"
                     autocomplete="off"
                     autocapitalize="off"
@@ -167,7 +180,7 @@
                     [placeholder]="t('daily.drill.typePlaceholder')"
                     [attr.aria-label]="t('daily.drill.typePlaceholder')"
                     [value]="typed()"
-                    [disabled]="checked()"
+                    [readOnly]="checked()"
                     (input)="typed.set($any($event.target).value)"
                   />
                   @if (checked()) {
@@ -175,6 +188,7 @@
                       <span [class]="lastRight() ? 'ok' : 'bad'">
                         {{ lastRight() ? t('daily.drill.right') : t('daily.drill.answer', { answer: item.term }) }}
                       </span>
+                      <span class="ipa">{{ item.ipa }}</span>
                       <app-speak [text]="item.term" />
                       <span class="spacer"></span>
                       <button type="submit" class="btn btn-primary">{{ t('daily.drill.next') }}</button>
@@ -207,7 +221,7 @@
               <ul class="review">
                 @for (w of wrong(); track w.id) {
                   <li>
-                    <strong lang="en">{{ w.term }}</strong> — {{ w.meaning }}
+                    <strong lang="en">{{ w.term }}</strong> <span class="ipa">{{ w.ipa }}</span> — {{ w.meaning }}
                   </li>
                 }
               </ul>

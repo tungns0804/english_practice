@@ -1,0 +1,56 @@
+<section class="stack stack-sm">
+  <div class="row">
+    <h2 class="heading">{{ heading() }}</h2>
+    <span class="count small tnum">
+      {{ t('daily.drill.known', { known: knownCount(), total: items().length }) }}
+    </span>
+    <span class="spacer"></span>
+    <label class="small hide-toggle">
+      <input type="checkbox" class="checkbox" [checked]="hideMeaning()" (change)="toggleHide()" />
+      {{ t('daily.hideMeaning') }}
+    </label>
+  </div>
+
+  <ul class="terms">
+    @for (item of items(); track item.id) {
+      <li class="term" [class.is-known]="known().has(item.id)">
+        <div class="term-head">
+          <strong class="term-word" lang="en">{{ item.term }}</strong>
+          <button
+            type="button"
+            class="known-btn"
+            [attr.aria-pressed]="known().has(item.id)"
+            [attr.aria-label]="t('daily.drill.gotIt') + ': ' + item.term"
+            [title]="t('daily.drill.gotIt')"
+            (click)="toggleKnown(item.id)"
+          >
+            <app-icon name="check" />
+          </button>
+        </div>
+
+        <div class="term-sound">
+          <app-speak [text]="item.term" />
+          <span class="ipa">{{ item.ipa }}</span>
+          @if (item.pos) {
+            <span class="term-tag">{{ item.pos }} · {{ item.level }}</span>
+          }
+        </div>
+
+        @if (hideMeaning()) {
+          <button
+            type="button"
+            class="term-meaning"
+            [class.is-hidden]="isHidden(item.id)"
+            [disabled]="!isHidden(item.id)"
+            [attr.aria-label]="isHidden(item.id) ? t('daily.revealMeaning') : null"
+            (click)="reveal(item.id)"
+          >
+            <span>{{ item.meaning }}</span>
+          </button>
+        } @else {
+          <p class="term-meaning">{{ item.meaning }}</p>
+        }
+      </li>
+    }
+  </ul>
+</section>

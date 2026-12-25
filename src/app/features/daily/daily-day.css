@@ -89,79 +89,11 @@
   background: var(--success-soft);
 }
 
-.sec-h {
-  margin: 0;
-  font-size: var(--fs-lg);
-}
-
 .finish {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   font-weight: 650;
-}
-
-.terms {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--bg-elevated);
-}
-
-.term-row {
-  display: grid;
-  grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
-  gap: 4px var(--sp-4);
-  align-items: center;
-  padding: 10px var(--sp-4);
-}
-
-.term-row + .term-row {
-  border-top: 1px solid var(--border);
-}
-
-.term-name {
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.term-name strong {
-  color: var(--brand);
-}
-
-.term-meaning {
-  width: fit-content;
-  padding: 2px 8px;
-  margin-left: -8px;
-  border: 0;
-  border-radius: var(--radius-sm);
-  background: transparent;
-  color: var(--text);
-  font: inherit;
-  text-align: left;
-}
-
-.term-meaning:disabled {
-  opacity: 1;
-  cursor: text;
-}
-
-.term-meaning.is-hidden {
-  background: var(--bg-inset);
-  color: transparent;
-  text-shadow: 0 0 8px var(--text-muted);
-  cursor: pointer;
-  user-select: none;
-}
-
-@media (max-width: 640px) {
-  .term-row {
-    grid-template-columns: 1fr;
-  }
 }
 
 /* --- Chuyển động ------------------------------------------------------------- */
@@ -184,23 +116,19 @@
 }
 
 /* Đổi tab thì phần nội dung mới trồi lên, từng thẻ trễ một nhịp. */
-.qa > li,
-.terms > li {
+.qa > li {
   animation: rise 0.3s var(--ease) backwards;
 }
 
-.qa > li:nth-child(2),
-.terms > li:nth-child(2) {
+.qa > li:nth-child(2) {
   animation-delay: 0.05s;
 }
 
-.qa > li:nth-child(3),
-.terms > li:nth-child(3) {
+.qa > li:nth-child(3) {
   animation-delay: 0.1s;
 }
 
-.qa > li:nth-child(n + 4),
-.terms > li:nth-child(n + 4) {
+.qa > li:nth-child(n + 4) {
   animation-delay: 0.15s;
 }
 
@@ -210,18 +138,6 @@
 
 .tab:active {
   transform: scale(0.96);
-}
-
-.term-meaning.is-hidden {
-  transition: background-color var(--dur) var(--ease);
-}
-
-.term-row {
-  transition: background-color var(--dur) var(--ease);
-}
-
-.term-row:hover {
-  background: var(--bg-subtle);
 }
 
 .finish:has(input:checked) {
