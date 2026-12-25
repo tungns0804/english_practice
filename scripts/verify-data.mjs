@@ -18,8 +18,8 @@ import { PASSIVE_FORMULAS, PASSIVE_SENTENCES } from '../src/app/core/exercises/p
 import { findClozeSpan } from '../src/app/core/practice/cloze.ts';
 import { IELTS_TELEVISION } from '../src/app/core/english-class/lessons/ielts-television.ts';
 import { DAILY_2026_12_21 } from '../src/app/core/daily/days/2026-12-21.ts';
+import { DAILY_2026_12_22 } from '../src/app/core/daily/days/2026-12-22.ts';
 import { DAILY_2026_12_23 } from '../src/app/core/daily/days/2026-12-23.ts';
-import { DAILY_2026_12_24 } from '../src/app/core/daily/days/2026-12-24.ts';
 import { drillItems } from '../src/app/core/daily/daily.model.ts';
 import { parseVocabulary } from './lesson-core.mjs';
 
@@ -282,7 +282,7 @@ function checkClass() {
   log();
 }
 
-const DAILY_PRACTICES = [DAILY_2026_12_24, DAILY_2026_12_23, DAILY_2026_12_21];
+const DAILY_PRACTICES = [DAILY_2026_12_23, DAILY_2026_12_22, DAILY_2026_12_21];
 
 function checkDaily() {
   log(`${c.bold}Daily Practice${c.reset}`);
