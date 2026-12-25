@@ -35,7 +35,6 @@ export class DailyDayPage {
   private readonly route = inject(ActivatedRoute);
   protected readonly store = inject(DailyStore);
   protected readonly t = this.lang.t.bind(this.lang);
-  protected readonly tabs = TABS;
   protected readonly formatDay = formatDay;
 
   private readonly id = toSignal(this.route.paramMap.pipe(map((p) => p.get('id'))));
@@ -50,9 +49,14 @@ export class DailyDayPage {
     const day = this.day();
     return day ? drillItems(day) : [];
   });
+  /** Ngày không có phần Nghe thì bỏ tab Nghe và mở thẳng tab Nói. */
+  protected readonly tabs = computed(() =>
+    this.day()?.listening ? TABS : TABS.filter((t) => t.id !== 'listening'),
+  );
   protected readonly tab = computed<Tab>(() => {
     const value = this.tabParam();
-    return TABS.some((t) => t.id === value) ? (value as Tab) : 'listening';
+    const tabs = this.tabs();
+    return (tabs.find((t) => t.id === value) ?? tabs[0]).id;
   });
 
   /** Đáp án nghe đã mở. */
@@ -63,7 +67,7 @@ export class DailyDayPage {
   protected go(tab: Tab): void {
     void this.router.navigate([], {
       relativeTo: this.route,
-      queryParams: { tab: tab === 'listening' ? null : tab },
+      queryParams: { tab: tab === this.tabs()[0].id ? null : tab },
       replaceUrl: true,
     });
     window.scrollTo({ top: 0 });

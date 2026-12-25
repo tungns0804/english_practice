@@ -19,7 +19,9 @@
             </div>
             <h2>{{ day.topic }}</h2>
             <ul class="steps small">
-              <li [class.is-done]="s.listeningDone">🎧 {{ t('daily.tab.listening') }}</li>
+              @if (day.listening) {
+                <li [class.is-done]="s.listeningDone">🎧 {{ t('daily.tab.listening') }}</li>
+              }
               <li [class.is-done]="s.speakingDone">🗣️ {{ t('daily.tab.speaking') }}</li>
               <li [class.is-done]="s.known.length === day.speaking.vocab.length + day.extraVocab.length">
                 📚 {{ t('daily.wordsKnown', { known: s.known.length, total: day.speaking.vocab.length + day.extraVocab.length }) }}

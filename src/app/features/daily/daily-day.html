@@ -11,12 +11,14 @@
             <span class="badge tnum">📅 {{ formatDay(day.id) }}</span>
           </div>
           <h1>{{ day.topic }}</h1>
-          <p class="muted">{{ t('daily.subtitle') }}</p>
+          @if (day.listening) {
+            <p class="muted">{{ t('daily.subtitle') }}</p>
+          }
         </div>
       </header>
 
       <nav class="tabs" [attr.aria-label]="t('daily.tabs')">
-        @for (item of tabs; track item.id) {
+        @for (item of tabs(); track item.id) {
           <button
             type="button"
             class="tab"
@@ -32,13 +34,13 @@
       @switch (tab()) {
         @case ('listening') {
           <section class="stack stack-lg">
-            @if (day.listening.videoUrl; as url) {
+            @if (day.listening?.videoUrl; as url) {
               <a class="btn btn-primary" [href]="url" target="_blank" rel="noopener">
                 ▶ {{ t('daily.watch') }}
               </a>
             }
             <ol class="qa">
-              @for (q of day.listening.questions; track $index) {
+              @for (q of day.listening?.questions; track $index) {
                 <li class="card">
                   <div class="card-body stack stack-sm">
                     <p class="q" lang="en">{{ q.question }}</p>

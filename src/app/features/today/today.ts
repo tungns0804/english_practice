@@ -120,7 +120,7 @@ export class Today {
     const dailyState = day ? this.daily.of(day.id) : null;
     const dailyParts = day && dailyState
       ? [
-          dailyState.listeningDone,
+          ...(day.listening ? [dailyState.listeningDone] : []),
           dailyState.speakingDone,
           dailyState.known.length >= day.speaking.vocab.length + day.extraVocab.length,
         ]

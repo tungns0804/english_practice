@@ -17,11 +17,14 @@ export interface DailyUsefulPhrase {
   readonly meaning: string;
 }
 
+type CefrLevel = 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2';
+
 /** Từ mới bổ sung, có cấp độ CEFR như trong bảng kế hoạch. */
 export interface DailyExtraWord {
   readonly term: string;
   readonly pos: string;
-  readonly level: 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2';
+  /** Từ có hai từ loại khác cấp thì ghi hai cấp theo thứ tự của `pos`, vd. 'A2, B1'. */
+  readonly level: CefrLevel | `${CefrLevel}, ${CefrLevel}`;
   readonly meaning: string;
 }
 
@@ -31,7 +34,8 @@ export interface DailyPractice {
   readonly week: number;
   readonly level: string;
   readonly topic: string;
-  readonly listening: {
+  /** Bỏ trống nếu ngày đó không có phần Nghe: tab và ô hoàn thành của phần này sẽ ẩn. */
+  readonly listening?: {
     /** Đường dẫn video; để trống nếu tài liệu chưa có. */
     readonly videoUrl?: string;
     readonly questions: readonly DailyListeningQuestion[];

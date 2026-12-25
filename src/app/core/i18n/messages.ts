@@ -322,7 +322,7 @@ export const MESSAGES = {
     en: "Today's plan is done — see you tomorrow! 🎉",
   },
   'plan.daily': { vi: 'Daily Practice: {topic}', en: 'Daily Practice: {topic}' },
-  'plan.daily.detail': { vi: 'Xong {done}/{total} phần (nghe, nói, từ mới)', en: '{done}/{total} parts done (listening, speaking, words)' },
+  'plan.daily.detail': { vi: 'Xong {done}/{total} phần', en: '{done}/{total} parts done' },
   'plan.go.daily': { vi: 'Vào học', en: 'Start' },
   'today.hero.more': { vi: 'Học thêm', en: 'Study more' },
   'plan.go.learn': { vi: 'Học tiếp', en: 'Keep going' },
