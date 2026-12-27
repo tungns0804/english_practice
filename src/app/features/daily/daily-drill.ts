@@ -95,7 +95,7 @@ export class DailyDrill {
         key: 'daily.drill.poolUnknown' as const,
         count: all.filter((i) => !known.has(i.id)).length,
       },
-    ];
+    ].filter((p) => p.id === 'all' || p.id === 'unknown' || p.count > 0);
   });
 
   protected readonly poolItems = computed(() => {

@@ -49,6 +49,7 @@ export interface DailyPractice {
     readonly vocab: readonly DailyUsefulPhrase[];
     readonly note: string;
   };
+  /** Để mảng rỗng nếu bảng chưa có từ mới: tab Từ mới sẽ ẩn. */
   readonly extraVocab: readonly DailyExtraWord[];
 }
 

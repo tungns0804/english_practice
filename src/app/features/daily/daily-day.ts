@@ -52,9 +52,13 @@ export class DailyDayPage {
   });
   protected readonly phrases = computed(() => this.items().filter((i) => i.source === 'speaking'));
   protected readonly words = computed(() => this.items().filter((i) => i.source === 'extra'));
-  /** Ngày không có phần Nghe thì bỏ tab Nghe và mở thẳng tab Nói. */
+  /** Chỉ hiện tab có nội dung: ngày không có phần Nghe thì mở thẳng tab Nói. */
   protected readonly tabs = computed(() =>
-    this.day()?.listening ? TABS : TABS.filter((t) => t.id !== 'listening'),
+    TABS.filter((tab) => {
+      if (tab.id === 'listening') return !!this.day()?.listening;
+      if (tab.id === 'vocab') return this.words().length > 0;
+      return true;
+    }),
   );
   protected readonly tab = computed<Tab>(() => {
     const value = this.tabParam();
